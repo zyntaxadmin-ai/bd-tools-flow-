@@ -4356,3 +4356,114 @@ for (const [slug, add] of Object.entries(EXTRA_B3)) {
     TOOL_ARTICLES[slug] = add;
   }
 }
+
+// ---------------------------------------------------------------------------
+// Extra sections (added 22 Nov 2026): worked examples, use cases and tips for the
+// tools that had the shortest pages. Appended to the entries above.
+// ---------------------------------------------------------------------------
+const EXTRA_B4: Record<string, ToolArticle> = {
+  "bkash-calculator": {
+    bn: [
+      { h: "এজেন্ট, এটিএম আর Send Money: তিন ক্ষেত্রে হিসাব কেমন", p: [
+        "bKash থেকে টাকা বের করার সময় আপনার সামনে সাধারণত তিনটি পথ থাকে। এজেন্টের দোকান, এটিএম বুথ আর পরিচিত কাউকে Send Money করা। এই ক্যালকুলেটরে এজেন্ট ক্যাশ আউট প্রতি ১০০০ টাকায় ১৮.৫০ টাকা, এটিএম ক্যাশ আউট প্রতি ১০০০ টাকায় ১৪.৯০ টাকা আর Send Money তে চার্জ ০ ধরা আছে (শেষ দেখা অক্টোবর ২০২৬)।",
+        "একটা উদাহরণ নিন। ৩,০০০ টাকা তুলবেন। এজেন্টে চার্জ ৩ × ১৮.৫০ = ৫৫.৫০ টাকা, মোট কাটবে ৩,০৫৫.৫০ টাকা। এটিএমে চার্জ ৩ × ১৪.৯০ = ৪৪.৭০ টাকা, মোট ৩,০৪৪.৭০ টাকা। তফাত ১০.৮০ টাকা।",
+        "১০,০০০ টাকায় তফাত আরও স্পষ্ট। এজেন্টে ১০ × ১৮.৫০ = ১৮৫ টাকা, এটিএমে ১০ × ১৪.৯০ = ১৪৯ টাকা। একবারে ৩৬ টাকা কম লাগে। তাই কাছে এটিএম বুথ থাকলে আগে সেখানে দেখে নেওয়া যায়।",
+        "Send Money আর ক্যাশ আউট এক জিনিস নয়। Send Money তে টাকা অন্যজনের অ্যাকাউন্টে যায়, নগদ হাতে আসে না। এই টুল Send Money তে চার্জ ০ ধরে, তবে সীমা ছাড়ালে বা অন্য ধরনের লেনদেনে চার্জ লাগতে পারে। সেটা অ্যাপে দেখে নেবেন।",
+      ] },
+      { h: "১০,০০০ টাকা ব্যালেন্সে আসলে কত তোলা যাবে", p: [
+        "অনেকেই ভাবেন ব্যালেন্সে ১০,০০০ টাকা থাকলে পুরোটাই তোলা যাবে। কিন্তু চার্জ একই ব্যালেন্স থেকে কাটে। তাই যে অঙ্ক তুলবেন, তার সঙ্গে চার্জ মিলিয়ে মোট ১০,০০০ এর বেশি হওয়া চলবে না।",
+        "এজেন্ট রেটে হিসাব করলে এমন দাঁড়ায়। ১০,০০০ × ১০০০ ÷ (১০০০ + ১৮.৫) = ৯,৮১৮.৩৬, অর্থাৎ পুরো টাকায় ৯,৮১৮ টাকা তোলা যায়। চার্জ ৯,৮১৮ × ১৮.৫ ÷ ১০০০ = ১৮১.৬৩ টাকা। মোট কাটে ৯,৯৯৯.৬৩ টাকা, ব্যালেন্সে থাকে ০.৩৭ টাকা।",
+        "ক্যালকুলেটরের দ্বিতীয় ট্যাব ঠিক এই হিসাবটাই করে। আপনি নিজের ব্যালেন্স লিখলে সেটা পুরো টাকার অঙ্ক ধরে সর্বোচ্চ কত তোলা যাবে, চার্জ কত এবং কত বাকি থাকবে দেখায়।",
+        "আরেকটা উদাহরণ: ব্যালেন্স ৮,০০০ টাকা। এজেন্ট রেটে তোলা যাবে ৭,৮৫৪ টাকা, চার্জ ১৪৫.৩০ টাকা, মোট ৭,৯৯৯.৩০ টাকা। বিল বা ভাড়ার জন্য নির্দিষ্ট অঙ্ক দরকার হলে এই হিসাব আগে করে নিলে শেষ মুহূর্তে অল্প টাকার জন্য আটকে যাবেন না।",
+      ] },
+      { h: "কয়েকবারে তুললে কি চার্জ কমে", p: [
+        "এই ক্যালকুলেটরের নিয়মে চার্জ টাকার পরিমাণের সঙ্গে সমান হারে বাড়ে। তাই ভাগ করে তুললে আলাদা কিছু বাঁচে না। ১,০০০ টাকা তিনবার তুললে প্রতিবার ১৮.৫০, মোট ৫৫.৫০ টাকা। একবারে ৩,০০০ তুললেও ৫৫.৫০ টাকাই লাগে।",
+        "তাহলে ভেবেচিন্তে কী করবেন? প্রথমত, যতটা দরকার ততটাই তুলুন। হাতে বেশি নগদ রাখলে চার্জও বেশি দিতে হয়। দ্বিতীয়ত, দোকানে বা অনলাইনে পেমেন্টের সুযোগ থাকলে নগদ না তুলে সরাসরি দিতে পারেন। তখন ক্যাশ আউট চার্জ লাগে না, তবে সেই লেনদেনে আলাদা শর্ত থাকলে অ্যাপে দেখে নিন।",
+        "তৃতীয়ত, এজেন্ট আর এটিএমের তফাত মাথায় রাখুন। মাসে ধরুন চারবার ৫,০০০ টাকা তুললেন। এজেন্টে প্রতিবার ৯২.৫০, চার বারে ৩৭০ টাকা। এটিএমে প্রতিবার ৭৪.৫০, চার বারে ২৯৮ টাকা। বছরে এই ফারাক জমে অনেকটা হয়।",
+      ] },
+      { h: "নিজের রেট দিয়ে হিসাব আর যাচাই", p: [
+        "সবার রেট এক নাও হতে পারে। bKash কিছু সুবিধায় কম রেট প্রকাশ করেছে, যেমন প্রিয় এজেন্ট। তবে রেট আর মাসিক সীমা বদলায়, তাই আমরা কোনো আলাদা রেট ধরিনি।",
+        "নিজের রেট জানতে bKash অ্যাপ দেখুন বা *২৪৭# ডায়াল করুন। রেট পেলে ক্যালকুলেটরে \"নিজে রেট দিন\" বেছে প্রতি ১০০০ টাকার চার্জ লিখুন। উদাহরণ হিসেবে ১৫ লিখলে ৫,০০০ টাকায় চার্জ ৫ × ১৫ = ৭৫ টাকা দেখাবে। এটা শুধু উদাহরণ, আপনার আসল রেট নয়।",
+        "মনে রাখবেন, এই পেজের সব অঙ্ক আনুমানিক। bKash যেকোনো সময় চার্জ বদলাতে পারে। বড় অঙ্ক তোলার আগে অ্যাপে দেখানো চার্জ বা অফিসিয়াল চার্টের সঙ্গে মিলিয়ে নিন। কোনো অমিল দেখলে bKash এর অফিসিয়াল সূত্রের তথ্যই ঠিক ধরবেন।",
+      ] },
+    ],
+    en: [
+      { h: "Agent, ATM and Send Money: how the sums differ", p: [
+        "When you take money out of bKash you usually have three routes: an agent shop, an ATM booth, or Send Money to someone else. This calculator uses 18.50 taka per 1,000 for agent cash out, 14.90 per 1,000 for ATM cash out and a charge of 0 for Send Money (last checked October 2026).",
+        "Take 3,000 taka as an example. At an agent the charge is 3 × 18.50 = 55.50 taka, so 3,055.50 taka leaves your balance. At an ATM it is 3 × 14.90 = 44.70 taka, 3,044.70 in total. The gap is 10.80 taka.",
+        "On 10,000 taka the gap is clearer. An agent costs 10 × 18.50 = 185 taka and an ATM costs 10 × 14.90 = 149 taka, so you save 36 taka in one go. If there is an ATM booth near you, it is worth checking first.",
+        "Send Money is not the same as cash out. The money lands in another account and you get no cash. The tool assumes a charge of 0, but a charge may apply above limits or for other transfer types, so check the app.",
+      ] },
+      { h: "What you can really take out of a 10,000 taka balance", p: [
+        "Many people assume a 10,000 taka balance means 10,000 in cash. The charge comes from the same balance, so the amount plus the charge must stay within 10,000.",
+        "At the agent rate the working goes like this. 10,000 × 1,000 ÷ (1,000 + 18.5) = 9,818.36, so you can take out 9,818 taka in whole taka. The charge is 9,818 × 18.5 ÷ 1,000 = 181.63 taka. In total 9,999.63 taka is deducted and 0.37 taka stays in your balance.",
+        "The second tab of the calculator does exactly this. Enter your balance and it shows the most you can take out in whole taka, the charge and what is left.",
+        "One more case: a balance of 8,000 taka. At the agent rate you can take out 7,854 taka, the charge is 145.30 taka and 7,999.30 taka is deducted. If you need an exact sum for a bill or rent, doing this sum first saves you from coming up a few taka short.",
+      ] },
+      { h: "Does withdrawing in several parts cut the charge?", p: [
+        "Under this calculator's rule the charge grows in step with the amount, so splitting does not save anything. Three withdrawals of 1,000 taka cost 18.50 each, 55.50 in total. One withdrawal of 3,000 also costs 55.50.",
+        "So what can you do? First, take out only what you need, because holding extra cash means paying extra charge. Second, if a shop or website lets you pay directly, you may avoid cash out altogether, though check the app in case that payment has its own terms.",
+        "Third, keep the agent and ATM gap in mind. Say you take out 5,000 taka four times a month. At an agent that is 92.50 each time, 370 taka in all. At an ATM it is 74.50 each time, 298 taka in all. Over a year the difference adds up.",
+      ] },
+      { h: "Using your own rate and checking it", p: [
+        "Not everyone pays the same rate. bKash has published lower rates for some benefits, such as the Priyo agent. Because rates and monthly limits change, we have not assumed any special rate.",
+        "To find your own rate, open the bKash app or dial *247#. Then choose \"Enter my own rate\" in the calculator and type the charge per 1,000 taka. As an illustration only, typing 15 would show a charge of 5 × 15 = 75 taka on 5,000. That is an example, not your real rate.",
+        "Treat every figure on this page as an estimate. bKash can change its charges at any time. Before a large withdrawal, compare with the charge shown in the app or the official chart, and trust the official source if the two differ.",
+      ] },
+    ],
+  },
+  "govt-job-age-calculator": {
+    bn: [
+      { h: "দুটি পুরো উদাহরণে হিসাব", p: [
+        "উদাহরণ ১: জন্ম ১০ জুন ১৯৯৪, বিজ্ঞপ্তির বয়স গণনার তারিখ ৩১ ডিসেম্বর ২০২৬, সীমা সর্বোচ্চ ৩২ বছর। ১০ জুন ১৯৯৪ থেকে ১০ জুন ২০২৬ পর্যন্ত পূর্ণ ৩২ বছর হয়। এরপর ১০ জুন থেকে ১০ ডিসেম্বর পর্যন্ত ৬ মাস, আর ১০ ডিসেম্বর থেকে ৩১ ডিসেম্বর পর্যন্ত ২১ দিন। অর্থাৎ বয়স ৩২ বছর ৬ মাস ২১ দিন, মোট ১১,৮৯২ দিন। ‘সর্বোচ্চ’ নিয়মে শেষ যোগ্য দিন ১০ জুন ২০২৬। গণনার তারিখ তার ২০৪ দিন পরে, তাই টুল দেখাবে সীমা পেরিয়ে গেছে।",
+        "উদাহরণ ২: জন্ম ১ জানুয়ারি ১৯৯৫, গণনার তারিখ ৩১ ডিসেম্বর ২০২৬, সীমা একই ৩২ বছর। ১ জানুয়ারি ১৯৯৫ থেকে ১ ডিসেম্বর ২০২৬ পর্যন্ত ৩১ বছর ১১ মাস, তারপর আরও ৩০ দিন। বয়স ৩১ বছর ১১ মাস ৩০ দিন। ‘সর্বোচ্চ’ নিয়মে শেষ যোগ্য দিন ১ জানুয়ারি ২০২৭। অর্থাৎ আপনি সীমার মধ্যে আছেন এবং হাতে মাত্র ১ দিন বাকি। এত কম ব্যবধানে বিজ্ঞপ্তির তারিখ আর জন্মসনদের তারিখ দুটোই ভালো করে মিলিয়ে নেওয়া দরকার।",
+      ] },
+      { h: "‘সর্বোচ্চ’ আর ‘পূর্ণ হয়নি’ নিয়মে এক দিনের ফারাক", p: [
+        "বিজ্ঞপ্তির ভাষা দুই রকম হতে পারে। একটি হলো ‘বয়স সর্বোচ্চ ৩২ বছর’। অন্যটি হলো ‘৩২ বছর পূর্ণ হয়নি’। এই টুলে দুটোর জন্য আলাদা বাটন আছে, কারণ ফলাফল বদলে যেতে পারে।",
+        "উপরের ২ নম্বর উদাহরণেই দেখুন। ‘সর্বোচ্চ’ নিয়মে শেষ যোগ্য দিন ১ জানুয়ারি ২০২৭, তাই ৩১ ডিসেম্বর ২০২৬ তারিখে আপনি যোগ্য। কিন্তু ‘পূর্ণ হয়নি’ নিয়মে শেষ যোগ্য দিন জন্মদিনের আগের দিন, অর্থাৎ ৩১ ডিসেম্বর ২০২৬। গণনার তারিখও সেই দিন, তাই এখানেও যোগ্য, তবে হাতে বাকি ০ দিন। গণনার তারিখ ১ জানুয়ারি ২০২৭ হলে প্রথম নিয়মে যোগ্য থাকতেন, দ্বিতীয় নিয়মে থাকতেন না।",
+        "তাই বিজ্ঞপ্তির বাক্যটি হুবহু পড়ুন এবং টুলে সেই অনুযায়ী অপশন বাছুন। আন্দাজে বাছাই করবেন না।",
+      ] },
+      { h: "৩০, ৩২ ও ৩৫ বছরের তুলনা তালিকা কাজে লাগানোর উপায়", p: [
+        "ফলাফলের নিচে একটি ছোট তালিকা আসে। তাতে আপনার জন্ম তারিখ অনুযায়ী ৩০, ৩২ ও ৩৫ বছরের সীমার শেষ যোগ্য দিন সাজানো থাকে। আপনি যে নিয়মটি (সর্বোচ্চ বা পূর্ণ হয়নি) বেছেছেন, তালিকাতেও সেটিই ধরা হয়।",
+        "ধরুন জন্ম ১ জানুয়ারি ১৯৯৫ এবং নিয়ম ‘সর্বোচ্চ’। তাহলে ৩০ বছরের সীমার শেষ দিন ১ জানুয়ারি ২০২৫, ৩২ বছরের ১ জানুয়ারি ২০২৭ এবং ৩৫ বছরের ১ জানুয়ারি ২০৩০। এতে বোঝা যায় কোন ধরনের বিজ্ঞপ্তিতে আপনি এখনো আবেদন করতে পারবেন এবং কত দিন পর্যন্ত।",
+        "‘ফলাফল কপি করুন’ বাটনে আপনার বয়স, সীমা ও শেষ যোগ্য তারিখ এক লাইনে কপি হয়। এটি নিজের নোটে রাখতে বা পরিবারের কারও সঙ্গে শেয়ার করতে সুবিধা হয়।",
+      ] },
+      { h: "আবেদনের আগে যাচাইয়ের তালিকা", p: [
+        "প্রথমে বিজ্ঞপ্তিতে বয়স গণনার তারিখ খুঁজে বের করুন এবং সেটিই টুলে দিন। দ্বিতীয়ত, সীমা কত বছর এবং ভাষা ‘সর্বোচ্চ’ না ‘পূর্ণ হয়নি’, তা দেখুন। তৃতীয়ত, আপনার কোটার জন্য আলাদা সীমা থাকলে সেই সংখ্যা ‘সর্বোচ্চ বয়স’ ঘরে লিখুন।",
+        "চতুর্থত, শিক্ষাগত সনদ বা জন্মনিবন্ধনে লেখা জন্ম তারিখই ধরুন। কারণ আবেদনের সময় সেই কাগজই যাচাই হয়। সবশেষে, ফল সীমার খুব কাছাকাছি হলে অফিসিয়াল বিজ্ঞপ্তি আবার পড়ুন বা সংশ্লিষ্ট দপ্তরে জেনে নিন।",
+        "এই টুল আনুমানিক হিসাব দেয়। বয়সসীমা, গণনার তারিখ ও ছাড় নিয়োগ কর্তৃপক্ষের বিজ্ঞপ্তি অনুযায়ী বদলাতে পারে, তাই চূড়ান্ত সিদ্ধান্ত অফিসিয়াল বিজ্ঞপ্তি দেখেই নিন।",
+      ] },
+    ],
+    en: [
+      { h: "Two full worked examples", p: [
+        "Example 1: date of birth 10 June 1994, circular reference date 31 December 2026, limit maximum 32 years. From 10 June 1994 to 10 June 2026 is exactly 32 years. From 10 June to 10 December is 6 months, and from 10 December to 31 December is 21 days. So the age is 32 years 6 months 21 days, or 11,892 days in total. Under the maximum rule the last eligible day is 10 June 2026. The reference date is 204 days after it, so the tool shows that the limit has passed.",
+        "Example 2: date of birth 1 January 1995, reference date 31 December 2026, the same 32-year limit. From 1 January 1995 to 1 December 2026 is 31 years 11 months, plus 30 more days. The age is 31 years 11 months 30 days. Under the maximum rule the last eligible day is 1 January 2027. You are within the limit with only 1 day to spare. With a margin this thin, check both the circular date and the date on your birth certificate carefully.",
+      ] },
+      { h: "One-day difference between \"maximum\" and \"not yet completed\"", p: [
+        "Circulars word the limit in two ways: \"age maximum 32 years\" or \"has not completed 32 years\". The tool has a separate button for each because the result can change.",
+        "Take Example 2 again. Under \"maximum\" the last eligible day is 1 January 2027, so you qualify on 31 December 2026. Under \"not yet completed\" the last eligible day is the day before the birthday, which is 31 December 2026. The reference date is that same day, so you still qualify, but with 0 days left. If the reference date were 1 January 2027, you would qualify under the first rule and not the second.",
+        "Read the circular's sentence exactly as written and pick the matching option. Do not guess.",
+      ] },
+      { h: "Using the 30, 32 and 35 year comparison list", p: [
+        "Below the result the tool shows a short list with the last eligible day for your date of birth under 30, 32 and 35 year limits. It uses the rule you selected, maximum or not yet completed.",
+        "For a date of birth of 1 January 1995 under the maximum rule, the 30-year limit ends on 1 January 2025, the 32-year limit on 1 January 2027 and the 35-year limit on 1 January 2030. This helps you see which kinds of circulars you can still apply to, and until when.",
+        "The Copy result button puts your age, limit and last eligible date on one line, handy for your own notes or for sharing with family.",
+      ] },
+      { h: "Checklist before you apply", p: [
+        "First, find the age-calculation date in the circular and enter exactly that date. Second, note the limit and whether the wording is \"maximum\" or \"not yet completed\". Third, if your quota has a separate limit, type that number in the maximum age field.",
+        "Fourth, use the date of birth written on your educational certificate or birth registration, because that is the document checked at application. Finally, if the result is close to the limit, reread the official circular or ask the recruiting office.",
+        "This tool gives an estimate. Age limits, reference dates and relaxations can change with each circular, so make the final decision from the official circular.",
+      ] },
+    ],
+  },
+};
+
+for (const [slug, add] of Object.entries(EXTRA_B4)) {
+  const base = TOOL_ARTICLES[slug];
+  if (base) {
+    base.bn.push(...add.bn);
+    base.en.push(...add.en);
+  } else {
+    TOOL_ARTICLES[slug] = add;
+  }
+}

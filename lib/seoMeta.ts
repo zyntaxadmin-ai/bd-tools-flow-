@@ -27,8 +27,8 @@ export const SEO_META: Record<string, { title: string; description: string }> = 
     description: "নগদে ক্যাশ আউটে হাজারে কত টাকা কাটে? Nagad charge calculator দিয়ে যেকোনো অঙ্কের চার্জ, মোট কত লাগবে ও ব্যালেন্সে কত তোলা যাবে দেখুন। ফ্রি।",
   },
   "bkash-calculator": {
-    title: "bKash Cash Out Charge Calculator - বিকাশ ক্যাশ আউট",
-    description: "বিকাশ ক্যাশ আউট চার্জ ক্যালকুলেটর। bKash cash out charge কত কাটবে, মোট কত লাগবে ও ব্যালেন্সে কত তোলা যাবে, এক সেকেন্ডে দেখুন। ফ্রি টুল।",
+    title: "bKash Cash Out Charge ক্যালকুলেটর | বিকাশ চার্জ",
+    description: "বিকাশ ক্যাশ আউট চার্জ কত কাটবে, bKash agent ও ATM রেটে মোট কত লাগবে আর ব্যালেন্সে কত তোলা যাবে, ফ্রি ক্যালকুলেটরে দেখুন।",
   },
   "rocket-calculator": {
     title: "রকেটে হাজারে কত টাকা কাটে? Rocket Charge Calculator",
@@ -63,8 +63,8 @@ export const SEO_META: Record<string, { title: string; description: string }> = 
     description: "জন্ম তারিখ থেকে আজকের বা যেকোনো তারিখের বয়স বের করুন: বছর, মাস, দিন, মোট সপ্তাহ-ঘণ্টা ও পরবর্তী জন্মদিন। ফ্রি Age Calculator, বয়স ক্যালকুলেটর।",
   },
   "govt-job-age-calculator": {
-    title: "Govt Job Age Calculator - সরকারি চাকরির বয়স",
-    description: "সরকারি চাকরির বয়স ক্যালকুলেটর। জন্ম তারিখ, বিজ্ঞপ্তির বয়স গণনার তারিখ ও সর্বোচ্চ বয়স দিয়ে বয়সসীমা আছে কিনা দেখুন।",
+    title: "সরকারি চাকরির বয়স ক্যালকুলেটর | Govt Job Age",
+    description: "ফ্রি Govt Job Age Calculator: জন্ম তারিখ ও বিজ্ঞপ্তির তারিখ দিয়ে বছর-মাস-দিনে বয়স দেখুন এবং বয়সসীমার মধ্যে আছেন কিনা ও শেষ যোগ্য তারিখ জানুন।",
   },
   "land-calculator-bd": {
     title: "Land Calculator BD - শতাংশ, কাঠা, বিঘা, একর",
