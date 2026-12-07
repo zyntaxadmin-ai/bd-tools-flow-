@@ -99,12 +99,12 @@ export default function BanglaCalendar() {
       {view && (
         <div>
           <div className="flex items-center justify-between mb-3">
-            <button onClick={() => move(-1)} aria-label={tr("আগের মাস", "Previous month")} className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 dark:text-white"><ChevronLeft className="w-4 h-4" /></button>
+            <button onClick={() => move(-1)} aria-label={tr("আগের মাস", "Previous month")} className="p-3 rounded-xl border border-slate-200 dark:border-slate-700 dark:text-white"><ChevronLeft className="w-4 h-4" /></button>
             <div className="text-center">
               <p className="font-semibold dark:text-white">{gMonth(view.m)} {N(view.y)}</p>
               <p className="text-xs text-slate-500">{range}</p>
             </div>
-            <button onClick={() => move(1)} aria-label={tr("পরের মাস", "Next month")} className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 dark:text-white"><ChevronRight className="w-4 h-4" /></button>
+            <button onClick={() => move(1)} aria-label={tr("পরের মাস", "Next month")} className="p-3 rounded-xl border border-slate-200 dark:border-slate-700 dark:text-white"><ChevronRight className="w-4 h-4" /></button>
           </div>
           <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-slate-500 mb-1">
             {WEEKDAYS_BN_SHORT.map((s, i) => <div key={i}>{tr(s, WEEKDAYS_EN_SHORT[i])}</div>)}
@@ -139,7 +139,7 @@ export default function BanglaCalendar() {
           <div>
             <DateInput type="date" value={gDate} onChange={(e) => setGDate(e.target.value)} min="1900-01-01" max="2100-12-31" className={input} />
             {g2bErr && <p className="text-sm text-red-500 mt-2">{g2bErr === "range" ? tr("১৯০০ থেকে ২১০০ সালের মধ্যে তারিখ দিন", "Enter a date between 1900 and 2100") : tr("সঠিক তারিখ দিন", "Enter a valid date")}</p>}
-            {g2b && <p className="mt-3 p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 font-semibold text-indigo-700 dark:text-indigo-300">{g2b}</p>}
+            {g2b && <p aria-live="polite" className="result-card mt-3 !p-3 font-semibold text-indigo-700 dark:text-indigo-300">{g2b}</p>}
           </div>
         ) : (
           <div className="space-y-3">
@@ -150,8 +150,8 @@ export default function BanglaCalendar() {
               </Select>
               <input type="number" inputMode="numeric" value={bYear} onChange={(e) => setBYear(e.target.value)} placeholder={tr("সাল", "Year")} className={input} />
             </div>
-            {b2gErr && <p className="text-sm text-red-500">{b2gErr === "range" ? tr("বঙ্গাব্দ ১৩০৭ থেকে ১৫০৭ এর মধ্যে দিন", "Enter a Bangla year between 1307 and 1507") : tr(`${bnMonth(bMonth)} মাসে এই বছর সর্বোচ্চ ${b2gErr.slice(5)} দিন`, `${bnMonth(bMonth)} has at most ${b2gErr.slice(5)} days in this year`)}</p>}
-            {b2g && <p className="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 font-semibold text-indigo-700 dark:text-indigo-300">{b2g}</p>}
+            {b2gErr && <p role="alert" className="text-sm text-red-500">{b2gErr === "range" ? tr("বঙ্গাব্দ ১৩০৭ থেকে ১৫০৭ এর মধ্যে দিন", "Enter a Bangla year between 1307 and 1507") : tr(`${bnMonth(bMonth)} মাসে এই বছর সর্বোচ্চ ${b2gErr.slice(5)} দিন`, `${bnMonth(bMonth)} has at most ${b2gErr.slice(5)} days in this year`)}</p>}
+            {b2g && <p aria-live="polite" className="result-card !p-3 font-semibold text-indigo-700 dark:text-indigo-300">{b2g}</p>}
           </div>
         )}
       </div>

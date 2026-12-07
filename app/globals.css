@@ -116,3 +116,84 @@ details[open]::details-content { block-size: auto; }
 .popup-sheet[data-state="closed"] { animation: popup-sheet-out 0.18s ease-in forwards; pointer-events: none; }
 .popup-scrim { animation: popup-fade-in 0.2s ease-out backwards; }
 .popup-scrim[data-state="closed"] { animation: popup-fade-out 0.18s ease-in forwards; pointer-events: none; }
+
+/* ---------- Tool surface: calculator box, result card, empty state ---------- */
+/* Plan: keep the indigo/slate look. The result figure is the one loud thing; everything around it stays quiet.
+   .tool-box is added by ToolLayout around every tool. .result-card and .tool-empty are used inside the tools. */
+.tool-box { --tb-accent: #4f46e5; --tb-tint: #eef2ff; --tb-line: #c7d2fe; --tb-ink: #312e81; --tb-muted: #475569; }
+.dark .tool-box { --tb-accent: #818cf8; --tb-tint: rgba(99, 102, 241, 0.13); --tb-line: rgba(129, 140, 248, 0.32); --tb-ink: #e0e7ff; --tb-muted: #94a3b8; }
+
+/* Result card: tinted surface with an accent edge. The edge colour carries the state (default, ok, warn, bad). */
+.result-card {
+  --tb-accent: #4f46e5; --tb-tint: #eef2ff; --tb-line: #c7d2fe;
+  position: relative; border-radius: 0.875rem; padding: 1rem 1.125rem;
+  background: var(--tb-tint); border: 1px solid var(--tb-line); border-left: 4px solid var(--tb-accent);
+  overflow-wrap: anywhere;
+}
+.dark .result-card { --tb-accent: #818cf8; --tb-tint: rgba(99, 102, 241, 0.13); --tb-line: rgba(129, 140, 248, 0.32); }
+.result-card--ok { --tb-accent: #059669; --tb-tint: #ecfdf5; --tb-line: #a7f3d0; }
+.dark .result-card--ok { --tb-accent: #34d399; --tb-tint: rgba(16, 185, 129, 0.12); --tb-line: rgba(52, 211, 153, 0.3); }
+.result-card--warn { --tb-accent: #d97706; --tb-tint: #fffbeb; --tb-line: #fde68a; }
+.dark .result-card--warn { --tb-accent: #fbbf24; --tb-tint: rgba(245, 158, 11, 0.12); --tb-line: rgba(251, 191, 36, 0.3); }
+.result-card--bad { --tb-accent: #dc2626; --tb-tint: #fef2f2; --tb-line: #fecaca; }
+.dark .result-card--bad { --tb-accent: #f87171; --tb-tint: rgba(239, 68, 68, 0.12); --tb-line: rgba(248, 113, 113, 0.3); }
+/* Centred variant (single big figure): the accent moves to the top edge */
+.result-card--center { text-align: center; border-left-width: 1px; border-top: 4px solid var(--tb-accent); }
+@media (min-width: 640px) { .result-card { padding: 1.25rem 1.5rem; } }
+/* The main number */
+.result-figure { font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; line-height: 1.15; font-size: clamp(1.625rem, 6.5vw, 2.375rem); color: #0f172a; overflow-wrap: anywhere; }
+.dark .result-figure { color: #fff; }
+.result-label { font-size: 0.8125rem; line-height: 1.3; color: #475569; }
+.dark .result-label { color: #94a3b8; }
+/* Rows of label and value inside a result card */
+.result-rows > div { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.4rem 0; border-top: 1px solid var(--tb-line); font-variant-numeric: tabular-nums; }
+.result-rows > div:first-child { border-top: 0; }
+.result-rows dt, .result-rows span:first-child { color: #475569; }
+.dark .result-rows dt, .dark .result-rows span:first-child { color: #94a3b8; }
+
+/* Empty state: says what will appear here and what to do next */
+.tool-empty {
+  display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.875rem 1rem; border-radius: 0.875rem;
+  border: 1.5px dashed #cbd5e1; color: #475569; font-size: 0.875rem; line-height: 1.5;
+}
+.dark .tool-empty { border-color: #475569; color: #94a3b8; }
+.tool-empty svg { flex: none; width: 1.125rem; height: 1.125rem; margin-top: 0.15rem; color: var(--tb-accent); }
+
+/* Calculator box: numbers line up, and phone inputs are 16px so iOS does not zoom the page on focus */
+.tool-box input[type="number"], .tool-box input[inputmode="decimal"], .tool-box input[inputmode="numeric"] { font-variant-numeric: tabular-nums; }
+@media (max-width: 639px) {
+  .tool-box input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+  .tool-box textarea { font-size: 16px; }
+  .result-rows > div { flex-wrap: wrap; }
+}
+
+/* Brand tints for the mobile-banking tools (each keeps its own provider colour) */
+.result-card--pink { --tb-accent: #E2136E; --tb-tint: #fdf2f8; --tb-line: #fbcfe8; }
+.result-card--red { --tb-accent: #EC1C24; --tb-tint: #fef2f2; --tb-line: #fecaca; }
+.result-card--purple { --tb-accent: #8C3494; --tb-tint: #faf5ff; --tb-line: #e9d5ff; }
+.result-card--sky { --tb-accent: #0A6EBD; --tb-tint: #f0f9ff; --tb-line: #bae6fd; }
+.dark .result-card--pink { --tb-accent: #f472b6; --tb-tint: rgba(236, 72, 153, 0.12); --tb-line: rgba(244, 114, 182, 0.3); }
+.dark .result-card--red { --tb-accent: #f87171; --tb-tint: rgba(239, 68, 68, 0.12); --tb-line: rgba(248, 113, 113, 0.3); }
+.dark .result-card--purple { --tb-accent: #c084fc; --tb-tint: rgba(168, 85, 247, 0.13); --tb-line: rgba(192, 132, 252, 0.3); }
+.dark .result-card--sky { --tb-accent: #38bdf8; --tb-tint: rgba(14, 165, 233, 0.12); --tb-line: rgba(56, 189, 248, 0.3); }
+
+/* ---------- Home hero: a short entrance when the page opens ----------
+   The h1 text is always in the page (never hidden), so search engines and the first paint see it at once.
+   Everything is switched off for people who ask for reduced motion. */
+@keyframes hero-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes hero-rise-h { from { opacity: 0.15; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes hero-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hero-rise { animation: hero-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero-h { animation: hero-rise-h 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero-d1 { animation-delay: 90ms; } .hero-d2 { animation-delay: 180ms; } .hero-d3 { animation-delay: 270ms; }
+.hero-d4 { animation-delay: 360ms; } .hero-d5 { animation-delay: 450ms; }
+.hero-accent { position: relative; color: #4f46e5; }
+.dark .hero-accent { color: #a5b4fc; }
+.hero-accent::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -0.06em; height: 0.08em; border-radius: 999px;
+  background: currentColor; opacity: 0.35; transform-origin: left center;
+  animation: hero-bar 0.7s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise, .hero-h, .hero-accent::after { animation: none; }
+}

@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { useTr } from "@/lib/lang";
+import EmptyState from "@/components/ui/EmptyState";
 
 type Item = { id: string; text: string; done: boolean };
 const KEY = "bdtoolshub-todos-v1";
@@ -68,21 +69,21 @@ export default function TodoList() {
         <input value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") add(); }} maxLength={200} placeholder={tr("নতুন কাজ লিখুন...", "Add a new task...")} className={input} />
         <button onClick={add} aria-label={tr("যোগ করুন", "Add")} className="px-4 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700"><Plus className="w-5 h-5" /></button>
       </div>
-      {error && <p className="text-sm text-red-500">{E(error)}</p>}
+      {error && <p role="alert" className="text-sm text-red-500">{E(error)}</p>}
       <div className="flex gap-2">
         <button onClick={() => setFilter("all")} className={tab(filter === "all")}>{tr("সব", "All")}</button>
         <button onClick={() => setFilter("active")} className={tab(filter === "active")}>{tr("বাকি", "Active")}</button>
         <button onClick={() => setFilter("done")} className={tab(filter === "done")}>{tr("শেষ", "Done")}</button>
       </div>
       {shown.length === 0 ? (
-        <p className="text-sm text-slate-500 text-center py-6">{items.length === 0 ? tr("এখনো কোনো কাজ নেই। উপরে লিখে যোগ করুন।", "No tasks yet. Type above to add one.") : tr("এই তালিকায় কিছু নেই।", "Nothing in this list.")}</p>
+        <EmptyState>{items.length === 0 ? tr("এখনো কোনো কাজ নেই। উপরে লিখে যোগ করুন।", "No tasks yet. Type above to add one.") : tr("এই তালিকায় কিছু নেই।", "Nothing in this list.")}</EmptyState>
       ) : (
         <ul className="border border-slate-200 dark:border-slate-700 rounded-xl divide-y divide-slate-100 dark:divide-slate-800">
           {shown.map((i) => (
             <li key={i.id} className="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-800 first:rounded-t-xl last:rounded-b-xl">
               <input type="checkbox" checked={i.done} onChange={() => toggle(i.id)} className="w-5 h-5 accent-indigo-600 shrink-0" aria-label={tr("সম্পন্ন", "Done")} />
               <span className={`flex-1 min-w-0 break-words text-sm ${i.done ? "line-through text-slate-500" : "dark:text-white"}`}>{i.text}</span>
-              <button onClick={() => remove(i.id)} aria-label={tr("মুছুন", "Delete")} className="p-1.5 text-slate-500 hover:text-red-500"><Trash2 className="w-4 h-4" /></button>
+              <button onClick={() => remove(i.id)} aria-label={tr("মুছুন", "Delete")} className="p-2.5 -m-1 text-slate-500 hover:text-red-500"><Trash2 className="w-4 h-4" /></button>
             </li>
           ))}
         </ul>

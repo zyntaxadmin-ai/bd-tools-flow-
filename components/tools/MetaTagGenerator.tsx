@@ -46,23 +46,23 @@ export default function MetaTagGenerator() {
       <div>
         <label className="text-sm font-medium dark:text-slate-200">{tr("Canonical / পেজের URL", "Canonical / page URL")}</label>
         <input value={f.canonical} onChange={(e) => set("canonical", e.target.value)} placeholder="https://example.com/page" className={input} />
-        {badCanon && <p className="text-xs text-red-500 mt-1">{tr("https:// দিয়ে শুরু হওয়া পূর্ণ URL দিন", "Enter a full URL starting with https://")}</p>}
+        {badCanon && <p role="alert" className="text-xs text-red-500 mt-1">{tr("https:// দিয়ে শুরু হওয়া পূর্ণ URL দিন", "Enter a full URL starting with https://")}</p>}
       </div>
       <div>
         <label className="text-sm font-medium dark:text-slate-200">{tr("Open Graph ছবির URL (ঐচ্ছিক)", "Open Graph image URL (optional)")}</label>
         <input value={f.ogImage} onChange={(e) => set("ogImage", e.target.value)} placeholder="https://example.com/image.jpg" className={input} />
-        {badImg && <p className="text-xs text-red-500 mt-1">{tr("https:// দিয়ে শুরু হওয়া পূর্ণ URL দিন", "Enter a full URL starting with https://")}</p>}
+        {badImg && <p role="alert" className="text-xs text-red-500 mt-1">{tr("https:// দিয়ে শুরু হওয়া পূর্ণ URL দিন", "Enter a full URL starting with https://")}</p>}
       </div>
       <div className="flex flex-wrap gap-5">
-        <label className="flex items-center gap-2 text-sm dark:text-slate-200"><input type="checkbox" checked={f.robotsIndex} onChange={() => set("robotsIndex", !f.robotsIndex)} className="w-4 h-4 accent-indigo-600" /> {tr("Google এ index করুক", "Let Google index this page")}</label>
-        <label className="flex items-center gap-2 text-sm dark:text-slate-200"><input type="checkbox" checked={f.robotsFollow} onChange={() => set("robotsFollow", !f.robotsFollow)} className="w-4 h-4 accent-indigo-600" /> {tr("লিংক follow করুক", "Let Google follow links")}</label>
+        <label className="flex items-center gap-2 text-sm min-h-[44px] dark:text-slate-200"><input type="checkbox" checked={f.robotsIndex} onChange={() => set("robotsIndex", !f.robotsIndex)} className="w-5 h-5 accent-indigo-600" /> {tr("Google এ index করুক", "Let Google index this page")}</label>
+        <label className="flex items-center gap-2 text-sm min-h-[44px] dark:text-slate-200"><input type="checkbox" checked={f.robotsFollow} onChange={() => set("robotsFollow", !f.robotsFollow)} className="w-5 h-5 accent-indigo-600" /> {tr("লিংক follow করুক", "Let Google follow links")}</label>
       </div>
       <div>
         <p className="text-sm font-medium dark:text-slate-200 mb-2">{tr("আপনার HTML কোড", "Your HTML code")}</p>
         <pre className="bg-slate-900 text-slate-100 text-xs rounded-xl p-4 overflow-x-auto whitespace-pre">{out}</pre>
       </div>
       <div className="flex gap-3">
-        <button onClick={copy} className="flex-1 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 flex items-center justify-center gap-2">
+        <button onClick={copy} className="flex-1 min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 flex items-center justify-center gap-2">
           {copied ? <><Check className="w-4 h-4" /> Copied!</> : <><Copy className="w-4 h-4" /> Copy</>}
         </button>
         <button onClick={() => setF(EMPTY)} className="px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-1 dark:text-white"><RotateCcw className="w-4 h-4" /> Reset</button>

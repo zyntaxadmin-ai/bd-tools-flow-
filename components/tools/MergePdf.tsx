@@ -74,21 +74,21 @@ export default function MergePdf() {
 
   return (
     <div className="space-y-4">
-      <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 cursor-pointer hover:border-indigo-400 text-center dark:text-slate-200">
+      <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-6 sm:p-8 min-h-[132px] cursor-pointer transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-indigo-600 hover:border-indigo-400 text-center dark:text-slate-200">
         <Upload className="w-6 h-6 text-indigo-600" />
         <span className="text-sm font-medium">{tr("PDF সিলেক্ট করতে ট্যাপ করুন (একাধিক)", "Tap to select PDFs (several)")}</span>
         <span className="text-xs text-slate-500">{tr(`প্রতিটি সর্বোচ্চ ৫০ MB, মোট সর্বোচ্চ ${MAX_FILES}টি`, `Up to 50 MB each, ${MAX_FILES} files max`)}</span>
-        <input type="file" accept="application/pdf,.pdf" multiple onChange={onPick} className="hidden" />
+        <input type="file" accept="application/pdf,.pdf" multiple onChange={onPick} className="sr-only" />
       </label>
       <p className="text-xs text-slate-500">{tr("আপনার ফাইল কোথাও আপলোড হয় না। সব কাজ আপনার ফোন/ব্রাউজারেই হয়।", "Your files are not uploaded anywhere. Everything happens on your phone/browser.")}</p>
-      {error && <p className="text-sm text-red-500">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
 
       {items.length > 0 && (
         <>
           <p className="text-xs text-slate-500">{tr("তীর বাটন দিয়ে ক্রম ঠিক করুন। উপরেরটি প্রথমে বসবে।", "Use the arrows to set the order. The top file comes first.")}</p>
           <OrderedFileList items={items.map((x) => ({ id: x.id, name: x.file.name, sub: fmtBytes(x.file.size) }))} onMove={move} onRemove={remove} />
           <div className="flex gap-3">
-            <button onClick={merge} disabled={busy} className="flex-1 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 disabled:opacity-60">
+            <button onClick={merge} disabled={busy} className="flex-1 min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 disabled:opacity-60">
               {busy ? tr("জোড়া লাগছে...", "Merging...") : tr("PDF জোড়া দিন", "Merge PDFs")}
             </button>
             <button onClick={reset} aria-label="Reset" className="px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl dark:text-white"><RotateCcw className="w-4 h-4" /></button>
@@ -97,9 +97,9 @@ export default function MergePdf() {
       )}
 
       {result && (
-        <div className="space-y-3 border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/20 rounded-xl p-4">
+        <div className="result-card space-y-3 tabular-nums">
           <p className="text-sm text-center dark:text-white">{tr(`মোট ${result.pages}টি পেজ, সাইজ ${fmtBytes(result.size)}`, `${result.pages} pages in total, ${fmtBytes(result.size)}`)}</p>
-          <button onClick={() => downloadUrl(result.url, "merged.pdf")} className="w-full py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 flex items-center justify-center gap-2"><Download className="w-4 h-4" /> {tr("PDF ডাউনলোড", "Download PDF")}</button>
+          <button onClick={() => downloadUrl(result.url, "merged.pdf")} className="w-full min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 flex items-center justify-center gap-2"><Download className="w-4 h-4" /> {tr("PDF ডাউনলোড", "Download PDF")}</button>
         </div>
       )}
     </div>

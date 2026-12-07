@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { useTr } from "@/lib/lang";
+import EmptyState from "@/components/ui/EmptyState";
 
 // NOTE: Tax rules change every budget. Check the NBR site and edit these numbers.
 // Source: Finance Act 2026 (individual taxpayers, income year 2026-27). Checked against several published summaries.
@@ -120,14 +121,17 @@ export default function IncomeTaxCalculator() {
           <p className="text-xs text-slate-500 mt-1">{tr("সাধারণত ৫,০০০। নতুন করদাতার ১,০০০ বলে জানা যায়, সেক্ষেত্রে বদলে নিন।", "Usually 5,000. New taxpayers are reported to pay 1,000, so change it if that applies.")}</p>
         </div>
       </div>
-      {error && <p className="text-sm text-red-500">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
       <div className="flex gap-3">
-        <button onClick={calculate} className="flex-1 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700">{tr("আয়কর হিসাব করুন", "Calculate Tax")}</button>
+        <button onClick={calculate} className="flex-1 min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700">{tr("আয়কর হিসাব করুন", "Calculate Tax")}</button>
         <button onClick={reset} aria-label="Reset" className="px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl dark:text-white"><RotateCcw className="w-4 h-4" /></button>
       </div>
 
+      {!res && !error && (
+        <EmptyState>{tr("বার্ষিক আয় লিখে \"আয়কর হিসাব করুন\" চাপুন। কর কত হলো এবং স্ল্যাব অনুযায়ী হিসাব এখানে দেখাবে।", "Enter your yearly income and press Calculate Tax. The tax due and the slab-by-slab working will show here.")}</EmptyState>
+      )}
       {res && (
-        <div className="rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/20 p-5 space-y-2">
+        <div className="result-card space-y-2 tabular-nums" aria-live="polite">
           <div className="flex justify-between text-sm dark:text-white"><span>{tr("করযোগ্য আয় (বছরে)", "Taxable income (per year)")}</span><span className="font-semibold">{money(res.taxable)}</span></div>
           <div className="flex justify-between text-sm dark:text-white"><span>{tr("করমুক্ত সীমা", "Tax-free limit")}</span><span className="font-semibold">{money(res.limit)}</span></div>
           {res.net === 0 && res.taxable <= res.limit ? (
@@ -145,7 +149,7 @@ export default function IncomeTaxCalculator() {
               <div className="flex justify-between text-sm dark:text-white"><span>{tr("বিনিয়োগ রেয়াত", "Investment rebate")}</span><span className="font-semibold">- {money(res.rebate)}</span></div>
               {res.minApplied && <p className="text-xs text-amber-600">{tr("হিসাব করা কর ন্যূনতম করের কম, তাই ন্যূনতম কর ধরা হয়েছে।", "The calculated tax is below the minimum tax, so the minimum tax applies.")}</p>}
               <div className="h-px bg-indigo-200 dark:bg-indigo-900" />
-              <div className="flex justify-between font-bold text-lg dark:text-white"><span>{tr("আয়কর (বছরে)", "Income tax (per year)")}</span><span className="text-indigo-600">{money(res.net)} {tr("টাকা", "taka")}</span></div>
+              <div className="pt-1"><p className="result-label">{tr("আয়কর (বছরে)", "Income tax (per year)")}</p><p className="result-figure text-indigo-700 dark:text-indigo-300">{money(res.net)} <span className="text-base font-medium">{tr("টাকা", "taka")}</span></p></div>
               <div className="flex justify-between text-sm dark:text-white"><span>{tr("মাসে প্রায়", "About per month")}</span><span className="font-semibold">{money(res.net / 12)}</span></div>
               <div className="flex justify-between text-sm dark:text-white"><span>{tr("কর ÷ করযোগ্য আয়", "Tax ÷ taxable income")}</span><span className="font-semibold">{res.taxable > 0 ? ((res.net / res.taxable) * 100).toFixed(2) : "0.00"}%</span></div>
             </>

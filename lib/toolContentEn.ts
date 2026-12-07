@@ -5,7 +5,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "age-calculator": {
     title: "Age Calculator",
     desc: "Find your exact age from your date of birth today or on any date, in years, months and days, with total months, weeks and hours, the weekday you were born and your next birthday.",
-    howTo: ["Select your date of birth", "Keep the \"Age as on\" date as today, or enter the date a form asks for", "Click Calculate", "Read your age in years, months and days, the totals, your birth weekday and your next birthday"],
+    howTo: ["Select your date of birth", "Keep the \"Age as on\" date as today, or enter the fixed date a form asks for", "The date of birth must be before the age-as-on date, or the tool shows an error", "Click Calculate", "Read your age in years, months and days, the totals, your birth weekday and your next birthday"],
     faqs: [
       { q: "How do I calculate my age from my date of birth?", a: "Select your date of birth and click Calculate. The tool counts completed years first, then completed months, then the days left over." },
       { q: "What is my age today?", a: "The \"Age as on\" date is today by default, so entering only your date of birth gives your current age in years, months and days." },
@@ -23,7 +23,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "gpa-calculator-bd": {
     title: "GPA Calculator BD (SSC and HSC)",
     desc: "SSC and HSC GPA calculator for Bangladesh. Enter grades or marks, add the 4th subject, and see the GPA with every step. Free for all education boards.",
-    howTo: ["Choose SSC (9 subjects) or HSC (6 subjects)", "Choose to enter grades or marks", "Enter the main subjects and the 4th subject if you have one", "Press Calculate GPA and read the step-by-step working"],
+    howTo: ["Choose SSC (9 subjects) or HSC (6 subjects)", "Enter grades or marks, whichever is easier", "Enter the main subjects and the 4th subject if you have one", "Click Calculate GPA", "Read the step-by-step working and check it against your marksheet"],
     faqs: [
       { q: "How is GPA calculated?", a: "Add the grade points of the main subjects, add the 4th subject points above 2.00, then divide by the number of main subjects: 9 for SSC and 6 for HSC." },
       { q: "What if a subject is F?", a: "The GPA shows 0.00 and the result is Fail. The tool also tells you which subject is F." },
@@ -33,6 +33,12 @@ export const TOOL_EN: Record<string, ToolEn> = {
       { q: "How many points does the 4th subject add?", a: "A+ adds 3.00, A adds 2.00, A- adds 1.50 and B adds 1.00. C, D and F add nothing, and an F in the 4th subject does not fail you." },
       { q: "Is GPA 5 the same as Golden A+?", a: "No. Golden A+ means A+ in every subject. GPA 5.00 can also come from the 4th subject bonus." },
       { q: "Is this the official result?", a: "No, it is an estimate. The official result is the one your education board publishes." },
+      { q: "What score do I need for GPA 5?", a: "A+ (80 or above) in every main subject. Bonus points from the 4th subject can also bring the GPA to 5.00." },
+      { q: "How do marks turn into grades?", a: "80-100 is A+ (5.00), 70-79 A (4.00), 60-69 A- (3.50), 50-59 B (3.00), 40-49 C (2.00), 33-39 D (1.00) and 0-32 F (0.00)." },
+      { q: "Is the calculation the same for every board?", a: "Dhaka, Rajshahi, Chattogram, Cumilla, Jashore, Barishal, Sylhet, Dinajpur and Mymensingh boards use the same general grading. Madrasa and technical boards can have a different number of subjects, so check your marksheet." },
+      { q: "Can GPA be more than 5.00?", a: "No. If bonus points push the total quotient above 5, the tool still shows 5.00. For example, A+ in 8 subjects and A in 1, with A+ in the 4th subject, gives a quotient of 5.22 but a GPA of 5.00." },
+      { q: "How many decimal places does the GPA show?", a: "Two, rounded. The quotient in the step-by-step working is also shown to two decimals. The result published by your board is final." },
+      { q: "Are my marks or grades stored anywhere?", a: "No. All the calculation happens on your phone or in your browser. No marks or grades are sent or saved anywhere." },
     ],
   },
   "bkash-calculator": {
@@ -72,7 +78,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "percentage-calculator": {
     title: "Percentage Calculator",
     desc: "Every percentage calculation in one place: Y% of X, what percent, increase or decrease, VAT, discounts and percentage points. Step by step working, free.",
-    howTo: ["Pick the type of question from the tabs at the top (for example Y% of X, or Discount)", "Fill in the blanks of the sentence. Bangla or English digits both work", "See the result, the step by step working and the 100-cell picture", "Copy, share or save the result if you need it"],
+    howTo: ["Pick the type of question from the tabs at the top (for example Y% of X, or Discount)", "Fill in the blanks of the sentence. Bangla or English digits both work", "See the result, the step by step working and the 100-cell picture", "Copy, share or save the result if you need it", "Saved calculations stay in the \"Saved calculations\" list below and are kept only in your browser. Tap any saved item to open it again. Press \"Clear\" to empty the blanks before a new calculation."],
     faqs: [
       { q: "What is the percentage formula?", a: "Part ÷ total × 100. For example, 20 out of 50 is 20 ÷ 50 × 100 = 40%. To find a percentage of a number, use number × percent ÷ 100." },
       { q: "What is 15% of 200?", a: "200 × 15 ÷ 100 = 30." },
@@ -91,7 +97,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "bmi-calculator": {
     title: "BMI Calculator",
     desc: "Find your BMI in kg or lb and cm or feet and inches. See your category on the WHO or South Asian scale, the healthy weight range for your height, and a BMI chart.",
-    howTo: ["Enter your weight in kg or pounds", "Enter your height in feet and inches or cm", "Pick the WHO international or South Asian standard", "See your BMI, category and healthy weight range"],
+    howTo: ["Enter your weight in kg or pounds", "Enter your height in feet and inches or cm", "Pick the WHO international or South Asian standard", "See your BMI, category and healthy weight range", "If you like, add your age (optional) and copy the result"],
     faqs: [
       { q: "What is BMI?", a: "Body mass index (BMI) is a number that compares your weight with your height. It helps flag underweight, normal weight, overweight and obesity. It is a screening measure, not a diagnosis." },
       { q: "How is BMI calculated?", a: "Weight in kg divided by height in metres squared. For example 70 kg at 170 cm (1.7 m) gives 70 ÷ 2.89 = about 24.2. In pounds and inches it is 703 × weight (lb) ÷ height (in) squared." },
@@ -101,6 +107,8 @@ export const TOOL_EN: Record<string, ToolEn> = {
       { q: "Am I overweight at a BMI of 25?", a: "A BMI of 25 is where the WHO overweight range begins, but BMI alone does not say you have too much body fat. Doctors also look at muscle, age, waist size, blood pressure and blood tests." },
       { q: "Is BMI accurate for everyone?", a: "No. It may be inaccurate for children, teenagers, pregnant women, athletes and older adults because it cannot tell muscle from fat. Please consult a doctor." },
       { q: "Can I use it for children?", a: "No. This calculator is for adults aged 20 and over. For ages 2 to 19, BMI is read as a percentile for age and sex, so use a child BMI chart or ask a doctor." },
+      { q: "Why does the same BMI show different categories under the two standards?", a: "Because the South Asian view has extra action points at 23 and 27.5. For example, at 65 kg and 5 ft 5 in the BMI is 23.8, which is normal on the WHO scale but increased risk on the South Asian scale." },
+      { q: "What is BMI Prime?", a: "BMI Prime is your BMI divided by the upper limit (25 on the WHO scale, 23 on the South Asian scale). Below 1 means your BMI is under that limit. It does not diagnose anything." },
     ],
   },
   "emi-calculator-bd": {
@@ -125,7 +133,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "land-calculator-bd": {
     title: "Land Calculator Bangladesh (Shatak, Katha, Bigha, Acre)",
     desc: "Free land calculator for Bangladesh. Convert shatak (decimal), katha, bigha, acre, kani, gonda, square feet and hectare, and work out land price. You can change the katha size for your area.",
-    howTo: ["Enter the land amount and pick its unit", "Open the settings line to change square feet per katha or katha per bigha for your area", "Read every unit at once, copy a value, or share the result", "Optionally enter a price per unit to get the total land price"],
+    howTo: ["Enter the land amount and pick its unit", "Open the settings line to change square feet per katha or katha per bigha for your area", "Read every unit at once, copy a value, or share the result", "If you have measurements, work out the area in the length × width section and take it into the converter", "Optionally enter a price per unit to get the total land price"],
     faqs: [
       { q: "How many square feet is 1 shatak?", a: "1 shatak (decimal) = 435.6 square feet. 100 shatak make 1 acre (43,560 square feet)." },
       { q: "How many shatak are in 1 acre?", a: "1 acre = 100 shatak (decimal) = 43,560 square feet, which is about 60.5 katha at 720 square feet per katha." },
@@ -134,12 +142,15 @@ export const TOOL_EN: Record<string, ToolEn> = {
       { q: "How many shatak is 1 kani?", a: "The common measure of Chattogram and Noakhali is 1 kani = 40 shatak (17,424 square feet) = 20 gonda. Other areas can use different values." },
       { q: "Can I work out land price with this tool?", a: "Yes. Enter the land amount, then a price per shatak, katha, bigha or acre, and the total price is shown." },
       { q: "Can I rely on this for a deed or registration?", a: "No. It gives a quick estimate. Always check the deed, khatian and your surveyor's measurement." },
+      { q: "How do I measure land that is not a rectangle?", a: "Split the plot into smaller rectangles and triangles. The tool works out one shape at a time, so work out each area separately and add them up. For exact measurements, use a surveyor." },
+      { q: "Can I enter measurements in metres or yards instead of feet?", a: "Yes. Choose feet, metres or yards (gaz) under \"Length unit\". In gaz, 1 gaz is taken as 3 feet." },
+      { q: "If I know the price per shatak, what is the price per katha?", a: "Price per katha = price per shatak × square feet in a katha ÷ 435.6. With a 720 sq ft katha and 8,00,000 taka per shatak, one katha costs about 13,22,314 taka." },
     ],
   },
   "password-generator": {
     title: "Strong Password Generator",
     desc: "Generate secure random passwords. They are created in your browser and never saved.",
-    howTo: ["Set the password length with the slider. It can be from 8 to 64 characters.", "Tick the character types you want from uppercase, lowercase, numbers and symbols. Optionally exclude confusing characters (0, O, 1, l, I).", "See the new password and the strength bar in the box at the top. Press \"New\" to generate another one.", "Press Copy and paste the password into your password manager or account form."],
+    howTo: ["Set the password length with the slider. It can be from 8 to 64 characters.", "Tick the character types you want from uppercase, lowercase, numbers and symbols. Optionally exclude confusing characters (0, O, 1, l, I).", "See the new password and the strength bar in the box at the top. Press \"New\" to generate another one.", "Press Copy and paste the password into your password manager or account form.", "If you untick every option, the message \"Select at least one option\" appears and no password is shown, so keep at least one type on. The password is generated in your browser and is not sent or saved anywhere."],
     faqs: [
       { q: "Is my password saved anywhere?", a: "No. Passwords are generated in your browser and are not sent to any server or saved. Once you leave the page or generate a new one, the old one is gone." },
       { q: "How long should a password be?", a: "At least 12 to 16 characters is a good start, and longer for important accounts. The tool goes up to 64 characters. More characters make a password harder to guess." },
@@ -173,7 +184,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "cgpa-calculator": {
     title: "CGPA Calculator BD",
     desc: "Calculate your semester GPA and CGPA from course grades and credits. Add your previous CGPA to see the updated one. Includes a grade point table and 4.00 and 5.00 scales.",
-    howTo: ["On the \"By course\" tab, enter each course's grade and credits", "If you have a previous CGPA and credits, enter them in the box below (optional)", "See your semester GPA and updated CGPA straight away", "If you already know semester GPAs, use the \"From semester GPA\" tab"],
+    howTo: ["On the \"By course\" tab, enter the grade and credit of each course", "If you have a previous CGPA and credits, enter them in the boxes below (optional)", "See the semester GPA and the new CGPA straight away", "If you already know semester GPAs, use the \"From semester GPA\" tab", "Check the result against your university's grade sheet"],
     faqs: [
       { q: "How is CGPA calculated?", a: "Each course's grade point is multiplied by its credits, the results are added, then divided by the total credits. Formula: CGPA = Σ(grade point × credits) ÷ total credits." },
       { q: "What is the difference between GPA and CGPA?", a: "GPA is the average result of one semester. CGPA is the credit-weighted average across all semesters so far." },
@@ -183,12 +194,15 @@ export const TOOL_EN: Record<string, ToolEn> = {
       { q: "How do I convert CGPA to percentage?", a: "There is no single formula that every university uses. Check your university's grading policy or conversion formula, because this tool does not assume one." },
       { q: "How does a retake or improvement change the result?", a: "The rules differ between universities. Some replace the old grade with the new one, others count both. In the tool you can remove the old course and enter the new grade, but check the final result with your university." },
       { q: "Is the calculation the same at every university?", a: "No. Grading systems and retake or improvement rules differ. Check your final CGPA with your university." },
+      { q: "If every course has the same credit, can I just average the grade points?", a: "Yes. With equal credits the simple average and the credit-weighted average are the same. With different credits a simple average is wrong, because a course with more credits counts for more." },
+      { q: "What GPA do I need next semester to reach a target CGPA?", a: "Formula: needed GPA = (target CGPA × (previous credits + new credits) − previous CGPA × previous credits) ÷ new credits. If the answer is above the top of the scale, you cannot reach the target in one semester." },
+      { q: "Are my grades or credits stored anywhere?", a: "No. All the calculation happens on your phone or in your browser. No grade or credit is sent or saved anywhere." },
     ],
   },
   "unit-converter": {
     title: "Unit Converter",
     desc: "Convert length, weight, temperature, area, volume, speed and data size in one place.",
-    howTo: ["Pick a category from the buttons at the top: length, weight, temperature, area, volume, speed or data size.", "Type a number in the \"Value\" box. Decimals are accepted.", "Choose units in the \"From\" and \"To\" lists. Press the swap button in the middle to reverse them.", "Read the full line in the result box, such as \"1 Metre (m) = 3.280839895 Foot (feet)\"."],
+    howTo: ["Pick a category from the buttons at the top: length, weight, temperature, area, volume, speed or data size.", "Type a number in the \"Value\" box. Decimals are accepted.", "Choose units in the \"From\" and \"To\" lists. Press the swap button in the middle to reverse them.", "Read the full line in the result box, such as \"1 Metre (m) = 3.280839895 Foot (feet)\".", "If a temperature is below absolute zero (−273.15°C), the tool shows a red message. For data size, 1 KB is taken as 1,024 bytes, and a note below the result says so."],
     faqs: [
       { q: "How many centimetres is 1 inch?", a: "1 inch = 2.54 centimetres. Choose inch to cm in the length category to see it." },
       { q: "How many bytes is 1 KB?", a: "This tool treats 1 KB as 1024 bytes and 1 MB as 1024 KB. Some manufacturers use 1 KB = 1000 bytes, so there can be a small gap from the size printed on storage devices." },
@@ -206,7 +220,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "bill-calculator": {
     title: "Bill Splitter",
     desc: "Split a bill with friends. Add VAT, service charge and tip to see the amount per person.",
-    howTo: ["Enter the total bill in taka, for example 2400.", "Enter how many people are sharing. It starts at 2, and you can change it.", "If the bill has VAT or a service charge, or you want to add a tip, enter the percentage. Leave the box empty if not.", "Check the per-person amount, VAT, tip and grand total below. Press Reset to start a new calculation."],
+    howTo: ["Enter the total bill in taka, for example 2400.", "Enter how many people are sharing. It starts at 2, and you can change it.", "If the bill has VAT or a service charge, or you want to add a tip, enter the percentage. Leave the box empty if not.", "Check the per-person amount, VAT, tip and grand total below. Press Reset to start a new calculation.", "The number of people must be a whole number from 1 to 1000. If the bill is not above 0, or VAT and tip go outside 0 to 100%, the tool shows a red message and no result. Fix the value and the result comes back."],
     faqs: [
       { q: "How are VAT and tip added?", a: "Each one is calculated separately as a percentage of the original bill and then added to it. The tip is not calculated on the VAT-inclusive amount." },
       { q: "What if the per-person amount has decimals?", a: "It is shown up to two decimal places. When you actually pay, round it up or down however suits your group." },
@@ -217,12 +231,13 @@ export const TOOL_EN: Record<string, ToolEn> = {
       { q: "Does it only work when everyone shares equally?", a: "Yes, it divides the total into equal parts. It has no per-item split. If people ordered very different amounts, calculate each person's own part separately." },
       { q: "What if I do not want to add a tip?", a: "Leave the tip box empty and it is treated as 0. The VAT box works the same way." },
       { q: "Are my numbers sent anywhere?", a: "No. The calculation runs in your browser and no figures are sent to a server." },
+      { q: "How do I split when everyone ate different amounts?", a: "Work out each person's own food × (1 + VAT% + tip%). For example, if 15% is added the multiplier is 1.15. The tool only splits equally, so do this by hand or on a calculator." },
     ],
   },
   "date-difference-calculator": {
     title: "Date Difference Calculator",
     desc: "Find the difference between two dates in years, months, days and total days, or add or subtract days from a date.",
-    howTo: ["Choose the \"Difference between dates\" tab or the \"Add/subtract days\" tab.", "For a difference, enter the start and end dates. For add or subtract, enter one start date.", "In add/subtract, pick Add (+) or Subtract (−), then type numbers in the years, months and days boxes. Leave any box you do not need empty.", "Read the years, months, days, total days and weeks, or the resulting date with its weekday. Press Reset before a new calculation."],
+    howTo: ["Choose the \"Difference between dates\" tab or the \"Add/subtract days\" tab.", "For a difference, enter the start and end dates. For add or subtract, enter one start date.", "In add/subtract, pick Add (+) or Subtract (−), then type numbers in the years, months and days boxes. Leave any box you do not need empty.", "Read the years, months, days, total days and weeks, or the resulting date with its weekday. Press Reset before a new calculation.", "The add/subtract boxes need 0 or a positive whole number, so decimals and negative numbers are not accepted. To go backwards, pick Subtract (−) instead of typing a negative number."],
     faqs: [
       { q: "How do I find the number of days between two dates?", a: "Open the \"Difference between dates\" tab and enter the start and end dates. Besides years, months and days, the tool shows the total days separately." },
       { q: "How are months and days counted?", a: "Whole months from the start date are counted first, and the remaining days are shown separately. Adding months from the 31st stops at the last day of shorter months." },
@@ -281,7 +296,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "image-compressor": {
     title: "Image Compressor",
     desc: "Reduce image size in KB or MB and set the quality yourself. Images are not uploaded; everything happens on your device.",
-    howTo: ["Tap the upload area and select an image (up to 25 MB).", "Choose JPEG or WebP and set the quality slider. It starts at 70%.", "If needed, enter a maximum width in pixels. The aspect ratio is kept.", "Check the before, after and saved figures. When the size is right, press Download."],
+    howTo: ["Tap the upload area and select an image (up to 25 MB).", "Choose JPEG or WebP and set the quality slider. It starts at 70%.", "If needed, enter a maximum width in pixels. The aspect ratio is kept.", "Check the before, after and saved figures. When the size is right, press Download.", "If the image is already small or compressed, the size can go up instead. The tool then shows a warning; lower the quality and try again. Press \"New image\" to work on another picture."],
     faqs: [
       { q: "Is my image uploaded anywhere?", a: "No. Compression happens entirely in your browser and the image never leaves your device." },
       { q: "Why JPEG or WebP and not PNG?", a: "PNG is lossless, so lowering quality does not reduce its size. JPEG and WebP shrink when quality is lowered. A PNG you add here is converted to JPEG or WebP." },
@@ -298,7 +313,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "image-resizer": {
     title: "Image Resizer",
     desc: "Change image width and height in pixels. Includes passport-size presets. Images are not uploaded.",
-    howTo: ["Tap the \"Tap to select an image\" area and pick a JPG, PNG or WebP image (up to 25 MB).", "Tap a preset (such as Passport 413×531) or type a width and height in pixels.", "Keep Lock on to preserve the aspect ratio. If you turn Lock off, choose crop to fill or stretch to fill, then set the format and quality.", "Tap \"Resize\", check the preview and new size, then tap \"Download\"."],
+    howTo: ["Tap the \"Tap to select an image\" area and pick a JPG, PNG or WebP image (up to 25 MB).", "Tap a preset (such as Passport 413×531) or type a width and height in pixels.", "Keep Lock on to preserve the aspect ratio. If you turn Lock off, choose crop to fill or stretch to fill, then set the format and quality.", "Tap \"Resize\", check the preview and new size, then tap \"Download\".", "\"Crop to fill from the centre\" trims the edges of the picture to match the size, while \"Stretch to fill\" may distort it. Pick whichever suits your use. Press \"New image\" to work on another picture."],
     faqs: [
       { q: "How many pixels is a passport photo?", a: "A 3.5 × 4.5 cm photo at 300 DPI is about 413 × 531 pixels. Follow the form or website's own instructions if they differ." },
       { q: "What does keeping the aspect ratio (Lock) mean?", a: "With Lock on, changing the width adjusts the height automatically so the image is not distorted. Changing the height adjusts the width the same way." },
@@ -315,7 +330,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "image-converter": {
     title: "Image Converter",
     desc: "Convert images between JPG, PNG and WebP. Nothing is uploaded; it all happens in your browser.",
-    howTo: ["Tap the upload area and select a JPG, PNG or WebP image (up to 25 MB).", "Choose the target format: JPG, PNG or WebP.", "For JPG or WebP, adjust the quality slider. It starts at 90%.", "Check the preview and the new size, then press Download. Use New image to start with another file."],
+    howTo: ["Tap the upload area and select a JPG, PNG or WebP image (up to 25 MB).", "Choose the target format: JPG, PNG or WebP.", "For JPG or WebP, adjust the quality slider. It starts at 90%.", "Check the preview and the new size, then press Download. Use New image to start with another file.", "When you convert to JPG, transparent areas turn white because JPG does not support transparency. To keep a transparent background, choose PNG or WebP."],
     faqs: [
       { q: "Is my image uploaded anywhere?", a: "No. The conversion happens on your phone or in your browser and the image never goes to a server." },
       { q: "What happens to transparency when converting PNG to JPG?", a: "JPG does not support transparency, so transparent areas become white. To keep a transparent background, choose PNG or WebP." },
@@ -343,13 +358,14 @@ export const TOOL_EN: Record<string, ToolEn> = {
       { q: "Can I make a QR from plain text instead of a link?", a: "Yes. Any text such as a name, a number or a short message works. When scanned, the phone's scanner shows the text. For links, many scanners offer to open them directly." },
       { q: "Can I put a logo in the middle?", a: "This tool has no logo option. You can only set the text, colours, size and error correction level. If you add a logo in another image editor, scan the result carefully." },
       { q: "Is my text or link sent anywhere?", a: "No, the QR is generated in your browser. Your text is not sent to a server." },
-      { q: "Why does it say the QR could not be created?", a: "This usually happens when the text is too long. Shorten it or remove extra parts of the link, such as tracking parameters. If the box is empty, no QR is shown." },
+      { q: "Why does it say the QR could not be created?", a: "This usually happens when the text is too long. Shorten it, remove extra parts of the link such as tracking parameters, or lower the error correction level. If the box is empty, no QR is shown." },
+      { q: "Will 1500 characters work at level H?", a: "Not for ordinary text or links. A QR has its own capacity, and even at the highest version, level H holds up to 1273 bytes. So 1500 bytes of text shows \"Could not create the QR\". At level Q (1663 bytes), M (2331) or L (2953) that text fits. Bangla letters take more bytes, so the limit arrives sooner with Bangla text." },
     ],
   },
   "character-counter": {
     title: "Character Counter",
     desc: "Count characters with and without spaces, and check limits for SMS, X, SEO title and description.",
-    howTo: ["Type your text into the box, or paste it from somewhere else.", "Check the count with spaces, without spaces and the number of lines as you type.", "Pick the limit you need: SMS, X post, SEO title, meta description or Instagram bio.", "Read the bar and the message to see how many characters are left or over, then edit your text. Press Clear to empty the box."],
+    howTo: ["Type your text into the box, or paste it from somewhere else.", "Check the count with spaces, without spaces and the number of lines as you type.", "Pick the limit you need: SMS, X post, SEO title, meta description or Instagram bio.", "Read the bar and the message to see how many characters are left or over, then edit your text. Press Clear to empty the box.", "Counting may differ slightly between platforms, especially for emoji or links. For SEO titles and descriptions, Google truncates by pixel width, so treat the number as approximate."],
     faqs: [
       { q: "How many characters fit in an SMS?", a: "A single English (GSM) SMS holds 160 characters and a Bangla or Unicode SMS holds 70 per part. Longer messages are sent as multiple SMS, though rules can differ slightly between operators." },
       { q: "How long should an SEO title be?", a: "Generally around 50 to 60 characters. Google truncates by pixel width, so this is an approximate limit." },
@@ -366,7 +382,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "color-picker": {
     title: "Color Picker",
     desc: "Pick a colour or type a HEX code to see the HEX, RGB and HSL values, and copy them in one tap.",
-    howTo: ["Tap the Pick a colour box and choose your colour, or type a HEX code in the next field (for example #4F46E5 or #FFF).", "Check the large preview box to confirm the colour looks right.", "Read the HEX, RGB and HSL values shown in separate rows below.", "Tap the copy button beside the format you need, then paste it into your CSS or design software."],
+    howTo: ["Tap the Pick a colour box and choose your colour, or type a HEX code in the next field (for example #4F46E5 or #FFF).", "Check the large preview box to confirm the colour looks right.", "Read the HEX, RGB and HSL values shown in separate rows below.", "Tap the copy button beside the format you need, then paste it into your CSS or design software.", "A HEX code needs 3 or 6 characters (0-9 and A-F), with or without the #, for example #4F46E5 or #FFF. A wrong code shows a red message."],
     faqs: [
       { q: "What is the difference between HEX, RGB and HSL?", a: "They are three ways to write the same colour. HEX and RGB mix red, green and blue, while HSL uses hue, saturation and lightness." },
       { q: "Does it accept 3-digit HEX codes?", a: "Yes. If you enter #FFF, the tool treats it as #FFFFFF by doubling each digit." },
@@ -417,11 +433,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "keyword-density-checker": {
     title: "Keyword Density Checker",
     desc: "Paste your text and see the density (%) of your target keywords. Also shows the most used 1, 2 and 3 word phrases, a keyword stuffing warning and a CSV download. Works for Bangla and English.",
-    howTo: [
-      "Paste your text or article into the box (or tap a sample button)",
-      "If you have target keywords, enter them one per line in the next box (up to 10)",
-      "See the count and density of your target keywords and the most used words. Copy or download CSV if needed",
-    ],
+    howTo: ["Paste your text or article into the box (or tap a sample button)", "If you have target keywords, enter them one per line in the next box (up to 10)", "Turn the ignore short words and ignore common words options on or off as needed", "Tap the 1, 2 or 3 words button to see the most used words and phrases", "See the count and density of your target keywords. Copy the results or download CSV if needed"],
     faqs: [
       { q: "What is keyword density?", a: "It is the share of your total words that a word or phrase makes up. It shows whether your main topic comes through, or whether one word is repeated too much." },
       { q: "How is keyword density calculated?", a: "Times the keyword appears ÷ total words in the text × 100. For example, a keyword that appears 10 times in a 500-word text has a density of 2%." },
@@ -439,7 +451,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "stopwatch-timer": {
     title: "Online Stopwatch & Timer",
     desc: "Free online stopwatch (stop watch) with laps and a countdown timer that beeps at the end, on one page. Includes full screen, keyboard shortcuts and 1, 5 and 10 minute presets.",
-    howTo: ["Choose the Stopwatch or the Countdown timer tab.", "On the stopwatch, press Start. On the timer, first enter hours, minutes and seconds or tap a preset such as 1, 5 or 10 minutes, then press Start.", "While the stopwatch runs, press Lap to record a lap. Press Pause to stop and Reset to return to zero.", "Use the full screen button beside the tabs to show it on a big screen. The timer beeps when the time is up."],
+    howTo: ["Choose the Stopwatch or the Countdown timer tab.", "On the stopwatch, press Start. On the timer, first enter hours, minutes and seconds or tap a preset such as 1, 5 or 10 minutes, then press Start.", "While the stopwatch runs, press Lap to record a lap. Press Pause to stop and Reset to return to zero.", "Use the full screen button beside the tabs to show it on a big screen. The timer beeps when the time is up.", "On a large screen you can press Space for Start/Pause, L for Lap and R for Reset on the keyboard. Keep the page open while the timer runs, because a locked phone or a closed tab may stop the sound."],
     faqs: [
       { q: "How do I use the online stopwatch?", a: "Press Start on the Stopwatch tab and the time keeps running. Pause stops it, pressing Start (Resume) again carries on from where it stopped, and Reset clears everything to zero." },
       { q: "What is the difference between a stopwatch and a timer?", a: "A stopwatch counts up from 0, for example to measure how long something took. A timer (countdown) counts down from the time you set and tells you when it reaches zero." },
@@ -456,7 +468,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "todo-list": {
     title: "To-Do List",
     desc: "Make a daily task list and tick things off. No signup, and the list stays in your browser.",
-    howTo: ["Type the task name in the top box (up to 200 characters).", "Tap the + button or press Enter. The new task is placed at the top of the list.", "When the task is done, tap the checkbox beside it. The text gets a strike-through.", "Use the All, Active and Done tabs to filter. Tap the bin icon to delete a task, or clear all completed ones at once."],
+    howTo: ["Type the task name in the top box (up to 200 characters).", "Tap the + button or press Enter. The new task is placed at the top of the list.", "When the task is done, tap the checkbox beside it. The text gets a strike-through.", "Use the All, Active and Done tabs to filter. Tap the bin icon to delete a task, or clear all completed ones at once.", "Your list is saved only on this phone or browser and is never sent anywhere. Clearing your browser data will also clear the list."],
     faqs: [
       { q: "Where is my list saved?", a: "Only on your phone or browser (local storage), not on any server. The list will not appear on other devices." },
       { q: "What happens if I clear my browser data?", a: "The list will be cleared too. Keep anything important written down somewhere else." },
@@ -473,7 +485,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "random-number-generator": {
     title: "Random Number Generator",
     desc: "Generate random numbers in a range, plus a coin flip and dice roll.",
-    howTo: ["In the Numbers tab enter the minimum and maximum, for example 1 and 100.", "Enter how many numbers you need (1 to 1000). Turn on the different-numbers option if you want no repeats, and the sort option to arrange smallest to largest.", "Tap Generate numbers and read the result.", "Tap Copy all to copy the numbers. Switch the tab at the top if you want a coin flip or dice instead."],
+    howTo: ["In the Numbers tab enter the minimum and maximum, for example 1 and 100.", "Enter how many numbers you need (1 to 1000). Turn on the different-numbers option if you want no repeats, and the sort option to arrange smallest to largest.", "Tap Generate numbers and read the result.", "Tap Copy all to copy the numbers. Switch the tab at the top if you want a coin flip or dice instead.", "Results come from your browser's secure random generator (crypto). If \"different numbers\" is on and you ask for more than the range holds, the tool shows a message. The range can go up to 1 billion."],
     faqs: [
       { q: "Are the numbers really random?", a: "They come from the browser's crypto generator, which is stronger than plain Math.random. For official or legal lotteries, however, use an approved method." },
       { q: "What is the limit when I want different numbers?", a: "The count you ask for cannot exceed the number of values in the range. For example, 1 to 10 gives at most 10 different numbers." },
@@ -490,7 +502,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "countdown-timer": {
     title: "Countdown Timer",
     desc: "Enter an event date to see the days, hours, minutes and seconds left, live.",
-    howTo: ["Type an event name, such as Exam, Wedding or Trip (up to 80 characters).", "Pick the date and time.", "Watch the days, hours, minutes and seconds change every second in the boxes below.", "For a new event, press Reset and enter a new name and date."],
+    howTo: ["Type an event name, such as Exam, Wedding or Trip (up to 80 characters).", "Pick the date and time.", "Watch the days, hours, minutes and seconds change every second in the boxes below.", "For a new event, press Reset and enter a new name and date.", "If the time has passed, the tool shows how long ago it was. Eid, Ramadan and holiday dates change every year, so set the date yourself. Your event is saved only in this browser."],
     faqs: [
       { q: "How does the countdown timer work?", a: "You give a future date and time, and the tool works out how many days, hours, minutes and seconds are left from the current time, updating every second." },
       { q: "Are Eid or Ramadan dates built in?", a: "No. Eid, Ramadan and many holiday dates change every year and depend on moon sighting, so you set the date yourself. Check the official announcement for the confirmed date." },
@@ -507,11 +519,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "time-zone-converter": {
     title: "Time Zone Converter for Bangladesh (BD Time to USA, UK Time)",
     desc: "Convert Bangladesh time to the time in the USA, UK, Saudi Arabia, Dubai, Malaysia and 30+ other places. See a good meeting time for two places and a 24-hour table.",
-    howTo: [
-      "Pick the place to convert from (for example Dhaka) and the place to convert to (for example New York)",
-      "Enter the date and time, or use the current time. Tap Swap if you want to reverse them",
-      "See the result, the time difference, a good meeting time and the 24-hour table",
-    ],
+    howTo: ["Pick the place to convert from (for example Dhaka) and the place to convert to (for example New York)", "Enter the date and time, or use the current time. Tap Swap if you want to reverse them", "Read the result and whether the day has changed, and check the date too", "See the time difference, a good meeting time and the 24-hour table", "If you need it, tap \"Copy result\" to take the result with you"],
     faqs: [
       { q: "What is the time difference between Bangladesh and the USA?", a: "Bangladesh is UTC+6. The US East Coast (New York) is UTC-5 in winter, so the difference is 11 hours. In summer on daylight saving time (UTC-4) it is 10 hours. The West Coast (Los Angeles) is 14 hours in winter and 13 in summer. Bangladesh is always ahead." },
       { q: "What time is 9 AM in the USA in Bangladesh?", a: "9 AM on the East Coast is 8 PM in Bangladesh in winter and 7 PM in summer. Enter the date in the tool for the exact time." },
@@ -522,12 +530,14 @@ export const TOOL_EN: Record<string, ToolEn> = {
       { q: "Is daylight saving time calculated?", a: "Yes, it is worked out from your browser's time zone data for the date you choose. For example London is UTC+1 in summer and UTC+0 in winter. Bangladesh currently has no daylight saving time." },
       { q: "How do I find a meeting time for two countries?", a: "Pick the two places and the date and the tool shows when it is between 9:00 and 18:00 in both places. It also tells you if there is no overlap. The calculation is approximate, in whole hours." },
       { q: "Which places were added?", a: "Qatar, Kuwait, Oman, Bahrain, Nepal, Pakistan, Sri Lanka, Maldives, Thailand, Hong Kong, China, South Korea, France, Germany, Italy, Canada, New Zealand, more US regions and UTC." },
+      { q: "What is the time difference with India and Nepal?", a: "India (UTC+5:30) is half an hour behind Dhaka. Nepal (UTC+5:45) is 15 minutes behind. When it is 9 pm in Dhaka it is 8:30 pm in Kolkata and 8:45 pm in Kathmandu." },
+      { q: "Why does the difference with the US and the UK change in some weeks?", a: "Because the United States and Europe start and end daylight saving on different days. For a few weeks one place is on daylight saving and the other is not. The tool works this out when you enter the correct date." },
     ],
   },
   "expense-tracker": {
     title: "Expense Tracker",
     desc: "Keep track of income and expenses, view them by month, see where your money goes by category and download a CSV. Your data stays on your phone.",
-    howTo: ["Choose the Expense or Income tab at the top.", "Enter the amount, date and category. You can add a note of up to 120 characters if you like.", "Tap Add. Total income, expense and balance update straight away.", "Pick a month from the month list to see that month, look at the spending split, and tap the CSV button to download a file if you need one."],
+    howTo: ["Choose the Expense or Income tab at the top.", "Enter the amount, date and category. You can add a note of up to 120 characters if you like.", "Tap Add. Total income, expense and balance update straight away.", "Pick a month from the month list to see that month, look at the spending split, and tap the CSV button to download a file if you need one.", "Your entries are saved only on this phone or browser. Clearing your browser data will delete them, so download a CSV if you want a backup. Pressing \"Delete all entries\" once asks you to confirm, and pressing it again deletes everything."],
     faqs: [
       { q: "Where are my entries saved?", a: "Only on your phone or browser (local storage), not on any server. Your entries will not appear on other devices." },
       { q: "What happens if I clear my browser data?", a: "Your entries will be deleted too. Download a CSV now and then as a backup." },
@@ -578,11 +588,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "text-to-speech": {
     title: "Bangla Text to Speech",
     desc: "Paste text or add a .txt file and have it read aloud in Bangla, English and other languages installed on your device. Adjust voice, speed and pitch. No sign-up, and the tool never sends your text anywhere.",
-    howTo: [
-      "Type or paste your text, add a .txt file, or tap a sample",
-      "Choose the language and voice (leave it on Automatic to detect the language from the text), then set speed and pitch",
-      "Tap Speak. The word count and approximate listening time show below the box",
-    ],
+    howTo: ["Type or paste your text, add a .txt file, or tap a sample", "Choose the language and voice (leave it on Automatic to detect the language from the text), then set speed and pitch", "Tap Speak. The word count and approximate listening time show below the box", "If there is no sound, check the volume and silent mode, and switch an \"online\" voice to an offline one", "Tap Stop to end, and Clear to start with new text"],
     faqs: [
       { q: "How do I do Bangla text to speech?", a: "Type or paste Bangla text in the box and tap Speak. In Automatic mode the tool sees the Bangla letters and picks a Bangla voice itself. If Bangla is not read aloud, see the next questions." },
       { q: "Which languages work?", a: "The languages that have a voice installed on your phone or browser. In Automatic mode the tool detects the language from the writing system (for example Bangla, Hindi, Arabic, English). For other languages written in Latin letters, such as Spanish, choose that language from the Language list." },
@@ -599,7 +605,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "nagad-calculator": {
     title: "Nagad Charge Calculator",
     desc: "Nagad cash out charge calculator. See the charge, the total deducted and how much you can cash out from your balance. Includes a charge table, and you can enter your own rate.",
-    howTo: ["Enter the amount (or tap a quick amount below)", "Choose agent and ATM cash out, or enter your own rate", "See the charge and the total deducted straight away", "To find how much you can cash out, open the second tab and enter your balance"],
+    howTo: ["Enter the amount (or tap a quick button below)", "Choose agent and ATM cash out, or enter your own rate", "See the charge and the total deducted straight away", "To see how much a balance allows, open the second tab and enter the balance", "Check the charge in the Nagad app before you withdraw"],
     faqs: [
       { q: "What is the Nagad cash out charge?", a: "This calculator uses 14.90 taka per 1,000 for agent and ATM cash out (last checked October 2026). Rates can differ by app, USSD and offer, so check the app." },
       { q: "What is the Nagad charge on 1,000 taka?", a: "14.90 taka, so 1,014.90 taka is deducted from your balance in total." },
@@ -609,12 +615,14 @@ export const TOOL_EN: Record<string, ToolEn> = {
       { q: "Is the charge always the same?", a: "No. Nagad can change its charges at any time, and public sources list different rates. Check the app or the official charge chart." },
       { q: "What if my rate is different?", a: "Choose \"Enter my own rate\" and type your rate per 1,000 taka. The table and result switch to that rate." },
       { q: "Why is send money not included?", a: "Send money fees vary by app and offer, so they are not included." },
+      { q: "Does withdrawing a large amount at once cost differently from several smaller ones?", a: "In this tool the charge is proportional to the amount, so one withdrawal of 20,000 and four of 5,000 give the same total charge. If a limit or minimum charge applies in real life, check the app." },
+      { q: "Why does the balance tab show a whole-taka amount?", a: "The tool rounds down to a whole taka so it shows the most you can withdraw without going over your balance. The charge is shown to the paisa." },
     ],
   },
   "rocket-calculator": {
     title: "Rocket Charge Calculator",
     desc: "Rocket cash out charge calculator. See the charge, the total deducted and how much you can cash out from your balance at an agent or a Dutch-Bangla Bank ATM. Includes a charge table.",
-    howTo: ["Enter the amount (or tap a quick amount below)", "Choose agent or Dutch-Bangla Bank ATM, or enter your own rate", "See the charge and the total deducted straight away", "To find how much you can cash out, open the second tab and enter your balance"],
+    howTo: ["Enter the amount (or tap a quick button below)", "Choose agent or Dutch-Bangla Bank ATM, or enter your own rate", "See the charge and the total deducted straight away", "To see how much a balance allows, open the second tab and enter the balance", "Check the charge in the Rocket app before you withdraw"],
     faqs: [
       { q: "What is the Rocket agent cash out charge?", a: "This calculator uses 18 taka per 1,000 (1.8%), last checked October 2026. Some sources list 1.67%, so check the app." },
       { q: "What is the Rocket charge on 1,000 taka?", a: "18 taka at an agent, so 1,018 taka is deducted in total. At a Dutch-Bangla ATM it is 10 taka, 1,010 in total." },
@@ -624,12 +632,14 @@ export const TOOL_EN: Record<string, ToolEn> = {
       { q: "Why is the Dutch-Bangla ATM cheaper?", a: "Rocket is a Dutch-Bangla Bank service, so cash out at its own ATMs usually costs less." },
       { q: "Do charges change?", a: "Yes, at any time, and public sources list different rates. Check the official app or charge chart." },
       { q: "What if my rate is different?", a: "Choose \"Enter my own rate\" and type your rate per 1,000 taka. The table and result switch to that rate." },
+      { q: "How much cheaper is a Dutch-Bangla ATM than an agent?", a: "At this tool's rates, withdrawing 10,000 taka costs 180 taka at an agent and 100 taka at a Dutch-Bangla ATM, which is 80 taka less." },
+      { q: "Does withdrawing a large amount at once cost differently from several smaller ones?", a: "In this tool the charge is proportional to the amount, so the total charge is the same. If a limit or minimum charge applies in real life, check the app." },
     ],
   },
   "upay-calculator": {
     title: "Upay Charge Calculator",
     desc: "Upay cash out charge calculator. See the charge, the total deducted and how much you can cash out from your balance at an agent or a UCB Bank ATM. Includes a charge table.",
-    howTo: ["Enter the amount (or tap a quick amount below)", "Choose agent or UCB Bank ATM, or enter your own rate", "See the charge and the total deducted straight away", "To find how much you can cash out, open the second tab and enter your balance"],
+    howTo: ["Enter the amount (or tap a quick button below)", "Choose agent or UCB Bank ATM, or enter your own rate", "See the charge and the total deducted straight away", "To see how much a balance allows, open the second tab and enter the balance", "Check the charge in the Upay app before you withdraw"],
     faqs: [
       { q: "What is the Upay agent cash out charge?", a: "This calculator uses 14 taka per 1,000 (1.4%) for agents and 8 taka (0.8%) at UCB ATMs, last checked October 2026. Confirm in the app." },
       { q: "What is the Upay charge on 1,000 taka?", a: "14 taka at an agent, so 1,014 taka is deducted in total. At a UCB ATM it is 8 taka, 1,008 in total." },
@@ -639,6 +649,8 @@ export const TOOL_EN: Record<string, ToolEn> = {
       { q: "Why is the UCB ATM cheaper?", a: "Upay is a UCB Bank service, so withdrawing from a UCB ATM usually costs less." },
       { q: "Do charges change?", a: "Yes, at any time. We found only limited public sources for Upay rates, so check the official app or charge chart." },
       { q: "What if my rate is different?", a: "Choose \"Enter my own rate\" and type your rate per 1,000 taka. The table and result switch to that rate." },
+      { q: "How much cheaper is a UCB ATM than an agent?", a: "At this tool's rates, withdrawing 10,000 taka costs 140 taka at an agent and 80 taka at a UCB ATM, which is 60 taka less." },
+      { q: "Does withdrawing a large amount at once cost differently from several smaller ones?", a: "In this tool the charge is proportional to the amount, so the total charge is the same. If a limit or minimum charge applies in real life, check the app." },
     ],
   },
   "image-to-pdf": {
@@ -661,7 +673,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "merge-pdf": {
     title: "Merge PDF",
     desc: "Combine several PDF files into one PDF and set the order yourself. Your files are not uploaded, everything happens on your phone.",
-    howTo: ["Tap the upload box and choose two or more PDFs. You can add more files later.", "Set the order with the arrow buttons. The top file's pages come first. Remove any wrong file.", "Press the Merge PDFs button.", "Check the total pages and size, then tap Download PDF. The file is named merged.pdf."],
+    howTo: ["Tap the upload box and choose two or more PDFs. You can add more files later.", "Set the order with the arrow buttons. The top file's pages come first. Remove any wrong file.", "Press the Merge PDFs button.", "Check the total pages and size, then tap Download PDF. The file is named merged.pdf.", "Up to 20 files are accepted at once, each up to 50 MB. If you add fewer than 2 PDFs, a message appears. A password-protected or damaged PDF cannot be opened; remove it and try again."],
     faqs: [
       { q: "Is my PDF uploaded anywhere?", a: "No. Merging happens on your phone or browser and no file goes to a server." },
       { q: "How many PDFs can I merge at once?", a: "Up to 20 files at a time, each up to 50 MB. Extra files are skipped and the tool tells you." },
@@ -678,7 +690,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "rotate-pdf": {
     title: "Rotate PDF",
     desc: "Fix upside-down or sideways PDF pages by rotating them right, left or 180°. Rotate all pages or only the ones you choose. Your file is not uploaded, everything happens on your phone.",
-    howTo: ["Tap the upload box and choose your PDF. The tool shows the page count.", "Choose one of right 90°, left 90° or 180°.", "Decide between all pages or chosen pages. For chosen pages, type page numbers like 1-3, 5.", "Press Rotate PDF. When it is ready, tap Download to save the new file."],
+    howTo: ["Tap the upload box and choose your PDF. The tool shows the page count.", "Choose one of right 90°, left 90° or 180°.", "Decide between all pages or chosen pages. For chosen pages, type page numbers like 1-3, 5.", "Press Rotate PDF. When it is ready, tap Download to save the new file.", "For chosen pages, write them like 1-3, 5, 8-10. Page numbers must be between 1 and the total pages, and a backwards range such as 5-3 is not accepted. The file must be within 50 MB, and the new file's name ends with -rotated.pdf."],
     faqs: [
       { q: "Is my PDF uploaded anywhere?", a: "No. Rotating happens entirely on your phone or browser and the file does not go to a server." },
       { q: "Can I rotate only a few pages?", a: "Yes. Choose Chosen pages and type page numbers such as 1-3, 5. The other pages stay as they are. Bangla digits work too." },
@@ -729,7 +741,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "compress-pdf": {
     title: "Compress PDF",
     desc: "Shrink scanned or image-based PDFs with three compression levels and see the size before and after. Your PDF is not uploaded, everything happens on your phone.",
-    howTo: ["Tap the \"Tap to select a PDF\" area and choose your PDF file (up to 50 MB and 60 pages).", "Check the page count and file size shown. Then pick Light, Balanced or Strong.", "Tap \"Compress PDF\". You can follow the page by page progress.", "Compare the size before and after. If the new file is smaller, tap \"Download PDF\" to save it."],
+    howTo: ["Tap the \"Tap to select a PDF\" area and choose your PDF file (up to 50 MB and 60 pages).", "Check the page count and file size shown. Then pick Light, Balanced or Strong.", "Tap \"Compress PDF\". You can follow the page by page progress.", "Compare the size before and after. If the new file is smaller, tap \"Download PDF\" to save it.", "To build the new PDF, every page is turned into an image, so text can no longer be selected, copied or searched. It works best for scanned or image-based PDFs. If the new file is not smaller, keep the original or try the \"Strong\" level."],
     faqs: [
       { q: "Is my PDF uploaded anywhere?", a: "No. All the compression happens on your phone or in your browser. Only the PDF reader library (pdf.js) is loaded once from the internet, so you need a connection the first time." },
       { q: "Which kinds of PDF does it work best on?", a: "Scanned papers, image-based PDFs and PDFs made from phone photos. These often shrink a lot, though the result differs from file to file." },
@@ -746,7 +758,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "passport-fee-calculator-bd": {
     title: "Passport Fee Calculator BD (E-Passport Fee)",
     desc: "Bangladesh e-passport fee calculator. Pick 48 or 64 pages, 5 or 10 years and regular, express or super express delivery to see the fee with 15% VAT, the base fee, VAT and the estimated time.",
-    howTo: ["Choose the applicant's age group (under 18 and over 65 get the 5 year validity only)", "Choose the booklet pages (48 or 64), the validity and the delivery type", "See the total with the base fee, VAT, estimated time and cost per year, or tap any cell in the full table", "Confirm the fee on the official portal before you apply"],
+    howTo: ["Choose the applicant's age group (under 18 and over 65 get the 5 year validity only)", "Choose the booklet pages (48 or 64), the validity and the delivery type", "See the total with the base fee, VAT, estimated time and cost per year, or tap any cell in the full table", "Confirm the fee on the official portal before you apply", "Press \"Share\" to share the text of the chosen fee, or it is copied if sharing is not available. This site is not connected to any government body, and the fee list comes from published information, so check the official portal before you apply."],
     faqs: [
       { q: "What is the fee for a 48 page, 5 year regular e-passport?", a: "4,025 taka including 15% VAT (3,500 taka base fee plus 525 taka VAT). Fees can change, so check epassport.gov.bd before you apply." },
       { q: "What is the fee for a 10 year e-passport?", a: "For 48 pages, 10 years, regular delivery it is 5,750 taka. For 64 pages, 10 years, regular delivery it is 8,050 taka, both with 15% VAT." },
@@ -763,7 +775,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "bdt-currency-converter": {
     title: "BDT Currency Converter",
     desc: "Convert taka to dollars, riyals, dirhams, dinars, ringgit, rupees, pounds and more at a daily reference rate, with a table of common amounts.",
-    howTo: ["Enter an amount", "Choose which currency to convert from and to", "See the result and the date of the rate"],
+    howTo: ["Enter the amount", "Choose the currency to convert from and to, and use the arrow button in the middle to swap them", "See the result, the rate for 1 unit and the rate date", "Check the table of common amounts below, and tap a row to put that amount in the converter", "Compare with your own bank's or exchange house's rate before you transact"],
     faqs: [
       { q: "Where do the rates come from?", a: "From an open currency rate dataset that updates once a day. It is a mid-market (reference) rate, and the rate date is shown under the result." },
       { q: "Why does it differ from my bank or exchange house?", a: "Banks, exchange houses and money changers use their own buying and selling rates, which differ from the mid-market rate. Check theirs before you transact." },
@@ -773,12 +785,14 @@ export const TOOL_EN: Record<string, ToolEn> = {
       { q: "How much is 1 Saudi riyal or 1 dirham in taka?", a: "Choose SAR or AED to BDT in the tool, or open the SAR to BDT and AED to BDT pages. There are also pages for the Qatari riyal, Kuwaiti dinar, Omani rial and Malaysian ringgit." },
       { q: "Can I convert Kuwaiti dinar, Qatari riyal and Omani rial?", a: "Yes. KWD, QAR, OMR and BHD are in the list along with most other currencies Bangladeshis abroad use." },
       { q: "Is this the same as the Bangladesh Bank rate?", a: "No. Bangladesh Bank publishes a dollar bid, ask and average rate, while this tool shows the international mid-market rate, so a small difference is normal. A link to the Bangladesh Bank rate page is below the tool." },
+      { q: "How often does the rate change?", a: "The tool's rate is updated once a day. If the market rate moves during the day, the tool will not show it straight away. The rate date is shown under the result." },
+      { q: "Why does the bank give me less or charge me more than this tool shows?", a: "A bank sets a lower rate when it buys foreign currency and a higher rate when it sells. The gap is called the spread. The mid-market rate usually sits between the two, so you will usually get a little less when you sell foreign currency for taka, and pay a little more when you buy." },
     ],
   },
   "electricity-bill-calculator-bd": {
     title: "Electricity Bill Calculator BD",
     desc: "Estimate your monthly residential (LT-A) electricity bill from units used, sanctioned load and 5% VAT, with a slab by slab breakdown, a reverse taka-to-units calculator, a prepaid recharge estimate and a 50 to 1000 unit bill table.",
-    howTo: ["Enter the units you used in the month and the bill appears as you type", "Enter your sanctioned load in kW and match the demand charge to your bill", "Know the taka amount? Use the Taka to Units tab. On a prepaid meter, use the Prepaid recharge tab"],
+    howTo: ["Enter the units you used in the month and the bill appears as you type", "Enter your sanctioned load in kW and match the demand charge to your bill", "See the slab-by-slab split, the demand charge and the VAT", "Know the taka amount? Use the Taka to Units tab. On a prepaid meter, use the Prepaid recharge tab", "Compare the result with your actual bill, which is final"],
     faqs: [
       { q: "Which rates does it use?", a: "The residential (LT-A) rates effective from the June 2026 billing month: 5.26 taka up to 75 units, 8.50 for 76-200, 9.10 for 201-300, 9.62 for 301-400, 15.01 for 401-600 and 17.35 above 600. With 50 units or fewer, all units are charged 4.63 taka. BERC withdrew its 3 June hike for the 0-50 and 0-75 unit slabs on 4 June, so those two rates stay as before." },
       { q: "Is each rate applied to all my units?", a: "No. Each rate applies only to the units inside its slab. For example, with 200 units the first 75 are charged 5.26 and the next 125 are charged 8.50." },
@@ -800,8 +814,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
     howTo: [
       "Choose 'Taka' or 'Plain number' and enter the amount (commas and Bangla digits work)",
       "See the words in Bangla, English (lakh-crore) and English (million-billion)",
-      "Tap Copy to take the words. For many numbers, use the 'Many numbers' tab with one per line",
-    ],
+      "Tap Copy to take the words. For many numbers, use the 'Many numbers' tab with one per line", "In the \"Digits\" tab, a phone number or digit string is read one digit at a time. A leading + is written as \"Plus\", and up to 30 digits are accepted.", "In Taka mode, up to 14 digits and 2 decimal places (paisa) are accepted. The \"Many numbers\" tab takes up to 100 lines. Check the spelling once before you write it on a cheque or an important document."],
     faqs: [
       { q: "How do I write a number in words?", a: "Enter the number in the 'One number' tab. The tool shows the words in Bangla and English. With Taka selected, it ends with 'Taka ... Only' and adds 'Paisa' if there is a decimal part." },
       { q: "How do I write the amount in words on a cheque?", a: "Write it in words as well as figures, ending with 'Only'. The amount in words usually takes priority, but if the figures and words differ the bank may return the cheque. So make them match and leave no gap before or after the words. Ask your bank for the exact rules." },
@@ -824,8 +837,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
       "Choose silver or gold and type today's price per vori (check the BAJUS price)",
       "Optionally enter gold or silver weight in vori, ana and roti to get its value",
       "Enter your cash, bank savings, gold, silver, business goods, money owed and debts",
-      "Tick whether one lunar year has passed, then tap Calculate Zakat",
-    ],
+      "Tick whether one lunar year has passed, then tap Calculate Zakat", "In the result, read the total wealth, debts, net wealth, nisab and the zakat due, and press \"Copy result\" if you need it. If net wealth is below the nisab, or one lunar year has not passed, the tool generally says zakat is not due. This is a general calculation, not a religious ruling; ask your local scholar to be sure."],
     faqs: [
       { q: "How does the zakat calculator work?", a: "It adds your cash, bank savings, gold, silver, business stock and money owed to you that is likely to be repaid, then subtracts your debts to get net wealth. If net wealth reaches the nisab, it shows 2.5% of it as zakat." },
       { q: "What is the nisab?", a: "The price of 7.5 vori of gold or 52.5 vori of silver. With 1 vori = 11.664 g, that is about 87.48 g of gold or 612.36 g of silver. Prices change daily, so the nisab in taka changes too." },
@@ -849,8 +861,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
       "Pick the gold carat and type today's price per vori from BAJUS",
       "Enter the weight in vori-ana-roti or in grams",
       "Enter the making charge, wastage and VAT your jeweller applies and see the total",
-      "To sell old jewellery, use the Sell tab, enter the deduction and see the estimate",
-    ],
+      "To sell old jewellery, use the Sell tab, enter the deduction and see the estimate", "If you only want to change units, use the \"Convert\" tab to go from vori-ana-roti to grams, or grams to vori-ana-roti. The tool uses 1 vori = 16 ana = 96 roti = 11.664 grams. It has no live gold price, so check the final price on your jeweller's bill."],
     faqs: [
       { q: "How many grams is 1 vori?", a: "In Bangladesh 1 vori = 11.664 grams. 1 vori = 16 ana = 96 roti, so 1 ana = 0.729 g and 1 roti = 0.1215 g." },
       { q: "How many ana and roti are in 1 vori?", a: "1 vori is 16 ana and 1 ana is 6 roti, so 1 vori has 96 roti." },
@@ -867,7 +878,7 @@ export const TOOL_EN: Record<string, ToolEn> = {
   "income-tax-calculator-bd": {
     title: "Income Tax Calculator BD",
     desc: "Estimate an individual taxpayer's income tax from monthly or yearly income, with tax slabs, investment rebate and minimum tax. Income year 2026-27, Finance Act 2026.",
-    howTo: ["Enter your income (per month or per year) and any tax-exempt part", "Choose general taxpayer, or type your own tax-free limit", "Add any eligible investment and tap Calculate Tax"],
+    howTo: ["Enter your income and choose \"Per year\" or \"Per month\". For monthly income the tool multiplies by 12", "If part of your pay is tax-exempt, enter it in \"Tax-exempt part, per year\". Leave it empty if you do not know", "Choose General. If you are a woman, aged 65+, have a disability or are a freedom fighter, choose Other and type your own tax-free limit", "Enter your eligible investment if you have any, and change the minimum tax if needed", "Click Calculate Tax to see the slab-by-slab tax, the rebate and the final tax"],
     faqs: [
       { q: "What is the tax-free income limit?", a: "Under the Finance Act 2026 it is 4,00,000 taka for a general taxpayer for 2026-27. Women, people aged 65+, people with disabilities and freedom fighters have higher limits, so choose Other and type your own." },
       { q: "What are the tax rates?", a: "After the tax-free limit: 10% on the next 3 lakh, 15% on the next 4 lakh, 20% on the next 5 lakh, 25% on the next 20 lakh and 30% on the rest." },
@@ -875,24 +886,36 @@ export const TOOL_EN: Record<string, ToolEn> = {
       { q: "How is the investment rebate worked out?", a: "In this tool the rebate is the lowest of 3% of taxable income, 10% of eligible investment and 7,50,000 taka. Check the NBR's list of eligible investments." },
       { q: "Which part of my salary is tax free?", a: "Some parts of salary are exempt. Get that amount from your payslip or a tax adviser and type it in the tax-exempt box. If you leave it empty, all income is treated as taxable." },
       { q: "Can I file my return with this?", a: "No, it is only an estimate. Check nbr.gov.bd or a tax adviser before you file." },
+      { q: "How does the tool turn monthly income into yearly income?", a: "If you choose \"Per month\", the amount you enter is multiplied by 12. For example, 50,000 taka a month becomes 6,00,000 taka a year. If you also get an Eid bonus or other extra income, add it to the yearly total yourself and choose \"Per year\"." },
+      { q: "Should I include a bonus in my income?", a: "A bonus paid as part of your salary is usually added to income. Ask your payslip or a tax adviser how much of any allowance or bonus is exempt." },
+      { q: "What happens if the rebate brings my tax to zero?", a: "The tool takes off the rebate first, but tax never goes below zero. If the tax after the rebate is below the minimum tax, the tool shows the minimum tax, as long as your income is above the tax-free limit." },
+      { q: "If my income is within the tax-free limit, is there nothing to do?", a: "The tool shows 0 tax in that case. Even so, you may still have to file a return. Check the NBR website for who needs to file." },
+      { q: "Which year's rules does this tool use?", a: "Income year 2026-27 under the Finance Act 2026. If a budget changes the rates or limits, the tool will be updated. Until then, check new rules with the NBR." },
+      { q: "Is my income information stored anywhere?", a: "No. All the calculation happens on your phone or in your browser. No income or investment figure is sent or saved anywhere." },
     ],
   },
   "fdr-dps-calculator-bd": {
     title: "FDR DPS Calculator BD",
     desc: "Work out how much you get at maturity from an FDR or a DPS. Enter the interest rate, term and source tax (10% or 15%) to see total interest and the amount in hand.",
-    howTo: ["Choose FDR or DPS", "Enter the deposit or monthly installment, interest rate and term in months", "Pick the source tax rate and tap Calculate"],
+    howTo: ["Choose FDR or DPS", "Enter the deposit amount (FDR) or the monthly installment (DPS)", "Enter the interest rate (% per year) and the term in months", "Pick the tax rate at source and, for FDR, how interest is added", "Click Calculate to see total interest, tax and the amount you get at maturity"],
     faqs: [
       { q: "How is FDR interest worked out?", a: "With compound interest, the maturity amount = principal × (1 + rate ÷ times per year)^(times per year × years). Most banks use quarterly compounding." },
       { q: "How much tax is cut from the interest?", a: "Source tax is generally 10% with a TIN and 15% without one. Check your bank's rate." },
       { q: "How does the DPS calculation work?", a: "This tool takes each installment at the start of the month with monthly compounding. Banks differ, so the result is an estimate." },
       { q: "Is excise duty included?", a: "No. Banks deduct excise duty on FDR balances depending on the amount, and it is not included here." },
       { q: "Why does my bank show a different figure?", a: "Banks can differ in when they add interest, how they count days and which charges they apply. The maturity figure your bank states is final." },
+      { q: "What is the main difference between FDR and DPS?", a: "With an FDR you deposit one amount at once. With a DPS you pay a fixed installment every month. In both, you get the principal and interest together at maturity." },
+      { q: "How big is the gap between simple and compound interest?", a: "On 1,00,000 taka at 8% for 12 months, simple interest is 8,000 taka and quarterly compounding gives 8,243.22 taka. The longer the term, the bigger the gap." },
+      { q: "How much will I get if I break it early?", a: "This tool works out the full term only. If you break early the bank usually pays a lower rate or deducts a charge, so ask your bank for the exact amount." },
+      { q: "How do I calculate it if I withdraw interest every month or quarter?", a: "Interest you withdraw is no longer added to the principal. In that case choose \"Simple interest\" for FDR to get a figure close to the total interest on the original amount." },
+      { q: "What if I pay a DPS installment at the end of the month?", a: "This tool takes each installment at the start of the month. Paying at the end earns one month less interest on every installment, so total interest will be a little lower." },
+      { q: "Is the amount I enter stored anywhere?", a: "No. All the calculation happens on your phone or in your browser. No amount or rate is sent or saved anywhere." },
     ],
   },
   "bangla-calendar": {
     title: "Bangla Calendar",
     desc: "See today's Bangla date, browse a Gregorian and Bangla calendar and convert dates, using Bangladesh's revised Bangla calendar.",
-    howTo: ["Open the page and read today's Bangla date, weekday, Gregorian date and season in the blue box at the top.", "Use the arrows beside the month title to move to the previous or next month. Every cell shows the Bangla date under the Gregorian date.", "In the date converter below, choose a tab: Gregorian to Bangla, or Bangla to Gregorian.", "Pick a Gregorian date, or enter a Bangla day, month and year. The result appears straight away below."],
+    howTo: ["Open the page and read today's Bangla date, weekday, Gregorian date and season in the blue box at the top.", "Use the arrows beside the month title to move to the previous or next month. Every cell shows the Bangla date under the Gregorian date.", "In the date converter below, choose a tab: Gregorian to Bangla, or Bangla to Gregorian.", "Pick a Gregorian date, or enter a Bangla day, month and year. The result appears straight away below.", "For conversion, the Gregorian year must be between 1900 and 2100 and the Bangla year between 1307 and 1507. If you enter more days than a month has in that year, the tool shows a message. Fridays are shown as red cells in the calendar."],
     faqs: [
       { q: "How do I find today's Bangla date?", a: "As soon as the page opens, it takes your device's date and shows the Bangla date, weekday and season in the box at the top. You do not need to do anything else." },
       { q: "When is Pohela Boishakh?", a: "On 14 April every year in Bangladesh's revised calendar. For example, 14 April 2026 is 1 Boishakh 1433." },

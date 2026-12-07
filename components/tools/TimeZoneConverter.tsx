@@ -6,6 +6,7 @@ import { useTr } from "@/lib/lang";
 import { SITE_HOST } from "@/lib/site";
 import Select from "@/components/Select";
 import DateInput from "@/components/DateInput";
+import EmptyState from "@/components/ui/EmptyState";
 
 const input = "w-full mt-1 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none";
 const chip = (a: boolean) => `px-3.5 py-2 rounded-full border text-sm ${a ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-200 dark:border-slate-700 dark:text-white"}`;
@@ -131,13 +132,13 @@ export default function TimeZoneConverter() {
         <button onClick={() => setH12(true)} className={chip(h12)}>12h</button>
         <button onClick={() => setH12(false)} className={chip(!h12)}>24h</button>
       </div>
-      {(!dm || !tm) && <p className="text-sm text-slate-500">{tr("তারিখ ও সময় দিন, ফলাফল এখানে দেখাবে।", "Enter a date and time to see the result.")}</p>}
+      {(!dm || !tm) && <EmptyState>{tr("তারিখ ও সময় দিন, ফলাফল এখানে দেখাবে।", "Enter a date and time to see the result.")}</EmptyState>}
 
       {instant !== null && (
-        <div className="rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/20 p-5 space-y-2">
+        <div className="result-card space-y-2 tabular-nums" aria-live="polite">
           <p className="text-xs text-slate-500">{zn(fz)}: {formatInZone(instant, from)}</p>
           <p className="text-xs text-slate-500">{zn(tz)} ({fmtOffset(offsetMinutes(instant, to))})</p>
-          <p className="text-xl font-bold text-indigo-600">{formatInZone(instant, to)}</p>
+          <p className="text-2xl font-bold tabular-nums text-indigo-700 dark:text-indigo-300">{formatInZone(instant, to)}</p>
           <p className="text-sm dark:text-white">{shiftText} • {diffText}</p>
           <button onClick={copy} className="mt-1 w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-indigo-200 dark:border-indigo-900 text-sm text-indigo-700 dark:text-indigo-300">
             {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}{copied ? tr("কপি হয়েছে", "Copied") : tr("ফলাফল কপি করুন", "Copy result")}
@@ -159,7 +160,7 @@ export default function TimeZoneConverter() {
       {rows.length > 0 && (
         <details className="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
           <summary className="cursor-pointer text-sm font-medium dark:text-white">{tr(`২৪ ঘণ্টার টেবিল: ${zn(fz)} → ${zn(tz)}`, `24-hour table: ${zn(fz)} to ${zn(tz)}`)}</summary>
-          <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm dark:text-slate-200">
+          <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm dark:text-slate-200 tabular-nums">
             <p className="font-medium text-xs text-slate-500">{zn(fz)}</p><p className="font-medium text-xs text-slate-500">{zn(tz)}</p>
             {rows.map((r) => (
               <div key={r.h} className="contents">

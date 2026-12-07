@@ -3,6 +3,7 @@ import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { useTr } from "@/lib/lang";
 import Select from "@/components/Select";
+import EmptyState from "@/components/ui/EmptyState";
 
 const grades = [
   { label: "A+ (80-100)", value: 5.0 },
@@ -97,19 +98,19 @@ function GpaCore({ level, showLevelSwitch }: { level: Level; showLevelSwitch?: b
         </div>
       </div>
       <div className="flex gap-3 mt-5">
-        <button onClick={calculate} className="flex-1 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700">{tr("GPA হিসাব করুন", "Calculate GPA")}</button>
+        <button onClick={calculate} className="flex-1 min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700">{tr("GPA হিসাব করুন", "Calculate GPA")}</button>
         <button onClick={reset} aria-label="Reset" className="px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 dark:text-white"><RotateCcw className="w-4 h-4" /></button>
       </div>
       {res && (
-        <div className={`mt-6 rounded-xl p-6 text-center border ${res.fail ? "bg-red-50 border-red-200 dark:bg-red-950/20" : "bg-emerald-50 border-emerald-200 dark:bg-emerald-950/20"}`}>
+        <div aria-live="polite" className={`result-card result-card--center mt-6 ${res.fail ? "result-card--bad" : "result-card--ok"}`}>
           <p className="text-sm text-slate-500">{tr("আপনার GPA", "Your GPA")}</p>
-          <p className={`text-4xl font-bold ${res.fail ? "text-red-600" : "text-emerald-600"}`}>{res.fail ? "0.00" : res.gpa.toFixed(2)}</p>
+          <p className={`result-figure ${res.fail ? "text-red-600 dark:text-red-400" : "text-emerald-600 dark:text-emerald-400"}`}>{res.fail ? "0.00" : res.gpa.toFixed(2)}</p>
           <p className="text-sm font-medium mt-1 text-slate-700 dark:text-slate-300">
             {res.fail ? tr(`Fail - বিষয় ${res.failed.join(", ")} এ F`, `Fail - F in subject ${res.failed.join(", ")}`) : res.gpa >= 5 ? "Golden A+ !" : res.gpa >= 4 ? "Excellent" : res.gpa >= 3 ? "Good" : "Pass"}
           </p>
           <p className="text-xs text-slate-500 mt-1">{tr("৫.০০ এর মধ্যে", "Out of 5.00")}</p>
           {!res.fail && (
-            <div className="mt-4 text-left text-sm text-slate-700 dark:text-slate-300 border-t border-emerald-200 dark:border-emerald-900 pt-3 space-y-1">
+            <div className="mt-4 text-left text-sm text-slate-700 dark:text-slate-300 border-t border-[color:var(--tb-line)] pt-3 space-y-1 tabular-nums">
               <p>{tr("মূল বিষয়ের পয়েন্ট যোগফল", "Main subjects total")}: {res.mainTotal.toFixed(2)}</p>
               <p>{tr("৪র্থ বিষয়ের বাড়তি পয়েন্ট (পয়েন্ট − ২.০০)", "4th subject bonus (points − 2.00)")}: +{res.bonus.toFixed(2)}</p>
               <p>{tr("মোট", "Total")}: {res.total.toFixed(2)}</p>
@@ -118,6 +119,11 @@ function GpaCore({ level, showLevelSwitch }: { level: Level; showLevelSwitch?: b
             </div>
           )}
           <p className="text-xs text-slate-500 mt-3">{tr("এটি আনুমানিক হিসাব। অফিসিয়াল ফল আপনার শিক্ষা বোর্ডের রেজাল্টই।", "This is an estimate. The official result is the one your education board publishes.")}</p>
+        </div>
+      )}
+      {!res && (
+        <div className="mt-6">
+          <EmptyState>{tr("সব বিষয়ের গ্রেড বা নম্বর দিয়ে \"GPA হিসাব করুন\" চাপুন। GPA ও কীভাবে হিসাব হলো তা এখানে দেখাবে।", "Enter every subject, then press Calculate GPA. Your GPA and the working will show here.")}</EmptyState>
         </div>
       )}
     </div>

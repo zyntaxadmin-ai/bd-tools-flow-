@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Copy, Check, RotateCcw } from "lucide-react";
 import { useTr } from "@/lib/lang";
 import { parseNumber, toWords, readDigits, groupLakh, groupIntl, toBnDigits, applyCase, type CaseMode, type System } from "@/lib/numWords";
+import EmptyState from "@/components/ui/EmptyState";
 
 // Kept so anything that imported these from this file keeps working.
 export { bnWords, enWords, convert } from "@/lib/numWords";
@@ -45,7 +46,7 @@ export default function NumberToWords() {
   const dInvalid = digits.trim() !== "" && !dBn;
 
   const Box = ({ label, text, k }: { label: string; text: string; k: string }) => (
-    <div className="rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/20 p-4">
+    <div className="result-card">
       <div className="flex items-center justify-between mb-1">
         <span className="text-xs font-medium text-slate-500">{label}</span>
         <button onClick={() => copy(text, k)} className="text-xs flex items-center gap-1 text-indigo-600 dark:text-indigo-400">
@@ -87,7 +88,10 @@ export default function NumberToWords() {
             <input type="text" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} placeholder="e.g. 12,34,567.50" className={input} />
             <p className="text-xs text-slate-500 mt-1">{taka ? tr("কমা, বাংলা অঙ্ক ও পয়সা (দশমিকের পর ২ ঘর) চলবে। সর্বোচ্চ ১৪ অঙ্ক।", "Commas, Bangla digits and paisa (2 decimal places) are accepted. Up to 14 digits.") : tr("কমা ও বাংলা অঙ্ক চলবে। সর্বোচ্চ ১৪ অঙ্ক, দশমিকের পর ১০ ঘর পর্যন্ত (অঙ্ক ধরে ধরে পড়া হয়)।", "Commas and Bangla digits are accepted. Up to 14 digits and 10 decimal places (decimals are read digit by digit).")}</p>
           </div>
-          {invalid && <p className="text-sm text-red-500">{taka ? tr("সঠিক সংখ্যা লিখুন (শুধু অঙ্ক, দশমিকের পর সর্বোচ্চ ২ ঘর)", "Enter a valid number (digits only, at most 2 decimal places)") : tr("সঠিক সংখ্যা লিখুন (শুধু অঙ্ক, সর্বোচ্চ ১৪ অঙ্ক)", "Enter a valid number (digits only, up to 14 digits)")}</p>}
+          {invalid && <p role="alert" className="text-sm text-red-500">{taka ? tr("সঠিক সংখ্যা লিখুন (শুধু অঙ্ক, দশমিকের পর সর্বোচ্চ ২ ঘর)", "Enter a valid number (digits only, at most 2 decimal places)") : tr("সঠিক সংখ্যা লিখুন (শুধু অঙ্ক, সর্বোচ্চ ১৪ অঙ্ক)", "Enter a valid number (digits only, up to 14 digits)")}</p>}
+          {!parsed && !invalid && (
+            <EmptyState>{tr("সংখ্যা লিখলেই বাংলা ও ইংরেজি কথায় পড়ার রূপ এখানে দেখাবে।", "Type a number and its Bangla and English wording will show here.")}</EmptyState>
+          )}
           {parsed && (
             <div className="space-y-3">
               <Box label={tr("বাংলায়", "In Bangla")} text={toWords(parsed, "bn", taka)} k="bn" />
@@ -110,6 +114,9 @@ export default function NumberToWords() {
             <textarea value={bulk} onChange={(e) => setBulk(e.target.value)} rows={6} placeholder={"1500\n25,000\n12,34,567.50"} className={`${input} resize-none`} />
           </div>
           {bulkLines.length > MAX_BULK && <p className="text-sm text-amber-700 dark:text-amber-400">{tr(`শুধু প্রথম ${MAX_BULK}টি লাইন নেওয়া হয়েছে।`, `Only the first ${MAX_BULK} lines were used.`)}</p>}
+          {bulkRows.length === 0 && (
+            <EmptyState>{tr("প্রতি লাইনে একটি করে সংখ্যা লিখলেই সবগুলোর কথায় রূপ এখানে দেখাবে।", "Type one number per line and the wording for each will show here.")}</EmptyState>
+          )}
           {bulkRows.length > 0 && (
             <div className="space-y-3">
               {bulkRows.map((r, i) => (
@@ -133,7 +140,10 @@ export default function NumberToWords() {
             <input type="text" inputMode="tel" value={digits} onChange={(e) => setDigits(e.target.value)} placeholder="+8801712345678" className={input} />
             <p className="text-xs text-slate-500 mt-1">{tr("প্রতিটি অঙ্ক আলাদা করে পড়া হয় (শূন্য এক সাত...)। শুরুর + থাকলে 'প্লাস' লেখা হয়। সর্বোচ্চ ৩০ অঙ্ক।", "Each digit is read separately (Zero One Seven...). A leading + is written as 'Plus'. Up to 30 digits.")}</p>
           </div>
-          {dInvalid && <p className="text-sm text-red-500">{tr("শুধু অঙ্ক, স্পেস, হাইফেন বা শুরুতে + লিখুন", "Use only digits, spaces, hyphens or a leading +")}</p>}
+          {!dBn && !dEn && !dInvalid && (
+            <EmptyState>{tr("ফোন নম্বর বা অঙ্কের সারি লিখলেই প্রতিটি অঙ্ক কথায় এখানে দেখাবে।", "Type a phone number or digit string and each digit will be spelled out here.")}</EmptyState>
+          )}
+          {dInvalid && <p role="alert" className="text-sm text-red-500">{tr("শুধু অঙ্ক, স্পেস, হাইফেন বা শুরুতে + লিখুন", "Use only digits, spaces, hyphens or a leading +")}</p>}
           {dBn && dEn && (
             <div className="space-y-3">
               <Box label={tr("বাংলায়", "In Bangla")} text={dBn} k="dbn" />

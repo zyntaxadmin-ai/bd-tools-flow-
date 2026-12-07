@@ -16,14 +16,14 @@ function useParts(p: Base) {
 }
 
 // Coloured tile. `featured` makes the first tool of a category large.
-export function ToolTile({ featured, ...p }: Base & { featured?: boolean }) {
+export function ToolTile({ featured, extra = "", ...p }: Base & { featured?: boolean; extra?: string }) {
   const { Icon, desc, lang } = useParts(p);
   return (
     <Link
       href={p.slug}
       className={`cat-${p.catSlug} group relative flex flex-col rounded-3xl bg-[var(--t)] ring-1 ring-inset ring-black/[0.04] dark:ring-white/10 transition-shadow hover:shadow-lg ${
         featured ? "col-span-2 min-h-[190px] justify-between p-6 sm:p-7 lg:row-span-2" : "min-h-[150px] justify-start p-4 sm:p-5"
-      }`}
+      } ${extra}`}
     >
       <span className={`grid place-items-center bg-white dark:bg-white/10 text-[var(--c)] shadow-sm ${featured ? "h-14 w-14 rounded-2xl" : "h-11 w-11 rounded-2xl"}`}>
         <Icon className={featured ? "h-7 w-7" : "h-5 w-5"} />

@@ -26,7 +26,7 @@ export default function WordCounter() {
         <p className="text-xs text-slate-500">{stats.words} words</p>
         <button onClick={() => setText("")} className="text-xs px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-full hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-1 dark:text-white"><RotateCcw className="w-3 h-3" /> Clear</button>
       </div>
-      <div className="grid grid-cols-3 md:grid-cols-6 gap-3 mt-5">
+      <div className="grid grid-cols-3 md:grid-cols-6 gap-3 mt-5 tabular-nums" aria-live="polite">
         {[
           { label: "Words", value: stats.words },
           { label: "Characters", value: stats.chars },
@@ -35,8 +35,8 @@ export default function WordCounter() {
           { label: "Paragraphs", value: stats.paragraphs },
           { label: "Read Time", value: `${stats.readingTime} min` },
         ].map((s) => (
-          <div key={s.label} className="bg-slate-50 dark:bg-slate-800 rounded-xl p-3 text-center border border-slate-100 dark:border-slate-700">
-            <p className="text-lg font-bold text-indigo-600">{s.value}</p>
+          <div key={s.label} className="result-card result-card--center !p-3">
+            <p className="text-lg font-bold text-indigo-700 dark:text-indigo-300">{s.value}</p>
             <p className="text-[11px] text-slate-500 uppercase tracking-wide">{s.label}</p>
           </div>
         ))}

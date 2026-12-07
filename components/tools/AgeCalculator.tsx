@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { RotateCcw, Calendar } from "lucide-react";
 import { useTr } from "@/lib/lang";
 import DateInput from "@/components/DateInput";
+import EmptyState from "@/components/ui/EmptyState";
 
 type YMD = { y: number; m: number; d: number };
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -65,7 +66,7 @@ export default function AgeCalculator() {
   const reset = () => { setDob(""); setAsOn(todayStr()); setResult(null); setError(""); };
 
   const inputCls = "w-full mt-1 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none";
-  const small = "bg-slate-50 dark:bg-slate-800 rounded-xl p-3 text-center";
+  const small = "bg-slate-50 dark:bg-slate-800 rounded-xl p-3 text-center tabular-nums";
 
   return (
     <div>
@@ -84,13 +85,18 @@ export default function AgeCalculator() {
         <button onClick={calculate} className="flex-1 px-6 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 transition-colors">{tr("বয়স হিসাব করুন", "Calculate")}</button>
         <button onClick={reset} className="px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center justify-center gap-1 dark:text-white"><RotateCcw className="w-4 h-4" /> {tr("রিসেট", "Reset")}</button>
       </div>
-      {error && <p className="text-sm text-red-500 mt-2">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-500 mt-2">{error}</p>}
+      {!result && !error && (
+        <div className="mt-6">
+          <EmptyState>{tr("জন্ম তারিখ দিয়ে \"বয়স হিসাব করুন\" চাপুন। বছর, মাস, দিন, জন্মবার ও পরের জন্মদিন এখানে দেখাবে।", "Pick your date of birth and press Calculate. Years, months, days, weekday and your next birthday will show here.")}</EmptyState>
+        </div>
+      )}
       {result && (
-        <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3">
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 rounded-xl p-4 text-center"><p className="text-2xl font-bold text-indigo-600">{result.y}</p><p className="text-xs text-slate-500">{tr("বছর (Years)", "Years")}</p></div>
-          <div className="bg-violet-50 dark:bg-violet-950/30 rounded-xl p-4 text-center"><p className="text-2xl font-bold text-violet-600">{result.m}</p><p className="text-xs text-slate-500">{tr("মাস (Months)", "Months")}</p></div>
-          <div className="bg-emerald-50 dark:bg-emerald-950/30 rounded-xl p-4 text-center"><p className="text-2xl font-bold text-emerald-600">{result.d}</p><p className="text-xs text-slate-500">{tr("দিন (Days)", "Days")}</p></div>
-          <div className="bg-amber-50 dark:bg-amber-950/30 rounded-xl p-4 text-center"><p className="text-2xl font-bold text-amber-600">{fmt(result.totalDays)}</p><p className="text-xs text-slate-500">{tr("মোট দিন", "Total days")}</p></div>
+        <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 tabular-nums" aria-live="polite">
+          <div className="result-card result-card--center"><p className="text-2xl font-bold text-indigo-600">{result.y}</p><p className="text-xs text-slate-500">{tr("বছর (Years)", "Years")}</p></div>
+          <div className="result-card result-card--center"><p className="text-2xl font-bold text-violet-600">{result.m}</p><p className="text-xs text-slate-500">{tr("মাস (Months)", "Months")}</p></div>
+          <div className="result-card result-card--ok result-card--center"><p className="text-2xl font-bold text-emerald-600">{result.d}</p><p className="text-xs text-slate-500">{tr("দিন (Days)", "Days")}</p></div>
+          <div className="result-card result-card--warn result-card--center"><p className="text-2xl font-bold text-amber-600">{fmt(result.totalDays)}</p><p className="text-xs text-slate-500">{tr("মোট দিন", "Total days")}</p></div>
           <div className={small}><p className="text-lg font-semibold dark:text-white">{fmt(result.totalMonths)}</p><p className="text-xs text-slate-500">{tr("মোট মাস", "Total months")}</p></div>
           <div className={small}><p className="text-lg font-semibold dark:text-white">{fmt(result.totalWeeks)}</p><p className="text-xs text-slate-500">{tr("মোট সপ্তাহ", "Total weeks")}</p></div>
           <div className={small}><p className="text-lg font-semibold dark:text-white">{fmt(result.hours)}</p><p className="text-xs text-slate-500">{tr("মোট ঘণ্টা", "Total hours")}</p></div>

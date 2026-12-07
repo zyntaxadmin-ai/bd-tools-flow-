@@ -5,6 +5,7 @@ import { useLang, useTr } from "@/lib/lang";
 import { flatPlan, flatToReducingRate, reducingEmi, reducingPlan, shortAmount, yearly } from "@/lib/emi";
 import { SITE_HOST } from "@/lib/site";
 import Range from "@/components/Range";
+import EmptyState from "@/components/ui/EmptyState";
 
 const box = "w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none";
 const card = "rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-4";
@@ -201,11 +202,14 @@ export default function EmiCalculator() {
 
       {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
 
+      {!(calc && ready) && !error && (
+        <EmptyState>{tr("লোনের পরিমাণ, সুদের হার ও মেয়াদ লিখলেই মাসিক কিস্তি, মোট সুদ আর কিস্তির তালিকা এখানে দেখাবে।", "Enter the loan amount, interest rate and term, and the monthly instalment, total interest and repayment schedule will show here.")}</EmptyState>
+      )}
       {calc && ready && (
-        <div className="space-y-5">
+        <div className="space-y-5" aria-live="polite">
           <div className="rounded-2xl bg-indigo-600 text-white p-5 md:p-6">
             <p className="text-sm opacity-90">{tr("মাসিক কিস্তি (EMI)", "Monthly instalment (EMI)")}{calc.withExtra ? tr(" (অতিরিক্তসহ)", " (with extra)") : ""}</p>
-            <p className="text-3xl md:text-4xl font-bold mt-1 tracking-tight">{tk(calc.plan.emi + (calc.withExtra ? X : 0))}</p>
+            <p className="text-3xl md:text-4xl font-bold mt-1 tracking-tight tabular-nums">{tk(calc.plan.emi + (calc.withExtra ? X : 0))}</p>
             <div className="mt-4 h-3 rounded-full overflow-hidden bg-white/25 flex" role="img" aria-label={tr(`আসল ${Math.round(100 - interestShare)}%, সুদ ${Math.round(interestShare)}%`, `Principal ${Math.round(100 - interestShare)}%, interest ${Math.round(interestShare)}%`)}>
               <div className="bg-white" style={{ width: `${100 - interestShare}%` }} />
               <div className="bg-amber-300" style={{ width: `${interestShare}%` }} />

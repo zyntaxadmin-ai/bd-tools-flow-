@@ -4,6 +4,7 @@ import { RotateCcw } from "lucide-react";
 import { parseYMD, utcMs, diffYMD, addToDate, fmtDate } from "@/lib/dateCalc";
 import { useTr } from "@/lib/lang";
 import DateInput from "@/components/DateInput";
+import EmptyState from "@/components/ui/EmptyState";
 
 const input = "w-full mt-1 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none";
 const tab = (on: boolean) => `flex-1 py-2 rounded-xl border text-sm ${on ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-200 dark:border-slate-700 dark:text-white"}`;
@@ -48,14 +49,17 @@ export default function DateDifference() {
             <div><label className="text-sm font-medium dark:text-slate-200">{tr("শেষের তারিখ", "End date")}</label><DateInput type="date" value={d2} onChange={(e) => setD2(e.target.value)} className={input} /></div>
           </div>
           <button onClick={() => { setD1(""); setD2(""); }} className="px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-1 dark:text-white"><RotateCcw className="w-4 h-4" /> Reset</button>
+          {!diff && (
+            <EmptyState>{tr("দুটি তারিখ দিলেই মধ্যের বছর, মাস, দিন ও মোট দিন এখানে দেখাবে।", "Pick two dates and the years, months, days and total days between them will show here.")}</EmptyState>
+          )}
           {diff && (
-            <div className="space-y-3">
+            <div className="space-y-3" aria-live="polite">
               <div className="grid grid-cols-3 gap-3">
-                <div className="bg-indigo-50 dark:bg-indigo-950/30 rounded-xl p-4 text-center"><p className="text-2xl font-bold text-indigo-600">{diff.y}</p><p className="text-xs text-slate-500">{tr("বছর", "Years")}</p></div>
-                <div className="bg-violet-50 dark:bg-violet-950/30 rounded-xl p-4 text-center"><p className="text-2xl font-bold text-violet-600">{diff.m}</p><p className="text-xs text-slate-500">{tr("মাস", "Months")}</p></div>
-                <div className="bg-emerald-50 dark:bg-emerald-950/30 rounded-xl p-4 text-center"><p className="text-2xl font-bold text-emerald-600">{diff.d}</p><p className="text-xs text-slate-500">{tr("দিন", "Days")}</p></div>
+                <div className="result-card result-card--center"><p className="text-2xl font-bold text-indigo-600">{diff.y}</p><p className="text-xs text-slate-500">{tr("বছর", "Years")}</p></div>
+                <div className="result-card result-card--center"><p className="text-2xl font-bold text-violet-600">{diff.m}</p><p className="text-xs text-slate-500">{tr("মাস", "Months")}</p></div>
+                <div className="result-card result-card--ok result-card--center"><p className="text-2xl font-bold text-emerald-600">{diff.d}</p><p className="text-xs text-slate-500">{tr("দিন", "Days")}</p></div>
               </div>
-              <div className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 text-sm dark:text-slate-200 space-y-1">
+              <div className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 text-sm dark:text-slate-200 space-y-1 tabular-nums">
                 <p>{tr("মোট দিন:", "Total days:")} <b>{diff.totalDays.toLocaleString("en-IN")}</b></p>
                 <p>{tr("মোট সপ্তাহ:", "Total weeks:")} <b>{Math.floor(diff.totalDays / 7)}</b> {tr("সপ্তাহ", "weeks")} <b>{diff.totalDays % 7}</b> {tr("দিন", "days")}</p>
               </div>
@@ -75,11 +79,14 @@ export default function DateDifference() {
             <input type="number" inputMode="numeric" value={dd} onChange={(e) => setDd(e.target.value)} placeholder={tr("দিন", "Days")} className={input} />
           </div>
           <button onClick={() => { setBase(""); setYy(""); setMm(""); setDd(""); }} className="px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-1 dark:text-white"><RotateCcw className="w-4 h-4" /> Reset</button>
-          {addError && <p className="text-sm text-red-500">{addError}</p>}
+          {addError && <p role="alert" className="text-sm text-red-500">{addError}</p>}
+          {!target && !addError && (
+            <EmptyState>{tr("শুরুর তারিখ ও বছর, মাস বা দিন দিলেই ফলাফল তারিখ এখানে দেখাবে।", "Pick a start date and enter years, months or days, and the resulting date will show here.")}</EmptyState>
+          )}
           {target && (
-            <div className="bg-indigo-50 dark:bg-indigo-950/30 rounded-xl p-5">
+            <div className="result-card" aria-live="polite">
               <p className="text-xs text-slate-500">{tr("ফলাফল তারিখ", "Resulting date")}</p>
-              <p className="text-xl font-bold text-indigo-600 dark:text-indigo-400 mt-1">{fmtDate(target)}</p>
+              <p className="result-figure mt-1 text-indigo-700 dark:text-indigo-300">{fmtDate(target)}</p>
             </div>
           )}
         </>

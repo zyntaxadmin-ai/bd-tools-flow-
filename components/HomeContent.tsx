@@ -27,6 +27,20 @@ const POPULAR: { bn: string; en: string; href: string }[] = [
 
 const CAT_BY_NAME = Object.fromEntries(categories.map((c) => [c.name, c.slug]));
 
+// The first category has one big tile (2 columns wide; 2 rows tall from lg up). Whatever is left in the last row,
+// the last tile stretches to fill it, so the grid has no empty corner at 2, 3 or 4 columns.
+// The class names are written out in full so Tailwind can see them.
+const SPAN_BASE = ["", "col-span-1", "col-span-2"];
+const SPAN_MD = ["", "md:col-span-1", "md:col-span-2", "md:col-span-3"];
+const SPAN_LG = ["", "lg:col-span-1", "lg:col-span-2", "lg:col-span-3", "lg:col-span-4"];
+function lastTileSpan(others: number) {
+  const fill = (featuredCells: number, cols: number) => {
+    const r = (featuredCells + others) % cols;
+    return r === 0 ? 1 : 1 + (cols - r);
+  };
+  return `${SPAN_BASE[fill(2, 2)]} ${SPAN_MD[fill(2, 3)]} ${SPAN_LG[fill(4, 4)]}`;
+}
+
 export default function HomeContent({ guides }: { guides: GuideLink[] }) {
   const [search, setSearch] = useState("");
   const [active, setActive] = useState("");
@@ -113,13 +127,14 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
         <div className={`relative mx-auto grid max-w-[1280px] gap-10 px-4 sm:px-6 lg:px-8 ${searching ? "py-8" : "py-10 sm:py-14 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-14 lg:py-16"}`}>
           <div>
             <h1 className="font-display text-[34px] font-extrabold leading-[1.15] tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-[56px]">
-              {ui.heroA} {ui.heroB}
+              <span className="hero-h block">{ui.heroA}</span>{" "}
+              <span className="hero-h hero-d1 hero-accent block w-fit">{ui.heroB}</span>
             </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg">{ui.heroSub}</p>
-            <div className="mt-7">
+            <p className="hero-rise hero-d2 mt-4 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg">{ui.heroSub}</p>
+            <div className="hero-rise hero-d3 mt-7">
               <SearchBar value={search} onChange={setSearch} placeholder={ui.searchPh} clearLabel={ui.clear} className="mx-0" />
             </div>
-            <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+            <div className="hero-rise hero-d4 mt-4 flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
               <span>{ui.popular}:</span>
               {POPULAR.map((p) => (
                 <Link key={p.href} href={p.href} className="inline-flex min-h-[36px] items-center rounded-full border border-indigo-100 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 font-medium text-indigo-900 dark:text-indigo-200 hover:border-indigo-300 dark:hover:border-indigo-500">
@@ -128,7 +143,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
               ))}
             </div>
             {!searching && (
-              <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600 dark:text-slate-400">
+              <ul className="hero-rise hero-d5 mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600 dark:text-slate-400">
                 {ui.features.map((f, i) => {
                   const Icon = ICONS[i];
                   return (
@@ -141,7 +156,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
               </ul>
             )}
           </div>
-          {!searching && <HeroCalculator />}
+          {!searching && <div className="hero-rise hero-d3"><HeroCalculator /></div>}
         </div>
       </section>
 
@@ -214,7 +229,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                 {ci === 0 ? (
                   <div className="grid grid-flow-dense grid-cols-2 gap-3.5 md:grid-cols-3 lg:grid-cols-4">
                     {list.map((t, i) => (
-                      <ToolTile key={t.id} featured={i === 0} name={t.name} slug={t.slug} description={t.description} iconName={t.icon} catSlug={c.slug} />
+                      <ToolTile key={t.id} featured={i === 0} extra={i === list.length - 1 && i > 0 ? lastTileSpan(list.length - 1) : ""} name={t.name} slug={t.slug} description={t.description} iconName={t.icon} catSlug={c.slug} />
                     ))}
                   </div>
                 ) : (

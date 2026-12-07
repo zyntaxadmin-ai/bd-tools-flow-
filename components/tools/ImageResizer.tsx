@@ -120,36 +120,36 @@ export default function ImageResizer() {
 
   return (
     <div className="space-y-4">
-      <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 cursor-pointer hover:border-indigo-400 text-center dark:text-slate-200">
+      <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-6 sm:p-8 min-h-[132px] cursor-pointer transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-indigo-600 hover:border-indigo-400 text-center dark:text-slate-200">
         <Upload className="w-6 h-6 text-indigo-600" />
         <span className="text-sm font-medium">{file ? file.name : tr("ছবি সিলেক্ট করতে ট্যাপ করুন", "Tap to select an image")}</span>
         <span className="text-xs text-slate-500">{img ? tr(`বর্তমান মাপ: ${img.naturalWidth} × ${img.naturalHeight} px, ${fmtBytes(file!.size)}`, `Current size: ${img.naturalWidth} × ${img.naturalHeight} px, ${fmtBytes(file!.size)}`) : tr("JPG, PNG, WebP (সর্বোচ্চ ২৫ MB)", "JPG, PNG, WebP (up to 25 MB)")}</span>
-        <input type="file" accept="image/*" onChange={onPick} className="hidden" />
+        <input type="file" accept="image/*" onChange={onPick} className="sr-only" />
       </label>
       <p className="text-xs text-slate-500">{tr("আপনার ছবি কোথাও আপলোড হয় না। সব কাজ আপনার ফোন/ব্রাউজারেই হয়।", "Your image is not uploaded anywhere. Everything happens on your phone/browser.")}</p>
-      {error && <p className="text-sm text-red-500">{E(error)}</p>}
+      {error && <p role="alert" className="text-sm text-red-500">{E(error)}</p>}
 
       {img && (
         <>
           <div className="flex flex-wrap gap-2">
             {PRESETS.map((p) => (
-              <button key={tl(p.label)} onClick={() => applyPreset(p.w, p.h)} className="px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 text-xs dark:text-white hover:bg-indigo-50 dark:hover:bg-slate-800">{tl(p.label)}</button>
+              <button key={tl(p.label)} onClick={() => applyPreset(p.w, p.h)} className="px-3.5 py-2 rounded-full border border-slate-200 dark:border-slate-700 text-xs dark:text-white hover:bg-indigo-50 dark:hover:bg-slate-800">{tl(p.label)}</button>
             ))}
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div><label className="text-sm font-medium dark:text-slate-200">{tr("প্রস্থ (px)", "Width (px)")}</label><input type="number" inputMode="numeric" value={w} onChange={(e) => onW(e.target.value)} className={input} /></div>
             <div><label className="text-sm font-medium dark:text-slate-200">{tr("উচ্চতা (px)", "Height (px)")}</label><input type="number" inputMode="numeric" value={h} onChange={(e) => onH(e.target.value)} className={input} /></div>
           </div>
-          <label className="flex items-center gap-3 text-sm dark:text-slate-200"><input type="checkbox" checked={lock} onChange={() => setLock(!lock)} className="w-4 h-4 accent-indigo-600" /> {tr("অনুপাত ঠিক রাখুন (lock)", "Keep aspect ratio (lock)")}</label>
+          <label className="flex items-center gap-3 text-sm dark:text-slate-200"><input type="checkbox" checked={lock} onChange={() => setLock(!lock)} className="w-5 h-5 accent-indigo-600" /> {tr("অনুপাত ঠিক রাখুন (lock)", "Keep aspect ratio (lock)")}</label>
           {!lock && (
             <div className="flex gap-2">
-              <button onClick={() => setFit("crop")} className={`flex-1 py-2 rounded-xl border text-xs ${fit === "crop" ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-200 dark:border-slate-700 dark:text-white"}`}>{tr("মাঝখান থেকে কেটে ভরাট", "Crop to fill from the centre")}</button>
-              <button onClick={() => setFit("stretch")} className={`flex-1 py-2 rounded-xl border text-xs ${fit === "stretch" ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-200 dark:border-slate-700 dark:text-white"}`}>{tr("টেনে ভরাট (বিকৃত হতে পারে)", "Stretch to fill (may distort)")}</button>
+              <button onClick={() => setFit("crop")} className={`flex-1 min-h-[44px] py-2 rounded-xl border text-xs ${fit === "crop" ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-200 dark:border-slate-700 dark:text-white"}`}>{tr("মাঝখান থেকে কেটে ভরাট", "Crop to fill from the centre")}</button>
+              <button onClick={() => setFit("stretch")} className={`flex-1 min-h-[44px] py-2 rounded-xl border text-xs ${fit === "stretch" ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-200 dark:border-slate-700 dark:text-white"}`}>{tr("টেনে ভরাট (বিকৃত হতে পারে)", "Stretch to fill (may distort)")}</button>
             </div>
           )}
           <div className="flex gap-2">
             {([["image/jpeg", "JPEG"], ["image/png", "PNG"], ["image/webp", "WebP"]] as const).map(([m, label]) => (
-              <button key={m} onClick={() => setMime(m)} className={`flex-1 py-2 rounded-xl border text-sm ${mime === m ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-200 dark:border-slate-700 dark:text-white"}`}>{label}</button>
+              <button key={m} onClick={() => setMime(m)} className={`flex-1 min-h-[44px] py-2 rounded-xl border text-sm ${mime === m ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-200 dark:border-slate-700 dark:text-white"}`}>{label}</button>
             ))}
           </div>
           {mime !== "image/png" && (
@@ -158,7 +158,7 @@ export default function ImageResizer() {
               <Range type="range" min={10} max={100} value={quality} onChange={(e) => setQuality(parseInt(e.target.value, 10))} className="w-full mt-2 accent-indigo-600" />
             </div>
           )}
-          <button onClick={run} disabled={busy} className="w-full py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 disabled:opacity-60">{busy ? tr("প্রসেস হচ্ছে...", "Processing...") : tr("রিসাইজ করুন", "Resize")}</button>
+          <button onClick={run} disabled={busy} className="w-full min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 disabled:opacity-60">{busy ? tr("প্রসেস হচ্ছে...", "Processing...") : tr("রিসাইজ করুন", "Resize")}</button>
         </>
       )}
 

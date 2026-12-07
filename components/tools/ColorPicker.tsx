@@ -36,7 +36,7 @@ export default function ColorPicker() {
 
   return (
     <div className="space-y-4">
-      <div className="h-32 rounded-xl border border-slate-200 dark:border-slate-700" style={{ backgroundColor: hexOut }} />
+      <div role="img" aria-label={tr("নির্বাচিত রঙের প্রিভিউ", "Selected colour preview")} className="h-28 sm:h-32 rounded-2xl border border-slate-200 dark:border-slate-700" style={{ backgroundColor: hexOut }} />
       <div className="grid grid-cols-[auto_1fr] gap-3 items-end">
         <div>
           <label className="text-sm font-medium dark:text-slate-200">{tr("রং বাছুন", "Pick a colour")}</label>
@@ -47,7 +47,7 @@ export default function ColorPicker() {
           <input value={typed} onChange={(e) => onTyped(e.target.value)} placeholder="#4F46E5" className={input} />
         </div>
       </div>
-      {!valid && <p className="text-sm text-red-500">{tr("সঠিক HEX কোড দিন (যেমন #4F46E5 বা #FFF)", "Enter a valid HEX code (for example #4F46E5 or #FFF)")}</p>}
+      {!valid && <p role="alert" className="text-sm text-red-500">{tr("সঠিক HEX কোড দিন (যেমন #4F46E5 বা #FFF)", "Enter a valid HEX code (for example #4F46E5 or #FFF)")}</p>}
       <div className="space-y-2">
         {rows.map((r) => (
           <div key={r.id} className="flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3">
@@ -55,7 +55,7 @@ export default function ColorPicker() {
               <p className="text-xs text-slate-500">{r.label}</p>
               <p className="font-mono text-sm dark:text-white break-all">{r.value}</p>
             </div>
-            <button onClick={() => copy(r.id, r.value)} aria-label={tr(`${r.label} কপি`, `Copy ${r.label}`)} className="p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 dark:text-white shrink-0">
+            <button onClick={() => copy(r.id, r.value)} aria-label={tr(`${r.label} কপি`, `Copy ${r.label}`)} className="p-3 -m-1 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 dark:text-white shrink-0">
               {copied === r.id ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
             </button>
           </div>

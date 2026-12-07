@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { Plus, Trash2, RotateCcw } from "lucide-react";
 import { useTr } from "@/lib/lang";
 import Select from "@/components/Select";
+import EmptyState from "@/components/ui/EmptyState";
 
 // Common 4.00 letter-grade scale used by many Bangladeshi universities (UGC style).
 // Percentage ranges differ between universities, so the table is labelled as typical.
@@ -141,16 +142,19 @@ export default function CgpaCalculator() {
             </div>
           </div>
 
-          {(courseError || prevError) && <p className="text-sm text-red-500">{courseError || prevError}</p>}
+          {(courseError || prevError) && <p role="alert" className="text-sm text-red-500">{courseError || prevError}</p>}
+          {semesterGpa === null && !courseError && !prevError && (
+            <EmptyState>{tr("সব কোর্সের গ্রেড ও ক্রেডিট দিলেই এই সেমিস্টারের GPA এখানে দেখাবে।", "Add a grade and credits for each course and this semester's GPA will show here.")}</EmptyState>
+          )}
           {semesterGpa !== null && (
-            <div className="bg-indigo-50 dark:bg-indigo-950/30 rounded-xl p-5 text-center" aria-live="polite">
-              <p className="text-sm text-slate-500">{tr("এই সেমিস্টারের GPA", "This semester's GPA")}</p>
-              <p className="text-4xl font-bold text-indigo-600 dark:text-indigo-400">{fmt(semesterGpa)}</p>
+            <div className="result-card result-card--center" aria-live="polite">
+              <p className="result-label">{tr("এই সেমিস্টারের GPA", "This semester's GPA")}</p>
+              <p className="result-figure text-indigo-700 dark:text-indigo-300">{fmt(semesterGpa)}</p>
               <p className="text-xs text-slate-500 mt-2">{tr(`${cUsed}টি কোর্স, মোট ক্রেডিট ${Math.round(cCredits * 100) / 100}`, `${cUsed} ${cUsed === 1 ? "course" : "courses"}, total credits ${Math.round(cCredits * 100) / 100}`)}</p>
               {cumulative !== null && (
-                <div className="mt-4 pt-4 border-t border-indigo-200 dark:border-indigo-900">
-                  <p className="text-sm text-slate-500">{tr("নতুন CGPA", "Updated CGPA")}</p>
-                  <p className="text-3xl font-bold text-indigo-600 dark:text-indigo-400">{fmt(cumulative)}</p>
+                <div className="mt-4 pt-4 border-t border-[color:var(--tb-line)]">
+                  <p className="result-label">{tr("নতুন CGPA", "Updated CGPA")}</p>
+                  <p className="result-figure text-indigo-700 dark:text-indigo-300">{fmt(cumulative)}</p>
                   <p className="text-xs text-slate-500 mt-1">{tr(`মোট ক্রেডিট ${Math.round(cumulativeCredits * 100) / 100}`, `Total credits ${Math.round(cumulativeCredits * 100) / 100}`)}</p>
                 </div>
               )}
@@ -181,8 +185,8 @@ export default function CgpaCalculator() {
       ) : (
         <>
           <div className="flex gap-2">
-            <button onClick={() => setScale(4)} className={`flex-1 py-2 rounded-xl border text-sm ${scale === 4 ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-200 dark:border-slate-700 dark:text-white"}`}>{tr("৪.০০ স্কেল", "4.00 scale")}</button>
-            <button onClick={() => setScale(5)} className={`flex-1 py-2 rounded-xl border text-sm ${scale === 5 ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-200 dark:border-slate-700 dark:text-white"}`}>{tr("৫.০০ স্কেল", "5.00 scale")}</button>
+            <button onClick={() => setScale(4)} className={`flex-1 min-h-[44px] py-2 rounded-xl border text-sm ${scale === 4 ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-200 dark:border-slate-700 dark:text-white"}`}>{tr("৪.০০ স্কেল", "4.00 scale")}</button>
+            <button onClick={() => setScale(5)} className={`flex-1 min-h-[44px] py-2 rounded-xl border text-sm ${scale === 5 ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-200 dark:border-slate-700 dark:text-white"}`}>{tr("৫.০০ স্কেল", "5.00 scale")}</button>
           </div>
           <div className="space-y-3">
             {sems.map((r, i) => (
@@ -203,11 +207,14 @@ export default function CgpaCalculator() {
             <button onClick={() => setSems([...sems, { id: nextId.current++, gpa: "", credit: "" }])} className="flex-1 py-3 border border-dashed border-indigo-400 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center gap-1"><Plus className="w-4 h-4" /> {tr("সেমিস্টার যোগ করুন", "Add semester")}</button>
             <button onClick={resetSem} className="px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-1 dark:text-white"><RotateCcw className="w-4 h-4" /> Reset</button>
           </div>
-          {semError && <p className="text-sm text-red-500">{semError}</p>}
+          {semError && <p role="alert" className="text-sm text-red-500">{semError}</p>}
+          {semCgpa === null && !semError && (
+            <EmptyState>{tr("প্রতিটি সেমিস্টারের GPA ও ক্রেডিট দিলেই মোট CGPA এখানে দেখাবে।", "Enter each semester's GPA and credits and your overall CGPA will show here.")}</EmptyState>
+          )}
           {semCgpa !== null && (
-            <div className="bg-indigo-50 dark:bg-indigo-950/30 rounded-xl p-5 text-center" aria-live="polite">
-              <p className="text-sm text-slate-500">{tr("আপনার CGPA", "Your CGPA")}</p>
-              <p className="text-4xl font-bold text-indigo-600 dark:text-indigo-400">{fmt(semCgpa)}</p>
+            <div className="result-card result-card--center" aria-live="polite">
+              <p className="result-label">{tr("আপনার CGPA", "Your CGPA")}</p>
+              <p className="result-figure text-indigo-700 dark:text-indigo-300">{fmt(semCgpa)}</p>
               <p className="text-xs text-slate-500 mt-2">{tr(`${sUsed}টি সেমিস্টার, মোট ক্রেডিট ${Math.round(sCredits * 100) / 100} (স্কেল ${scale}.00)`, `${sUsed} ${sUsed === 1 ? "semester" : "semesters"}, total credits ${Math.round(sCredits * 100) / 100} (scale ${scale}.00)`)}</p>
             </div>
           )}

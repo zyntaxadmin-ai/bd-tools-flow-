@@ -81,14 +81,14 @@ export default function ImageConverter() {
 
   return (
     <div className="space-y-4">
-      <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 cursor-pointer hover:border-indigo-400 text-center dark:text-slate-200">
+      <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-6 sm:p-8 min-h-[132px] cursor-pointer transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-indigo-600 hover:border-indigo-400 text-center dark:text-slate-200">
         <Upload className="w-6 h-6 text-indigo-600" />
         <span className="text-sm font-medium">{file ? file.name : tr("ছবি সিলেক্ট করতে ট্যাপ করুন", "Tap to select an image")}</span>
         <span className="text-xs text-slate-500">{file ? `${file.type || tr("ছবি", "Image")}, ${fmtBytes(file.size)}` : tr("JPG, PNG, WebP (সর্বোচ্চ ২৫ MB)", "JPG, PNG, WebP (up to 25 MB)")}</span>
-        <input type="file" accept="image/*" onChange={onPick} className="hidden" />
+        <input type="file" accept="image/*" onChange={onPick} className="sr-only" />
       </label>
       <p className="text-xs text-slate-500">{tr("আপনার ছবি কোথাও আপলোড হয় না। সব কাজ আপনার ফোন/ব্রাউজারেই হয়।", "Your image is not uploaded anywhere. Everything happens on your phone/browser.")}</p>
-      {error && <p className="text-sm text-red-500">{E(error)}</p>}
+      {error && <p role="alert" className="text-sm text-red-500">{E(error)}</p>}
 
       {img && (
         <>
@@ -118,7 +118,7 @@ export default function ImageConverter() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={result.url} alt={tr("রূপান্তর করা ছবি", "Converted image")} className="max-h-64 mx-auto rounded-lg border border-slate-200 dark:border-slate-700" />
           <p className="text-xs text-center text-slate-500">{tr("নতুন সাইজ:", "New size:")} {fmtBytes(result.size)}</p>
-          <button onClick={() => downloadUrl(result.url, `${baseName(file.name)}.${extFor(result.mime)}`)} className="w-full py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 flex items-center justify-center gap-2"><Download className="w-4 h-4" /> {tr("ডাউনলোড", "Download")}</button>
+          <button onClick={() => downloadUrl(result.url, `${baseName(file.name)}.${extFor(result.mime)}`)} className="w-full min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 flex items-center justify-center gap-2"><Download className="w-4 h-4" /> {tr("ডাউনলোড", "Download")}</button>
         </div>
       )}
       {file && <button onClick={reset} className="px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-1 dark:text-white"><RotateCcw className="w-4 h-4" /> {tr("নতুন ছবি", "New image")}</button>}

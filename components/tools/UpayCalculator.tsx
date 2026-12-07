@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { useTr } from "@/lib/lang";
+import EmptyState from "@/components/ui/EmptyState";
 import Select from "@/components/Select";
 
 // NOTE: Rates change and only limited public sources exist. Verify in the Upay app / official charge chart and edit below. Last checked: Oct 2026.
@@ -93,31 +94,38 @@ export default function UpayCalculator() {
 
       <div className="flex flex-wrap gap-2 mt-4">
         {QUICK_AMOUNTS.map((q) => (
-          <button key={q} type="button" onClick={() => setAmount(String(q))} className="px-3 py-1.5 text-xs rounded-full border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-sky-400 hover:text-[#0A6EBD]">
+          <button key={q} type="button" onClick={() => setAmount(String(q))} className="px-3.5 py-2 text-sm rounded-full border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-sky-400 hover:text-[#0A6EBD]">
             {q.toLocaleString("en-US")}
           </button>
         ))}
-        <button onClick={reset} aria-label="Reset" className="ml-auto px-3 py-1.5 border border-slate-200 dark:border-slate-700 rounded-full dark:text-white"><RotateCcw className="w-3.5 h-3.5" /></button>
+        <button onClick={reset} aria-label="Reset" className="ml-auto px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-full dark:text-white"><RotateCcw className="w-3.5 h-3.5" /></button>
       </div>
 
       {amount !== "" && !amountOk && <p className="text-sm text-red-500 mt-3">{tr("সঠিক টাকার পরিমাণ লিখুন", "Enter a valid amount in taka")}</p>}
 
       {result && (
-        <div className="mt-6 bg-sky-50 dark:bg-sky-950/20 border border-sky-200 dark:border-sky-900 rounded-xl p-5" aria-live="polite">
-          {mode === "balance" && (
-            <div className="flex justify-between text-sm"><span className="text-slate-600 dark:text-slate-400">{tr("আপনার ব্যালেন্স", "Your balance")}</span><span className="font-semibold dark:text-white">{fmt(amt)} TK</span></div>
-          )}
-          <div className={`flex justify-between text-sm ${mode === "balance" ? "mt-2" : ""}`}>
-            <span className="text-slate-600 dark:text-slate-400">{mode === "balance" ? tr("সর্বোচ্চ তোলা যাবে (নগদ হাতে)", "Most you can cash out (in hand)") : tr("ক্যাশ আউটের টাকা", "Cash out amount")}</span>
-            <span className="font-semibold dark:text-white">{fmt(result.cash)} TK</span>
+        <div className="result-card result-card--sky mt-6" aria-live="polite">
+          <p className="result-label">{tr("মোট কাটবে", "Total deducted")}</p>
+          <p className="result-figure mt-1 text-[#0A6EBD] dark:text-[color:var(--tb-accent)]">{fmt(result.total)} TK</p>
+          <div className="result-rows mt-4 text-sm">
+            {mode === "balance" && (
+              <div><span>{tr("আপনার ব্যালেন্স", "Your balance")}</span><span className="font-semibold dark:text-white">{fmt(amt)} TK</span></div>
+            )}
+            <div>
+              <span>{mode === "balance" ? tr("সর্বোচ্চ তোলা যাবে (নগদ হাতে)", "Most you can cash out (in hand)") : tr("ক্যাশ আউটের টাকা", "Cash out amount")}</span>
+              <span className="font-semibold dark:text-white">{fmt(result.cash)} TK</span>
+            </div>
+            <div><span>{tr("চার্জ", "Charge")} ({fmt(per1000)} TK / 1000)</span><span className="font-semibold text-[#0A6EBD] dark:text-[color:var(--tb-accent)]">{fmt(result.charge)} TK</span></div>
           </div>
-          <div className="flex justify-between text-sm mt-2"><span className="text-slate-600 dark:text-slate-400">{tr("চার্জ", "Charge")} ({fmt(per1000)} TK / 1000)</span><span className="font-semibold text-[#0A6EBD]">{fmt(result.charge)} TK</span></div>
-          <div className="h-px bg-sky-200 dark:bg-sky-900 my-3"></div>
-          <div className="flex justify-between font-bold text-lg dark:text-white"><span>{tr("মোট কাটবে", "Total deducted")}</span><span className="text-[#0A6EBD]">{fmt(result.total)} TK</span></div>
           {mode === "balance" && (
-            <p className="text-xs text-slate-500 mt-2 text-center">{tr(`ব্যালেন্সে বাকি থাকবে প্রায় ${fmt(result.left)} টাকা।`, `About ${fmt(result.left)} taka stays in your balance.`)}</p>
+            <p className="mt-3 text-sm text-slate-700 dark:text-slate-300">{tr(`ব্যালেন্সে বাকি থাকবে প্রায় ${fmt(result.left)} টাকা।`, `About ${fmt(result.left)} taka stays in your balance.`)}</p>
           )}
-          <p className="text-xs text-slate-500 mt-2 text-center">{tr("চার্জ পরিবর্তন হতে পারে। Upay অ্যাপ বা অফিসিয়াল চার্জ চার্ট দেখে নিশ্চিত হোন।", "Charges may change. Confirm in the Upay app or the official charge chart.")}</p>
+          <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">{tr("চার্জ পরিবর্তন হতে পারে। Upay অ্যাপ বা অফিসিয়াল চার্জ চার্ট দেখে নিশ্চিত হোন।", "Charges may change. Confirm in the Upay app or the official charge chart.")}</p>
+        </div>
+      )}
+      {!result && amount === "" && (
+        <div className="mt-6">
+          <EmptyState>{tr("টাকার পরিমাণ লিখলেই চার্জ আর মোট কাটার হিসাব এখানে দেখাবে।", "Enter an amount and the charge and total deducted will show here.")}</EmptyState>
         </div>
       )}
 
@@ -132,7 +140,7 @@ export default function UpayCalculator() {
                 <th className="px-4 py-2 font-medium">{tr("মোট কাটবে", "Total deducted")}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 dark:text-slate-200">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 dark:text-slate-200 tabular-nums">
               {TABLE_AMOUNTS.map((a) => {
                 const c = (a * tableRate) / 1000;
                 return (

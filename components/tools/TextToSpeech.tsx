@@ -131,7 +131,7 @@ export default function TextToSpeech() {
   if (supported === false) {
     return (
       <div className="space-y-3">
-        <p className="text-sm text-red-500">{inApp
+        <p role="alert" className="text-sm text-red-500">{inApp
           ? tr("আপনি Instagram/Facebook এর মতো অ্যাপের ভেতরের ব্রাউজারে আছেন, সেখানে ভয়েস চলে না।", "You are in the built-in browser of an app like Instagram or Facebook, which does not support voice.")
           : tr("এই ব্রাউজারে Text to Speech সাপোর্ট নেই। Chrome বা Edge ব্যবহার করে দেখুন।", "Text to Speech is not supported in this browser. Try Chrome or Edge.")}</p>
         {inApp && (
@@ -158,9 +158,9 @@ export default function TextToSpeech() {
       <div>
         <div className="flex flex-wrap gap-2 mb-2">
           <input ref={fileRef} type="file" accept=".txt,text/plain" onChange={onFile} className="hidden" />
-          <button onClick={() => fileRef.current?.click()} className="px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl text-xs flex items-center gap-1.5 dark:text-white"><Upload className="w-3.5 h-3.5" />{tr("টেক্সট ফাইল (.txt)", "Text file (.txt)")}</button>
-          <button onClick={() => { setText(SAMPLE_BN); setFileMsg(""); }} className="px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl text-xs dark:text-white">{tr("বাংলা নমুনা", "Bangla sample")}</button>
-          <button onClick={() => { setText(SAMPLE_EN); setFileMsg(""); }} className="px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl text-xs dark:text-white">{tr("ইংরেজি নমুনা", "English sample")}</button>
+          <button onClick={() => fileRef.current?.click()} className="px-3 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl text-sm flex items-center gap-1.5 dark:text-white"><Upload className="w-3.5 h-3.5" />{tr("টেক্সট ফাইল (.txt)", "Text file (.txt)")}</button>
+          <button onClick={() => { setText(SAMPLE_BN); setFileMsg(""); }} className="px-3 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl text-sm dark:text-white">{tr("বাংলা নমুনা", "Bangla sample")}</button>
+          <button onClick={() => { setText(SAMPLE_EN); setFileMsg(""); }} className="px-3 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl text-sm dark:text-white">{tr("ইংরেজি নমুনা", "English sample")}</button>
         </div>
         {fileMsg && <p className="text-xs text-amber-700 dark:text-amber-400 mb-2">{fileMsg}</p>}
         <textarea value={text} onChange={(e) => setText(e.target.value.slice(0, MAX))} rows={7} placeholder={tr("এখানে যা শুনতে চান তা লিখুন বা পেস্ট করুন...", "Type or paste what you want to hear...")} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none resize-none" />
@@ -214,13 +214,13 @@ export default function TextToSpeech() {
 
       <div className="flex gap-3">
         {status === "paused" ? (
-          <button onClick={resume} className="flex-1 py-3 bg-indigo-600 text-white rounded-xl font-medium flex items-center justify-center gap-2"><Play className="w-4 h-4" /> {tr("চালিয়ে যান", "Resume")}</button>
+          <button onClick={resume} className="flex-1 min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium flex items-center justify-center gap-2"><Play className="w-4 h-4" /> {tr("চালিয়ে যান", "Resume")}</button>
         ) : status === "speaking" && canPause ? (
           <button onClick={pause} className="flex-1 py-3 bg-amber-500 text-white rounded-xl font-medium flex items-center justify-center gap-2"><Pause className="w-4 h-4" /> {tr("থামান", "Pause")}</button>
         ) : status === "speaking" ? (
-          <button disabled className="flex-1 py-3 bg-indigo-600 text-white rounded-xl font-medium opacity-70">{tr("পড়া হচ্ছে...", "Speaking...")}</button>
+          <button disabled className="flex-1 min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium opacity-70">{tr("পড়া হচ্ছে...", "Speaking...")}</button>
         ) : (
-          <button onClick={speak} disabled={!text.trim()} className="flex-1 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 disabled:opacity-50 flex items-center justify-center gap-2"><Play className="w-4 h-4" /> {tr("পড়ে শোনান", "Speak")}</button>
+          <button onClick={speak} disabled={!text.trim()} className="flex-1 min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 disabled:opacity-50 flex items-center justify-center gap-2"><Play className="w-4 h-4" /> {tr("পড়ে শোনান", "Speak")}</button>
         )}
         <button onClick={stop} disabled={status === "idle"} className="px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-1 dark:text-white disabled:opacity-40"><Square className="w-4 h-4" /> {tr("বন্ধ", "Stop")}</button>
         <button onClick={() => { stop(); setText(""); setError(""); }} aria-label={tr("মুছুন", "Clear")} className="px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl dark:text-white"><RotateCcw className="w-4 h-4" /></button>
@@ -228,7 +228,7 @@ export default function TextToSpeech() {
 
       {status === "speaking" && !started && <p className="text-sm text-slate-500">{tr("ভয়েস তৈরি হচ্ছে... প্রথমবার কয়েক সেকেন্ড লাগতে পারে।", "Preparing the voice... the first time can take a few seconds.")}</p>}
       {slow && status === "speaking" && !started && <p className="text-sm text-amber-700 dark:text-amber-400">{tr("ভয়েস শুরু হতে একটু বেশি সময় নিচ্ছে। শব্দ না এলে ভলিউম ও সাইলেন্ট মোড দেখুন, অথবা \"অনলাইন\" লেখা নেই এমন (অফলাইন) কণ্ঠ বেছে নিন, সেগুলো দ্রুত শুরু হয়।", "The voice is taking longer than usual to start. If there is no sound, check your volume and silent mode, or pick a voice that is not marked \"online\" (offline voices start faster).")}</p>}
-      {error && <p className="text-sm text-red-500">{errText(error)}</p>}
+      {error && <p role="alert" className="text-sm text-red-500">{errText(error)}</p>}
 
       <details className="text-xs text-slate-500">
         <summary className="cursor-pointer">{tr("ভয়েসের তথ্য (সমস্যা হলে দেখুন)", "Voice info (check this if something goes wrong)")}</summary>

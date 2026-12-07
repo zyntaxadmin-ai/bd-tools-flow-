@@ -93,14 +93,14 @@ export default function RotatePdf() {
 
   return (
     <div className="space-y-4">
-      <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 cursor-pointer hover:border-indigo-400 text-center dark:text-slate-200">
+      <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-6 sm:p-8 min-h-[132px] cursor-pointer transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-indigo-600 hover:border-indigo-400 text-center dark:text-slate-200">
         <Upload className="w-6 h-6 text-indigo-600" />
         <span className="text-sm font-medium">{file ? file.name : tr("PDF সিলেক্ট করতে ট্যাপ করুন", "Tap to select a PDF")}</span>
         <span className="text-xs text-slate-500">{file ? tr(`${total}টি পেজ, ${fmtBytes(file.size)}`, `${total} page(s), ${fmtBytes(file.size)}`) : tr("সর্বোচ্চ ৫০ MB", "Up to 50 MB")}</span>
-        <input type="file" accept="application/pdf,.pdf" onChange={onPick} className="hidden" />
+        <input type="file" accept="application/pdf,.pdf" onChange={onPick} className="sr-only" />
       </label>
       <p className="text-xs text-slate-500">{tr("আপনার ফাইল কোথাও আপলোড হয় না। সব কাজ আপনার ফোন/ব্রাউজারেই হয়।", "Your file is not uploaded anywhere. Everything happens on your phone or browser.")}</p>
-      {error && <p className="text-sm text-red-500">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
       {busy && !file && <p className="text-sm text-slate-500">{tr("ফাইল পড়া হচ্ছে...", "Reading the file...")}</p>}
 
       {file && (
@@ -127,7 +127,7 @@ export default function RotatePdf() {
             )}
           </div>
           <div className="flex gap-3">
-            <button onClick={rotate} disabled={busy} className="flex-1 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 disabled:opacity-60 flex items-center justify-center gap-2">
+            <button onClick={rotate} disabled={busy} className="flex-1 min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 disabled:opacity-60 flex items-center justify-center gap-2">
               <RotateCw className="w-4 h-4" /> {busy ? tr("প্রসেস হচ্ছে...", "Processing...") : tr("PDF ঘোরান", "Rotate PDF")}
             </button>
             <button onClick={reset} aria-label="Reset" className="px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl dark:text-white"><RotateCcw className="w-4 h-4" /></button>
@@ -136,7 +136,7 @@ export default function RotatePdf() {
       )}
 
       {out && (
-        <div className="flex items-center gap-3 p-3 rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/20">
+        <div className="flex items-center gap-3 result-card !p-3">
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium truncate dark:text-white">{out.name}</p>
             <p className="text-xs text-slate-500">{fmtBytes(out.size)}</p>

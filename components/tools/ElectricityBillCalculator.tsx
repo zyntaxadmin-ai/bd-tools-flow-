@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import { RotateCcw, Zap, Phone, ExternalLink, Lightbulb } from "lucide-react";
 import { useTr } from "@/lib/lang";
+import EmptyState from "@/components/ui/EmptyState";
 
 // NOTE: Tariffs change. Check your latest bill and the BERC order, then edit the numbers below.
 // Residential (LT-A) tariff from the BERC order of 3 June 2026 (effective June 2026 billing).
@@ -125,8 +126,8 @@ export default function ElectricityBillCalculator() {
   const tabCls = (m: Mode) =>
     `flex-1 px-3 py-2.5 rounded-lg text-sm font-medium transition ${mode === m ? "bg-indigo-600 text-white shadow" : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"}`;
   const row = "flex justify-between text-sm dark:text-white";
-  const box = "rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/20 p-5 space-y-3";
-  const divider = <div className="h-px bg-indigo-200 dark:bg-indigo-900" />;
+  const box = "result-card space-y-3 tabular-nums";
+  const divider = <div className="h-px bg-[color:var(--tb-line)]" />;
 
   return (
     <div className="space-y-6">
@@ -166,7 +167,7 @@ export default function ElectricityBillCalculator() {
               <input type="number" inputMode="decimal" min={0} value={recharge} onChange={(e) => setRecharge(e.target.value)} placeholder="e.g. 1000" className={input} />
             </div>
             <label className="sm:col-span-2 flex items-center gap-2 text-sm dark:text-slate-200">
-              <input type="checkbox" checked={first} onChange={(e) => setFirst(e.target.checked)} className="w-4 h-4 accent-indigo-600" />
+              <input type="checkbox" checked={first} onChange={(e) => setFirst(e.target.checked)} className="w-5 h-5 accent-indigo-600" />
               {tr("এটি মাসের প্রথম রিচার্জ (ডিমান্ড চার্জ কাটা হবে)", "This is the first recharge of the month (demand charge is deducted)")}
             </label>
           </>
@@ -182,11 +183,14 @@ export default function ElectricityBillCalculator() {
         <p className="sm:col-span-2 text-xs text-slate-500 -mt-2">{tr("লোড ও ডিমান্ড চার্জ আপনার বিলে যা আছে সেটি লিখুন।", "Use the load and demand charge printed on your bill.")}</p>
       </div>
 
-      {settingsError && <p className="text-sm text-red-500">{settingsError}</p>}
+      {settingsError && <p role="alert" className="text-sm text-red-500">{settingsError}</p>}
       <button onClick={reset} className="inline-flex items-center gap-2 px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-xl text-sm dark:text-white"><RotateCcw className="w-4 h-4" />{tr("রিসেট", "Reset")}</button>
 
-      {mode === "bill" && units !== "" && !unitsOk && <p className="text-sm text-red-500">{tr("ইউনিট ০ থেকে ১,০০,০০০ এর মধ্যে লিখুন", "Enter units between 0 and 100,000")}</p>}
+      {mode === "bill" && units !== "" && !unitsOk && <p role="alert" className="text-sm text-red-500">{tr("ইউনিট ০ থেকে ১,০০,০০০ এর মধ্যে লিখুন", "Enter units between 0 and 100,000")}</p>}
 
+      {((mode === "bill" && !bill) || (mode === "reverse" && !reverse) || (mode === "prepaid" && !prepaid)) && !settingsError && (
+        <EmptyState>{tr("ইউনিট বা টাকার পরিমাণ লিখলেই বিলের হিসাব এখানে দেখাবে।", "Enter the units or the amount and the bill working will show here.")}</EmptyState>
+      )}
       {mode === "bill" && bill && (
         <div className={box}>
           <div className="space-y-1.5">
@@ -202,7 +206,7 @@ export default function ElectricityBillCalculator() {
           <div className={row}><span>{tr("ডিমান্ড চার্জ", "Demand charge")}</span><span className="font-semibold">{money(bill.demand)}</span></div>
           <div className={row}><span>{tr("ভ্যাট (৫%)", "VAT (5%)")}</span><span className="font-semibold">{money(bill.vat)}</span></div>
           {divider}
-          <div className="flex justify-between font-bold text-lg dark:text-white"><span>{tr("মোট বিল", "Total bill")}</span><span className="text-indigo-600">{money(bill.total)} {tr("টাকা", "taka")}</span></div>
+          <div className="pt-1"><p className="result-label">{tr("মোট বিল", "Total bill")}</p><p className="result-figure text-indigo-700 dark:text-indigo-300">{money(bill.total)} {tr("টাকা", "taka")}</p></div>
           {u > 0 && <p className="text-xs text-slate-600 dark:text-slate-400">{tr(`গড়ে প্রতি ইউনিট ${money(bill.total / u)} টাকা।`, `That is ${money(bill.total / u)} taka per unit on average.`)}</p>}
           {nextUnit !== null && <p className="text-xs text-slate-600 dark:text-slate-400">{tr(`আরও ১ ইউনিট ব্যবহার করলে বিল বাড়বে ${money(nextUnit)} টাকা (ভ্যাটসহ)।`, `One more unit would add ${money(nextUnit)} taka to the bill (with VAT).`)}</p>}
         </div>
@@ -216,7 +220,7 @@ export default function ElectricityBillCalculator() {
             <>
               <div className={row}><span>{tr("বিদ্যুতের মূল্য (ভ্যাট ও ডিমান্ড চার্জ বাদে)", "Energy charge (after VAT and demand)")}</span><span className="font-semibold">{money(reverse.energy)}</span></div>
               {divider}
-              <div className="flex justify-between font-bold text-lg dark:text-white"><span>{tr("আনুমানিক ইউনিট", "Estimated units")}</span><span className="text-indigo-600">{reverse.units.toFixed(1)} kWh</span></div>
+              <div className="pt-1"><p className="result-label">{tr("আনুমানিক ইউনিট", "Estimated units")}</p><p className="result-figure text-indigo-700 dark:text-indigo-300">{reverse.units.toFixed(1)} kWh</p></div>
               {reverse.units > 0 && <p className="text-xs text-slate-600 dark:text-slate-400">{tr(`গড়ে প্রতি ইউনিট ${money(t / reverse.units)} টাকা।`, `That is ${money(t / reverse.units)} taka per unit on average.`)}</p>}
             </>
           )}
@@ -232,7 +236,7 @@ export default function ElectricityBillCalculator() {
           {prepaid.belowFixed ? (
             <p className="text-sm dark:text-white">{tr("এই রিচার্জে ডিমান্ড চার্জ ও ভ্যাট মিটিয়ে কোনো ইউনিট থাকে না।", "After VAT and the demand charge, nothing is left for units.")}</p>
           ) : (
-            <div className="flex justify-between font-bold text-lg dark:text-white"><span>{tr("আনুমানিক ইউনিট", "Estimated units")}</span><span className="text-indigo-600">{prepaid.units.toFixed(1)} kWh</span></div>
+            <div className="pt-1"><p className="result-label">{tr("আনুমানিক ইউনিট", "Estimated units")}</p><p className="result-figure text-indigo-700 dark:text-indigo-300">{prepaid.units.toFixed(1)} kWh</p></div>
           )}
           <p className="text-xs text-slate-600 dark:text-slate-400">{tr("মাসের শুরু থেকে ইউনিট গোনা ধরে হিসাব। কোম্পানিভেদে স্ল্যাব রিচার্জ বা মাস ধরে গোনা হয়, তাই মিটারের সঙ্গে সামান্য ফারাক হতে পারে।", "Counted as if units start from zero. Companies differ on whether slabs reset per recharge or per month, so your meter may show a small difference.")}</p>
         </div>
@@ -247,7 +251,7 @@ export default function ElectricityBillCalculator() {
               <thead className="bg-slate-50 dark:bg-slate-800 text-left">
                 <tr><th className="px-3 py-2">{tr("ইউনিট", "Units")}</th><th className="px-3 py-2 text-right">{tr("বিদ্যুতের মূল্য", "Energy")}</th><th className="px-3 py-2 text-right">{tr("মোট বিল", "Total")}</th><th className="px-3 py-2 text-right">{tr("প্রতি ইউনিট", "Per unit")}</th></tr>
               </thead>
-              <tbody>
+              <tbody className="tabular-nums">
                 {table.map(({ n, b }) => (
                   <tr key={n} onClick={() => { setMode("bill"); setUnits(String(n)); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="border-t border-slate-100 dark:border-slate-800 cursor-pointer hover:bg-indigo-50/60 dark:hover:bg-indigo-950/20">
                     <td className="px-3 py-2 font-medium">{n}</td>

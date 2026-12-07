@@ -3,6 +3,7 @@ import { useState } from "react";
 import { RotateCcw, Copy, Check } from "lucide-react";
 import { useTr } from "@/lib/lang";
 import { SITE_HOST } from "@/lib/site";
+import EmptyState from "@/components/ui/EmptyState";
 
 // Nisab: 7.5 vori of gold or 52.5 vori of silver (1 vori = 11.664 g, so 87.48 g gold or 612.36 g silver). Zakat rate: 2.5%.
 // Prices change every day, so the user types the current price per vori.
@@ -175,21 +176,24 @@ export default function ZakatCalculator() {
         <span>{tr("এই সম্পদ এক চান্দ্র বছর ধরে আমার কাছে আছে", "I have held this wealth for one full lunar year")}</span>
       </label>
 
-      {error && <p className="text-sm text-red-500">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
       <div className="flex gap-3">
-        <button onClick={calculate} className="flex-1 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700">{tr("যাকাত হিসাব করুন", "Calculate Zakat")}</button>
+        <button onClick={calculate} className="flex-1 min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700">{tr("যাকাত হিসাব করুন", "Calculate Zakat")}</button>
         <button onClick={reset} aria-label="Reset" className="px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl dark:text-white"><RotateCcw className="w-4 h-4" /></button>
       </div>
 
+      {!result && !error && (
+        <EmptyState>{tr("সম্পদের পরিমাণ লিখে \"যাকাত হিসাব করুন\" চাপুন। নিট সম্পদ, নিসাব ও যাকাতের পরিমাণ এখানে দেখাবে।", "Enter your wealth and press Calculate Zakat. Net wealth, the nisab and the zakat due will show here.")}</EmptyState>
+      )}
       {result && (
-        <div className="rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/20 p-5 space-y-2">
+        <div className={`result-card space-y-2 tabular-nums ${payable ? "" : "result-card--warn"}`} aria-live="polite">
           <div className="flex justify-between text-sm dark:text-white"><span>{tr("মোট সম্পদ", "Total wealth")}</span><span className="font-semibold">{money(result.assets)}</span></div>
           <div className="flex justify-between text-sm dark:text-white"><span>{tr("ঋণ বাদ", "Debts")}</span><span className="font-semibold">- {money(result.debts)}</span></div>
           <div className="flex justify-between text-sm dark:text-white"><span>{tr("নিট সম্পদ", "Net wealth")}</span><span className="font-semibold">{money(result.net)}</span></div>
           <div className="flex justify-between text-sm dark:text-white"><span>{tr("নিসাব", "Nisab")}</span><span className="font-semibold">{money(result.nisab)}</span></div>
           <div className="h-px bg-indigo-200 dark:bg-indigo-900" />
           {payable ? (
-            <div className="flex justify-between font-bold text-lg dark:text-white"><span>{tr("যাকাত (২.৫%)", "Zakat (2.5%)")}</span><span className="text-indigo-600">{money(result.zakat)} {tr("টাকা", "taka")}</span></div>
+            <div className="pt-1"><p className="result-label">{tr("যাকাত (২.৫%)", "Zakat (2.5%)")}</p><p className="result-figure text-indigo-700 dark:text-indigo-300">{money(result.zakat)} <span className="text-base font-medium">{tr("টাকা", "taka")}</span></p></div>
           ) : result.due ? (
             <p className="text-center text-sm font-medium text-amber-600">{tr("নিট সম্পদ নিসাব পর্যন্ত পৌঁছেছে, কিন্তু এক চান্দ্র বছর পূর্ণ না হলে সাধারণভাবে যাকাত ফরজ হয় না।", "Net wealth has reached the nisab, but zakat is generally not due until one lunar year has passed.")}</p>
           ) : (

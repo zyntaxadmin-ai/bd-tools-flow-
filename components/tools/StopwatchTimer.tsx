@@ -77,15 +77,15 @@ function Stopwatch() {
 
   return (
     <div className="space-y-4">
-      <p className="text-center text-5xl sm:text-7xl font-mono font-bold dark:text-white tabular-nums">{fmtSw(elapsed)}</p>
+      <div className="result-card result-card--center"><p role="timer" className="text-4xl min-[400px]:text-5xl sm:text-7xl font-mono font-bold text-slate-900 dark:text-white tabular-nums">{fmtSw(elapsed)}</p></div>
       <div className="flex gap-3">
         {running ? (
-          <button onClick={pause} className="flex-1 py-3 bg-amber-500 text-white rounded-xl font-medium flex items-center justify-center gap-2"><Pause className="w-4 h-4" /> Pause</button>
+          <button onClick={pause} className="flex-1 min-h-[48px] py-3 bg-amber-500 text-white rounded-xl font-medium flex items-center justify-center gap-2"><Pause className="w-4 h-4" /> Pause</button>
         ) : (
-          <button onClick={start} className="flex-1 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 flex items-center justify-center gap-2"><Play className="w-4 h-4" /> {elapsed > 0 ? "Resume" : "Start"}</button>
+          <button onClick={start} className="flex-1 min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 flex items-center justify-center gap-2"><Play className="w-4 h-4" /> {elapsed > 0 ? "Resume" : "Start"}</button>
         )}
-        <button onClick={lap} disabled={!running} className="px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-1 dark:text-white disabled:opacity-40"><Flag className="w-4 h-4" /> Lap</button>
-        <button onClick={reset} className="px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-1 dark:text-white"><RotateCcw className="w-4 h-4" /> Reset</button>
+        <button onClick={lap} disabled={!running} className="px-4 py-3 min-h-[48px] border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-1 dark:text-white disabled:opacity-40"><Flag className="w-4 h-4" /> Lap</button>
+        <button onClick={reset} className="px-4 py-3 min-h-[48px] border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-1 dark:text-white"><RotateCcw className="w-4 h-4" /> Reset</button>
       </div>
       {laps.length > 0 && (
         <div className="border border-slate-200 dark:border-slate-700 rounded-xl divide-y divide-slate-100 dark:divide-slate-800 max-h-64 overflow-y-auto">
@@ -176,7 +176,7 @@ function Timer() {
       {showInputs && (
         <div className="flex flex-wrap gap-2">
           {[1, 5, 10, 15, 30, 60].map((mins) => (
-            <button key={mins} type="button" onClick={() => setPreset(mins)} className="px-3 py-1.5 text-xs rounded-full border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400 hover:text-indigo-600">
+            <button key={mins} type="button" onClick={() => setPreset(mins)} className="px-3.5 py-2 text-sm rounded-full border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400 hover:text-indigo-600">
               {mins >= 60 ? tr("১ ঘণ্টা", "1 hour") : tr(`${mins} মিনিট`, `${mins} min`)}
             </button>
           ))}
@@ -189,17 +189,17 @@ function Timer() {
           <div><label className="text-xs text-slate-500">{tr("সেকেন্ড", "Seconds")}</label><input type="number" inputMode="numeric" value={s} onChange={(e) => setS(e.target.value)} placeholder="0" className={input} /></div>
         </div>
       ) : (
-        <p className="text-center text-5xl font-mono font-bold dark:text-white tabular-nums">{fmtTimer(remaining)}</p>
+        <div className="result-card result-card--center"><p role="timer" className="text-4xl min-[400px]:text-5xl font-mono font-bold text-slate-900 dark:text-white tabular-nums">{fmtTimer(remaining)}</p></div>
       )}
-      {status === "done" && <p className="text-center text-lg font-bold text-red-500">{tr("সময় শেষ!", "Time's up!")}</p>}
-      {error && <p className="text-sm text-red-500">{E(error)}</p>}
+      {status === "done" && <p role="alert" className="text-center text-lg font-bold text-red-500">{tr("সময় শেষ!", "Time's up!")}</p>}
+      {error && <p role="alert" className="text-sm text-red-500">{E(error)}</p>}
       <div className="flex gap-3">
         {status === "running" ? (
-          <button onClick={pause} className="flex-1 py-3 bg-amber-500 text-white rounded-xl font-medium flex items-center justify-center gap-2"><Pause className="w-4 h-4" /> Pause</button>
+          <button onClick={pause} className="flex-1 min-h-[48px] py-3 bg-amber-500 text-white rounded-xl font-medium flex items-center justify-center gap-2"><Pause className="w-4 h-4" /> Pause</button>
         ) : (
-          <button onClick={start} className="flex-1 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 flex items-center justify-center gap-2"><Play className="w-4 h-4" /> {status === "paused" ? "Resume" : "Start"}</button>
+          <button onClick={start} className="flex-1 min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 flex items-center justify-center gap-2"><Play className="w-4 h-4" /> {status === "paused" ? "Resume" : "Start"}</button>
         )}
-        <button onClick={reset} className="px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-1 dark:text-white"><RotateCcw className="w-4 h-4" /> Reset</button>
+        <button onClick={reset} className="px-4 py-3 min-h-[48px] border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-1 dark:text-white"><RotateCcw className="w-4 h-4" /> Reset</button>
       </div>
       <p className="text-xs text-slate-500">{tr("সময় শেষে বিপ শব্দ হয় ও ফোন কাঁপে (ব্রাউজার সাপোর্ট করলে)। টাইমার চলাকালীন পেজটি খোলা রাখুন, স্ক্রিন লক বা ট্যাব বন্ধ করলে শব্দ নাও হতে পারে।", "A beep sounds and your phone vibrates when time is up (if your browser supports it). Keep this page open while the timer runs, because a locked screen or closed tab may stop the sound.")}</p>
     </div>

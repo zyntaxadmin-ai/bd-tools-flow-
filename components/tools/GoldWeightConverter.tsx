@@ -4,6 +4,7 @@ import { RotateCcw, Copy, Check } from "lucide-react";
 import { useTr } from "@/lib/lang";
 import { GRAM_PER_VORI, toGrams, fromGrams, computeJewellery, computeSell, type MakingMode, type VatOn } from "@/lib/goldCalc";
 import { SITE_HOST } from "@/lib/site";
+import EmptyState from "@/components/ui/EmptyState";
 
 // Re-exported so anything that imported these from this file keeps working.
 export { GRAM_PER_VORI, toGrams, fromGrams };
@@ -128,7 +129,7 @@ export default function GoldWeightConverter() {
         ) : (
           <input type="number" inputMode="decimal" value={gramIn} onChange={(e) => { setGramIn(e.target.value); setCopied(false); }} placeholder={tr("ওজন (গ্রাম)", "Weight (grams)")} className={input} />
         )}
-        {(badVari || badGram) && <p className="text-sm text-red-500">{tr("সঠিক ওজন লিখুন (আনা ও রতি ১০০ এর কম, ঋণাত্মক নয়)", "Enter a valid weight (ana and roti below 100, not negative)")}</p>}
+        {(badVari || badGram) && <p role="alert" className="text-sm text-red-500">{tr("সঠিক ওজন লিখুন (আনা ও রতি ১০০ এর কম, ঋণাত্মক নয়)", "Enter a valid weight (ana and roti below 100, not negative)")}</p>}
         {hasWeight && split && <p className="text-xs text-slate-500">{wUnit === "vari" ? `= ${num(grams, 4)} ${tr("গ্রাম", "g")}` : `= ${split.vori} ${tr("ভরি", "vori")} ${split.ana} ${tr("আনা", "ana")} ${num(split.roti, 2)} ${tr("রতি", "roti")}`}</p>}
       </div>
     </>
@@ -175,20 +176,20 @@ export default function GoldWeightConverter() {
             </div>
             <p className="text-xs text-slate-500">{tr("মজুরি, ক্ষয় ও ভ্যাটের নিয়ম জুয়েলার্সভেদে আলাদা, তাই ঘরগুলো খালি (০) রাখা হয়েছে। নিজের জুয়েলার্সের হিসাব বসান।", "Making, wastage and VAT rules differ between jewellers, so these boxes start empty (0). Enter your jeweller's figures.")}</p>
           </div>
-          {!extrasOk && <p className="text-sm text-red-500">{tr("খরচের ঘরে সঠিক সংখ্যা লিখুন (শতাংশ ১০০ এর বেশি নয়)", "Enter valid numbers in the charge boxes (percent not above 100)")}</p>}
+          {!extrasOk && <p role="alert" className="text-sm text-red-500">{tr("খরচের ঘরে সঠিক সংখ্যা লিখুন (শতাংশ ১০০ এর বেশি নয়)", "Enter valid numbers in the charge boxes (percent not above 100)")}</p>}
           {jew && (
-            <div className="rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/20 p-5 space-y-2">
+            <div className="result-card space-y-2 tabular-nums" aria-live="polite">
               {row(tr("ওজন", "Weight"), `${num(jew.grams, 3)} ${tr("গ্রাম", "g")}`)}
               {row(tr("সোনার মূল্য", "Gold value"), `${money(jew.goldValue)}`)}
               {row(tr("ক্ষয়", "Wastage"), `+ ${money(jew.wastage)}`)}
               {row(tr("মজুরি", "Making charge"), `+ ${money(jew.making)}`)}
               {row(tr("ভ্যাট", "VAT"), `+ ${money(jew.vat)}`)}
-              <div className="h-px bg-indigo-200 dark:bg-indigo-900" />
+              <div className="h-px bg-[color:var(--tb-line)]" />
               {row(tr("মোট দাম", "Total price"), `${money(jew.total)} ${tr("টাকা", "taka")}`, true)}
               {copyBtn}
             </div>
           )}
-          {!jew && <p className="text-sm text-slate-500">{tr("দাম ও ওজন লিখলে মোট দাম এখানে দেখাবে।", "Enter the price and weight to see the total here.")}</p>}
+          {!jew && <EmptyState>{tr("দাম ও ওজন লিখলে মোট দাম এখানে দেখাবে।", "Enter the price and weight to see the total here.")}</EmptyState>}
         </div>
       )}
 
@@ -200,18 +201,18 @@ export default function GoldWeightConverter() {
             <input type="number" inputMode="decimal" value={cut} onChange={(e) => { setCut(e.target.value); setCopied(false); }} placeholder="0" className={input} />
             <p className="text-xs text-slate-500 mt-1">{tr("পুরোনো গয়না বিক্রি বা বদলে জুয়েলার্স সাধারণত ক্ষয় ও মজুরি বাবদ কিছু কাটে। কত কাটবে তা জুয়েলার্সকে জিজ্ঞেস করে লিখুন, এটি শুধু আনুমানিক হিসাব।", "When you sell or exchange old jewellery, the jeweller usually deducts something for wastage and making. Ask what they deduct and enter it. This is only an estimate.")}</p>
           </div>
-          {!cutOk && <p className="text-sm text-red-500">{tr("কর্তন ০ থেকে ১০০ এর মধ্যে লিখুন", "Enter a deduction between 0 and 100")}</p>}
+          {!cutOk && <p role="alert" className="text-sm text-red-500">{tr("কর্তন ০ থেকে ১০০ এর মধ্যে লিখুন", "Enter a deduction between 0 and 100")}</p>}
           {sell && (
-            <div className="rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/20 p-5 space-y-2">
+            <div className="result-card space-y-2 tabular-nums" aria-live="polite">
               {row(tr("ওজন", "Weight"), `${num(sell.grams, 3)} ${tr("গ্রাম", "g")}`)}
               {row(tr("সোনার মূল্য", "Gold value"), `${money(sell.goldValue)}`)}
               {row(tr("কর্তন", "Deduction"), `- ${money(sell.cut)}`)}
-              <div className="h-px bg-indigo-200 dark:bg-indigo-900" />
+              <div className="h-px bg-[color:var(--tb-line)]" />
               {row(tr("আনুমানিক পাবেন", "You get about"), `${money(sell.receive)} ${tr("টাকা", "taka")}`, true)}
               {copyBtn}
             </div>
           )}
-          {!sell && <p className="text-sm text-slate-500">{tr("দাম ও ওজন লিখলে আনুমানিক বিক্রির টাকা দেখাবে।", "Enter the price and weight to see the estimated amount.")}</p>}
+          {!sell && <EmptyState>{tr("দাম ও ওজন লিখলে আনুমানিক বিক্রির টাকা দেখাবে।", "Enter the price and weight to see the estimated amount.")}</EmptyState>}
         </div>
       )}
 
@@ -224,8 +225,8 @@ export default function GoldWeightConverter() {
               <div><label className="text-xs text-slate-500">{tr("আনা", "Ana")}</label><input type="number" inputMode="decimal" value={cAna} onChange={(e) => setCAna(e.target.value)} className={input} /></div>
               <div><label className="text-xs text-slate-500">{tr("রতি", "Roti")}</label><input type="number" inputMode="decimal" value={cRoti} onChange={(e) => setCRoti(e.target.value)} className={input} /></div>
             </div>
-            {cBad && <p className="text-sm text-red-500">{tr("সঠিক মান লিখুন (আনা ও রতি ১০০ এর কম, ঋণাত্মক নয়)", "Enter valid values (ana and roti below 100, not negative)")}</p>}
-            {!isNaN(cg1) && <p className="text-lg font-semibold text-indigo-600">{num(cg1, 4)} {tr("গ্রাম", "grams")}</p>}
+            {cBad && <p role="alert" className="text-sm text-red-500">{tr("সঠিক মান লিখুন (আনা ও রতি ১০০ এর কম, ঋণাত্মক নয়)", "Enter valid values (ana and roti below 100, not negative)")}</p>}
+            {!isNaN(cg1) && <p className="result-card !py-3 text-xl font-semibold tabular-nums text-indigo-700 dark:text-indigo-300">{num(cg1, 4)} {tr("গ্রাম", "grams")}</p>}
           </div>
           <div className="rounded-xl border border-slate-200 dark:border-slate-700 p-4 space-y-3">
             <p className="font-medium dark:text-white">{tr("গ্রাম থেকে ভরি-আনা-রতি", "Grams to vori-ana-roti")}</p>
@@ -233,8 +234,8 @@ export default function GoldWeightConverter() {
               <label className="text-xs text-slate-500">{tr("ওজন (গ্রাম)", "Weight (grams)")}</label>
               <input type="number" inputMode="decimal" value={cGrams} onChange={(e) => setCGrams(e.target.value)} className={input} />
             </div>
-            {cBadG && <p className="text-sm text-red-500">{tr("সঠিক ওজন লিখুন", "Enter a valid weight")}</p>}
-            {cSplit && <p className="text-lg font-semibold text-indigo-600">{cSplit.vori} {tr("ভরি", "vori")} {cSplit.ana} {tr("আনা", "ana")} {num(cSplit.roti, 2)} {tr("রতি", "roti")}</p>}
+            {cBadG && <p role="alert" className="text-sm text-red-500">{tr("সঠিক ওজন লিখুন", "Enter a valid weight")}</p>}
+            {cSplit && <p className="result-card !py-3 text-xl font-semibold tabular-nums text-indigo-700 dark:text-indigo-300">{cSplit.vori} {tr("ভরি", "vori")} {cSplit.ana} {tr("আনা", "ana")} {num(cSplit.roti, 2)} {tr("রতি", "roti")}</p>}
           </div>
           <div className="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
             <p className="font-medium dark:text-white mb-3">{tr("ভরি-গ্রাম টেবিল", "Vori to gram table")}</p>

@@ -200,7 +200,7 @@ export default function LandCalculator() {
           <input type="number" inputMode="decimal" min="0" value={wid} onChange={(e) => setWid(e.target.value)} aria-label={shape === "tri" ? tr("উচ্চতা", "Height") : tr("প্রস্থ", "Width")} placeholder={shape === "tri" ? tr("উচ্চতা", "Height") : tr("প্রস্থ", "Width")} className={field} />
         </div>
         {areaSqft !== null && (
-          <div className="mt-3 bg-indigo-50 dark:bg-indigo-950/30 rounded-xl p-4 text-sm dark:text-slate-200 space-y-1">
+          <div className="result-card mt-3 text-sm dark:text-slate-200 space-y-1 tabular-nums">
             <p>{tr("আয়তন:", "Area:")} <b>{fmt(areaSqft)} {tr("বর্গফুট", "sq ft")}</b></p>
             <p><b>{fmt(areaSqft / 435.6)}</b> {tr("শতাংশ", "shatak")} · <b>{fmt(areaSqft / katha)}</b> {tr("কাঠা", "katha")} · <b>{fmt(areaSqft / (katha * bighaKatha))}</b> {tr("বিঘা", "bigha")} · <b>{fmt(areaSqft / 43560)}</b> {tr("একর", "acre")}</p>
             <button onClick={() => { setVal(String(areaSqft)); setUnit("sqft"); }} className="mt-1 text-indigo-600 dark:text-indigo-400 underline">{tr("উপরের কনভার্টারে নিন", "Use it in the converter above")}</button>
@@ -219,7 +219,7 @@ export default function LandCalculator() {
           </Select>
         </div>
         {perSqft !== null && (
-          <div className="mt-3 bg-indigo-50 dark:bg-indigo-950/30 rounded-xl p-4 text-sm dark:text-slate-200 space-y-1">
+          <div className="result-card mt-3 text-sm dark:text-slate-200 space-y-1 tabular-nums">
             {totalSqft !== null && <p>{tr("মোট দাম:", "Total price:")} <b className="text-base">৳ {money(perSqft * totalSqft)}</b></p>}
             <p className="text-slate-600 dark:text-slate-400">{KEY.map((id) => `${tr("প্রতি ", "Per ")}${name(get(id))} ৳ ${money(perSqft * get(id).sqft)}`).join(" · ")}</p>
           </div>

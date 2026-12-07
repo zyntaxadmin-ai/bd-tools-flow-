@@ -6,6 +6,7 @@ import { Kind, Entry, EXPENSE_CATS, INCOME_CATS, MAX_ENTRIES, parseAmount, summa
 import { GREG_MONTHS_BN, GREG_MONTHS_EN } from "@/lib/banglaDate";
 import Select from "@/components/Select";
 import DateInput from "@/components/DateInput";
+import EmptyState from "@/components/ui/EmptyState";
 
 const KEY = "bdtoolshub-expenses-v1";
 type Err = "" | "amount" | "date" | "limit";
@@ -90,10 +91,10 @@ export default function ExpenseTracker() {
 
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-3 gap-2 text-center">
-        <div className="bg-emerald-50 dark:bg-emerald-950/30 rounded-xl p-3"><p className="text-[11px] text-slate-500">{tr("আয়", "Income")}</p><p className="font-bold text-emerald-600 text-sm break-words">{taka(sum.income)}</p></div>
-        <div className="bg-red-50 dark:bg-red-950/30 rounded-xl p-3"><p className="text-[11px] text-slate-500">{tr("খরচ", "Expense")}</p><p className="font-bold text-red-600 text-sm break-words">{taka(sum.expense)}</p></div>
-        <div className="bg-indigo-50 dark:bg-indigo-950/30 rounded-xl p-3"><p className="text-[11px] text-slate-500">{tr("ব্যালেন্স", "Balance")}</p><p className={`font-bold text-sm break-words ${sum.balance < 0 ? "text-red-600" : "text-indigo-600 dark:text-indigo-400"}`}>{taka(sum.balance)}</p></div>
+      <div className="grid grid-cols-3 gap-2 text-center tabular-nums">
+        <div className="result-card result-card--ok result-card--center !p-3"><p className="text-[11px] text-slate-500">{tr("আয়", "Income")}</p><p className="font-bold text-emerald-600 text-sm break-words">{taka(sum.income)}</p></div>
+        <div className="result-card result-card--bad result-card--center !p-3"><p className="text-[11px] text-slate-500">{tr("খরচ", "Expense")}</p><p className="font-bold text-red-600 text-sm break-words">{taka(sum.expense)}</p></div>
+        <div className="result-card result-card--center !p-3"><p className="text-[11px] text-slate-500">{tr("ব্যালেন্স", "Balance")}</p><p className={`font-bold text-sm break-words ${sum.balance < 0 ? "text-red-600" : "text-indigo-600 dark:text-indigo-400"}`}>{taka(sum.balance)}</p></div>
       </div>
 
       <div className="border border-slate-200 dark:border-slate-700 rounded-xl p-4 space-y-3">
@@ -114,8 +115,8 @@ export default function ExpenseTracker() {
           </div>
           <div><label className="text-xs text-slate-500">{tr("নোট (ঐচ্ছিক)", "Note (optional)")}</label><input value={note} onChange={(e) => setNote(e.target.value)} maxLength={120} className={input} /></div>
         </div>
-        {errText && <p className="text-sm text-red-500">{errText}</p>}
-        <button onClick={add} className="w-full py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 flex items-center justify-center gap-2"><Plus className="w-4 h-4" /> {tr("যোগ করুন", "Add")}</button>
+        {errText && <p role="alert" className="text-sm text-red-500">{errText}</p>}
+        <button onClick={add} className="w-full min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 flex items-center justify-center gap-2"><Plus className="w-4 h-4" /> {tr("যোগ করুন", "Add")}</button>
       </div>
 
       <div className="flex gap-2 items-center">
@@ -139,7 +140,7 @@ export default function ExpenseTracker() {
       )}
 
       {shown.length === 0 ? (
-        <p className="text-sm text-slate-500 text-center py-4">{entries.length === 0 ? tr("এখনো কোনো হিসাব নেই। উপরে যোগ করুন।", "No entries yet. Add one above.") : tr("এই মাসে কোনো হিসাব নেই।", "No entries for this month.")}</p>
+        <EmptyState>{entries.length === 0 ? tr("এখনো কোনো হিসাব নেই। উপরে যোগ করুন।", "No entries yet. Add one above.") : tr("এই মাসে কোনো হিসাব নেই।", "No entries for this month.")}</EmptyState>
       ) : (
         <ul className="border border-slate-200 dark:border-slate-700 rounded-xl divide-y divide-slate-100 dark:divide-slate-800 max-h-96 overflow-y-auto">
           {shown.map((e) => (
@@ -149,7 +150,7 @@ export default function ExpenseTracker() {
                 {e.note && <p className="text-xs text-slate-500 break-words">{e.note}</p>}
               </div>
               <span className={`text-sm font-semibold shrink-0 ${e.type === "income" ? "text-emerald-600" : "text-red-600"}`}>{e.type === "income" ? "+" : "-"}{e.amount.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
-              <button onClick={() => remove(e.id)} aria-label={tr("মুছুন", "Delete")} className="p-1.5 text-slate-500 hover:text-red-500"><Trash2 className="w-4 h-4" /></button>
+              <button onClick={() => remove(e.id)} aria-label={tr("মুছুন", "Delete")} className="p-2.5 -m-1 text-slate-500 hover:text-red-500"><Trash2 className="w-4 h-4" /></button>
             </li>
           ))}
         </ul>

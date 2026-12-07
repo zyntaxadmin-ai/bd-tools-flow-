@@ -95,17 +95,17 @@ export default function CompressPdf() {
 
   return (
     <div className="space-y-4">
-      <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 cursor-pointer hover:border-indigo-400 text-center dark:text-slate-200">
+      <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-6 sm:p-8 min-h-[132px] cursor-pointer transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-indigo-600 hover:border-indigo-400 text-center dark:text-slate-200">
         <Upload className="w-6 h-6 text-indigo-600" />
         <span className="text-sm font-medium">{file ? file.name : tr("PDF সিলেক্ট করতে ট্যাপ করুন", "Tap to select a PDF")}</span>
         <span className="text-xs text-slate-500">{file ? tr(`${pages}টি পেজ, ${fmtBytes(file.size)}`, `${pages} page(s), ${fmtBytes(file.size)}`) : tr(`সর্বোচ্চ ৫০ MB ও ${MAX_PAGES} পেজ`, `Up to 50 MB and ${MAX_PAGES} pages`)}</span>
-        <input type="file" accept="application/pdf,.pdf" onChange={onPick} className="hidden" />
+        <input type="file" accept="application/pdf,.pdf" onChange={onPick} className="sr-only" />
       </label>
       <div className="text-xs text-slate-500 space-y-1">
         <p>{tr("আপনার PDF কোথাও আপলোড হয় না, সব কাজ আপনার ফোন/ব্রাউজারেই হয়। শুধু PDF পড়ার টুলটি ইন্টারনেট থেকে একবার লোড হয়।", "Your PDF is not uploaded anywhere, everything happens on your phone/browser. Only the PDF reader library is loaded once from the internet.")}</p>
         <p className="text-amber-600">{tr("সতর্কতা: প্রতিটি পেজ ছবিতে বদলে নতুন PDF হয়, তাই লেখা সিলেক্ট, কপি বা সার্চ করা যাবে না। স্ক্যান করা বা ছবির PDF এর জন্য এটি ভালো কাজ করে।", "Note: every page is turned into an image to build the new PDF, so text can no longer be selected, copied or searched. It works best for scanned or image-based PDFs.")}</p>
       </div>
-      {error && <p className="text-sm text-red-500">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
       {busy && progress && <p className="text-sm text-slate-500">{progress}</p>}
 
       {file && (
@@ -119,7 +119,7 @@ export default function CompressPdf() {
             </div>
           </div>
           <div className="flex gap-3">
-            <button onClick={compress} disabled={busy} className="flex-1 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 disabled:opacity-60">
+            <button onClick={compress} disabled={busy} className="flex-1 min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 disabled:opacity-60">
               {busy ? tr("কম্প্রেস হচ্ছে...", "Compressing...") : tr("PDF কম্প্রেস করুন", "Compress PDF")}
             </button>
             <button onClick={reset} aria-label="Reset" className="px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl dark:text-white"><RotateCcw className="w-4 h-4" /></button>
@@ -128,13 +128,13 @@ export default function CompressPdf() {
       )}
 
       {result && file && (
-        <div className="space-y-3 border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/20 rounded-xl p-4">
+        <div className="result-card space-y-3 tabular-nums">
           <div className="flex justify-between text-sm dark:text-white"><span>{tr("আগে", "Before")}</span><span className="font-semibold">{fmtBytes(file.size)}</span></div>
           <div className="flex justify-between text-sm dark:text-white"><span>{tr("পরে", "After")}</span><span className="font-semibold">{fmtBytes(result.size)}</span></div>
           {smaller ? (
             <>
               <p className="text-sm text-center text-emerald-600 font-medium">{tr(`${saved}% ছোট হয়েছে`, `${saved}% smaller`)}</p>
-              <button onClick={() => downloadUrl(result.url, `${pdfBaseName(file.name)}-compressed.pdf`)} className="w-full py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 flex items-center justify-center gap-2"><Download className="w-4 h-4" /> {tr("PDF ডাউনলোড", "Download PDF")}</button>
+              <button onClick={() => downloadUrl(result.url, `${pdfBaseName(file.name)}-compressed.pdf`)} className="w-full min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 flex items-center justify-center gap-2"><Download className="w-4 h-4" /> {tr("PDF ডাউনলোড", "Download PDF")}</button>
             </>
           ) : (
             <p className="text-sm text-center text-amber-600">{tr("নতুন ফাইল মূল ফাইলের চেয়ে ছোট হয়নি। আপনার PDF সম্ভবত আগে থেকেই ছোট বা লেখা-ভিত্তিক, তাই মূল ফাইলটিই রাখুন। \"শক্তিশালী\" বেছে আবার চেষ্টা করতে পারেন।", "The new file is not smaller than the original. Your PDF is probably already small or text-based, so keep the original. You can try the Strong level.")}</p>

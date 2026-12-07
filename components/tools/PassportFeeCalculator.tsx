@@ -104,11 +104,11 @@ export default function PassportFeeCalculator() {
       </div>
 
       {/* Result */}
-      <div className="rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/20 p-5">
+      <div className="result-card tabular-nums" aria-live="polite">
         <p className="text-sm text-center text-slate-600 dark:text-slate-400">{tr(`${pages} পৃষ্ঠা, ${validity} বছর, ${d.bn} ডেলিভারি`, `${pages} pages, ${validity} years, ${d.en} delivery`)}</p>
-        <p className="text-3xl font-bold text-indigo-600 text-center mt-1">{fmt(fee)} {tr("টাকা", "taka")}</p>
+        <p className="result-figure text-center mt-1 text-indigo-700 dark:text-indigo-300">{fmt(fee)} {tr("টাকা", "taka")}</p>
         <p className="text-xs text-center text-slate-500">{tr("১৫% ভ্যাটসহ মোট ফি", "Total fee including 15% VAT")}</p>
-        <div className="mt-4 text-sm dark:text-slate-200 divide-y divide-indigo-100 dark:divide-indigo-900">
+        <div className="mt-4 text-sm dark:text-slate-200 divide-y divide-[color:var(--tb-line)]">
           <div className="flex justify-between py-1.5"><span>{tr("সরকারি মূল ফি", "Government base fee")}</span><span>{fmt(base)} {tr("টাকা", "taka")}</span></div>
           <div className="flex justify-between py-1.5"><span>{tr("ভ্যাট (১৫%)", "VAT (15%)")}</span><span>{fmt(vat)} {tr("টাকা", "taka")}</span></div>
           <div className="flex justify-between py-1.5 font-semibold"><span>{tr("মোট জমা", "Total payable")}</span><span>{fmt(fee)} {tr("টাকা", "taka")}</span></div>

@@ -2,9 +2,9 @@ export type Lang = "bn" | "en";
 
 export const UI = {
   bn: {
-    heroA: "ফ্রি অনলাইন টুলস",
-    heroB: "বাংলাদেশের জন্য",
-    heroSub: "বয়স, GPA, bKash চার্জ, শব্দ গণনাসহ সব হিসাব এক জায়গায়। দ্রুত, ফ্রি, সাইন-আপ ছাড়াই।",
+    heroA: "প্রতিদিনের হিসাব ও কাজ,",
+    heroB: "ফ্রি, দ্রুত ও নিরাপদ।",
+    heroSub: "bKash চার্জ, GPA, বয়স, PDF সহ ৫০টিরও বেশি টুল এক জায়গায়। কোনো সাইন-আপ নেই, আর আপনার দেওয়া তথ্য আপনার ডিভাইসের বাইরে যায় না।",
     searchPh: "টুল খুঁজুন... bKash, PDF, বয়স",
     clear: "মুছুন",
     features: [
@@ -37,9 +37,9 @@ export const UI = {
     notFound: "পেজটি খুঁজে পাওয়া যায়নি।",
   },
   en: {
-    heroA: "Free Online Tools",
-    heroB: "for Bangladesh",
-    heroSub: "Age, GPA, bKash charge, word counter and more, all in one place. Fast, free, no signup.",
+    heroA: "Everyday calculations and tasks,",
+    heroB: "free, fast and private.",
+    heroSub: "More than 50 tools in one place, including bKash charge, GPA, age and PDF. No signup, and what you enter never leaves your device.",
     searchPh: "Search tools... bKash, PDF, Age",
     clear: "Clear",
     features: [
@@ -81,7 +81,7 @@ export const CAT_I18N: Record<string, { bn: { name: string; desc: string }; en: 
   "daily-utility": { bn: { name: "দৈনন্দিন ইউটিলিটি", desc: "প্রতিদিনের কাজের টুল" }, en: { name: "Daily Utility", desc: "Tools for everyday life" } },
 };
 
-// English card descriptions for all 50 tools (key = slug without /tool/)
+// English card descriptions for all 52 tools (key = slug without /tool/)
 export const DESC_EN: Record<string, string> = {
   "bkash-calculator": "Calculate bKash cash out charges",
   "nagad-calculator": "Nagad charge calculator",

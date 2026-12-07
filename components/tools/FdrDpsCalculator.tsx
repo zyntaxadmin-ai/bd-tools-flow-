@@ -3,6 +3,7 @@ import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { useTr } from "@/lib/lang";
 import Select from "@/components/Select";
+import EmptyState from "@/components/ui/EmptyState";
 
 type Mode = "fdr" | "dps";
 type Comp = "quarterly" | "monthly" | "half" | "yearly" | "simple";
@@ -99,21 +100,26 @@ export default function FdrDpsCalculator() {
           </div>
         )}
       </div>
-      {error && <p className="text-sm text-red-500">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
       <div className="flex gap-3">
-        <button onClick={calculate} className="flex-1 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700">{tr("হিসাব করুন", "Calculate")}</button>
+        <button onClick={calculate} className="flex-1 min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700">{tr("হিসাব করুন", "Calculate")}</button>
         <button onClick={reset} aria-label="Reset" className="px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl dark:text-white"><RotateCcw className="w-4 h-4" /></button>
       </div>
 
       {res && (
-        <div className="rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/20 p-5 space-y-2">
-          <div className="flex justify-between text-sm dark:text-white"><span>{tr("মোট জমা", "Total deposited")}</span><span className="font-semibold">{money(res.deposited)}</span></div>
-          <div className="flex justify-between text-sm dark:text-white"><span>{tr("মোট সুদ", "Total interest")}</span><span className="font-semibold">{money(res.interest)}</span></div>
-          <div className="flex justify-between text-sm dark:text-white"><span>{tr("উৎসে কর", "Tax at source")}</span><span className="font-semibold">- {money(res.tax)}</span></div>
-          <div className="flex justify-between text-sm dark:text-white"><span>{tr("কর বাদে সুদ", "Interest after tax")}</span><span className="font-semibold">{money(res.netInterest)}</span></div>
-          <div className="h-px bg-indigo-200 dark:bg-indigo-900" />
-          <div className="flex justify-between font-bold text-lg dark:text-white"><span>{tr("মেয়াদ শেষে পাবেন", "You get at maturity")}</span><span className="text-indigo-600">{money(res.maturity)} {tr("টাকা", "taka")}</span></div>
+        <div className="result-card" aria-live="polite">
+          <p className="result-label">{tr("মেয়াদ শেষে পাবেন", "You get at maturity")}</p>
+          <p className="result-figure mt-1 text-indigo-700 dark:text-indigo-300">{money(res.maturity)} <span className="text-base font-medium">{tr("টাকা", "taka")}</span></p>
+          <div className="result-rows mt-4 text-sm dark:text-white">
+            <div><span>{tr("মোট জমা", "Total deposited")}</span><span className="font-semibold">{money(res.deposited)}</span></div>
+            <div><span>{tr("মোট সুদ", "Total interest")}</span><span className="font-semibold">{money(res.interest)}</span></div>
+            <div><span>{tr("উৎসে কর", "Tax at source")}</span><span className="font-semibold">- {money(res.tax)}</span></div>
+            <div><span>{tr("কর বাদে সুদ", "Interest after tax")}</span><span className="font-semibold">{money(res.netInterest)}</span></div>
+          </div>
         </div>
+      )}
+      {!res && !error && (
+        <EmptyState>{tr("জমা, সুদের হার ও মেয়াদ দিয়ে \"হিসাব করুন\" চাপুন। মেয়াদ শেষে কত পাবেন তা এখানে দেখাবে।", "Fill in the deposit, rate and term, then press Calculate. What you get at maturity will show here.")}</EmptyState>
       )}
 
       <div className="text-xs text-slate-500 space-y-1">

@@ -40,16 +40,16 @@ export default function CharacterCounter() {
   return (
     <div className="space-y-4">
       <textarea value={text} onChange={(e) => setText(e.target.value)} rows={7} placeholder={tr("এখানে লেখা টাইপ বা পেস্ট করুন...", "Type or paste your text here...")} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none resize-none" />
-      <div className="grid grid-cols-3 gap-3 text-center">
-        <div className="bg-indigo-50 dark:bg-indigo-950/30 rounded-xl p-3"><p className="text-xl font-bold text-indigo-600 dark:text-indigo-400">{withSpaces}</p><p className="text-[11px] text-slate-500">{tr("স্পেসসহ", "With spaces")}</p></div>
-        <div className="bg-violet-50 dark:bg-violet-950/30 rounded-xl p-3"><p className="text-xl font-bold text-violet-600">{noSpaces}</p><p className="text-[11px] text-slate-500">{tr("স্পেস ছাড়া", "Without spaces")}</p></div>
-        <div className="bg-emerald-50 dark:bg-emerald-950/30 rounded-xl p-3"><p className="text-xl font-bold text-emerald-600">{lines}</p><p className="text-[11px] text-slate-500">{tr("লাইন", "Lines")}</p></div>
+      <div className="grid grid-cols-3 gap-3 text-center tabular-nums" aria-live="polite">
+        <div className="result-card result-card--center !p-3"><p className="text-xl font-bold text-indigo-600 dark:text-indigo-400">{withSpaces}</p><p className="text-[11px] text-slate-500">{tr("স্পেসসহ", "With spaces")}</p></div>
+        <div className="result-card result-card--center !p-3"><p className="text-xl font-bold text-violet-600">{noSpaces}</p><p className="text-[11px] text-slate-500">{tr("স্পেস ছাড়া", "Without spaces")}</p></div>
+        <div className="result-card result-card--ok result-card--center !p-3"><p className="text-xl font-bold text-emerald-600">{lines}</p><p className="text-[11px] text-slate-500">{tr("লাইন", "Lines")}</p></div>
       </div>
       <div>
         <p className="text-sm font-medium dark:text-slate-200 mb-2">{tr("লিমিট চেক করুন", "Check a limit")}</p>
         <div className="flex flex-wrap gap-2">
           {PRESETS.map((p) => (
-            <button key={p.id} onClick={() => setPreset(p.id)} className={`px-3 py-1.5 rounded-full border text-xs ${preset === p.id ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-200 dark:border-slate-700 dark:text-white"}`}>{tl(p.label)}</button>
+            <button key={p.id} onClick={() => setPreset(p.id)} className={`px-3.5 py-2 rounded-full border text-sm ${preset === p.id ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-200 dark:border-slate-700 dark:text-white"}`}>{tl(p.label)}</button>
           ))}
         </div>
       </div>

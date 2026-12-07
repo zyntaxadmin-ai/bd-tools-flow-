@@ -30,14 +30,14 @@ export default function CaseConverter() {
   return (
     <div className="space-y-4">
       <textarea value={text} onChange={(e) => setText(e.target.value)} rows={7} placeholder={tr("এখানে আপনার লেখা পেস্ট করুন...", "Paste your text here...")} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none resize-none" />
-      <div className="flex justify-between text-xs text-slate-500"><span>{text.length} {tr("অক্ষর", "characters")}</span><span>{words(text).length} {tr("শব্দ", "words")}</span></div>
+      <div className="flex justify-between text-xs text-slate-500 tabular-nums"><span>{text.length} {tr("অক্ষর", "characters")}</span><span>{words(text).length} {tr("শব্দ", "words")}</span></div>
       <div className="grid grid-cols-2 gap-2">
         {CONVERTERS.map((c) => (
-          <button key={c.id} onClick={() => apply(c.fn)} disabled={!text} className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm hover:bg-indigo-50 dark:hover:bg-slate-800 dark:text-white disabled:opacity-50">{c.label}</button>
+          <button key={c.id} onClick={() => apply(c.fn)} disabled={!text} className="px-3 py-2.5 min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 text-sm hover:bg-indigo-50 dark:hover:bg-slate-800 dark:text-white disabled:opacity-50">{c.label}</button>
         ))}
       </div>
       <div className="flex gap-3">
-        <button onClick={copy} disabled={!text} className="flex-1 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 disabled:opacity-50 flex items-center justify-center gap-2">
+        <button onClick={copy} disabled={!text} className="flex-1 min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 disabled:opacity-50 flex items-center justify-center gap-2">
           {copied ? <><Check className="w-4 h-4" /> Copied!</> : <><Copy className="w-4 h-4" /> Copy</>}
         </button>
         <button onClick={() => { setText(""); setCopied(false); }} className="px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-1 dark:text-white"><RotateCcw className="w-4 h-4" /> Clear</button>

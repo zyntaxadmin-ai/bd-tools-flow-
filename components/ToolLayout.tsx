@@ -12,6 +12,11 @@ import type { TOOL_ARTICLES } from "@/lib/toolArticles";
 import { CAT_I18N } from "@/lib/i18nData";
 import { useLang, useUI } from "@/lib/lang";
 
+// A table column is "numeric" when every body cell is only digits (Bangla or English), separators, signs or %.
+const NUM_CELL = /^[\d\u09E6-\u09EF,.\s%+\-\u2212()]+$/;
+const numericCols = (rows: string[][], cols: number) =>
+  Array.from({ length: cols }, (_, c) => c > 0 && rows.length > 0 && rows.every((r) => NUM_CELL.test((r[c] ?? "").trim())));
+
 interface ToolLayoutProps {
   title: string;
   description: string;
@@ -69,16 +74,16 @@ export default function ToolLayout({ title, description, category, categorySlug,
 
       <AdSlot label="Advertisement" />
 
-      <div className="mt-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm p-6 md:p-8">{children}</div>
+      <div className="tool-box mt-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm p-4 sm:p-6 md:p-8">{children}</div>
 
       <SourceNote slug={slug.replace("/tool/", "")} />
 
       <div className="mt-6"><AdSlot label="Advertisement" /></div>
 
       {article && (
-        <div className="mt-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-8">
+        <div className="mt-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 md:p-8">
           {article.length >= 5 && (
-            <details className="rounded-xl border border-slate-200 dark:border-slate-800 group">
+            <details className="mb-7 rounded-xl border border-slate-200 dark:border-slate-800 group">
               <summary className="cursor-pointer list-none px-4 min-h-[44px] flex items-center justify-between text-sm font-medium text-slate-900 dark:text-white">
                 {lang === "en" ? `On this page (${article.length} sections)` : `এই পেজে (${article.length}টি অংশ)`}
                 <ChevronRight className="w-4 h-4 text-slate-500 group-open:rotate-90 transition-transform" />
@@ -90,42 +95,51 @@ export default function ToolLayout({ title, description, category, categorySlug,
               </nav>
             </details>
           )}
+          <div className="divide-y divide-slate-100 dark:divide-slate-800 [&>*]:py-7 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
           {article.map((sec, i) => (
             <section key={sec.h} id={`sec-${i}`} className="scroll-mt-20">
-              <h2 className="font-semibold text-slate-900 dark:text-white mb-3">{sec.h}</h2>
-              <div className="space-y-3 text-sm text-slate-600 dark:text-slate-400 leading-7">
-                {sec.p.map((para, j) => <p key={j}>{para}</p>)}
-                {sec.table && (
-                  <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
-                    <table className="w-full text-left text-sm">
-                      <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white">
-                        <tr>{sec.table.head.map((h) => <th key={h} scope="col" className="px-3 py-2 font-semibold whitespace-nowrap">{h}</th>)}</tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                        {sec.table.rows.map((row, r) => (
-                          <tr key={r}>{row.map((cell, c) => <td key={c} className={`px-3 py-2 align-top ${c === 0 ? "font-medium text-slate-900 dark:text-slate-200" : ""}`}>{cell}</td>)}</tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
+              <h2 className="text-lg md:text-xl font-semibold tracking-tight text-slate-900 dark:text-white mb-3">{sec.h}</h2>
+              <div className="space-y-3 text-[15px] text-slate-600 dark:text-slate-400 leading-7">
+                {sec.p.map((para, j) => <p key={j} className="max-w-[68ch]">{para}</p>)}
+                {sec.table && (() => {
+                  const num = numericCols(sec.table.rows, sec.table.head.length);
+                  return (
+                    <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                      <table className="w-full text-left text-sm">
+                        <thead className="text-slate-900 dark:text-white">
+                          <tr>{sec.table.head.map((h, c) => <th key={`${h}-${c}`} scope="col" className={`px-3 py-2.5 font-semibold bg-slate-50 dark:bg-slate-800 ${num[c] ? "text-right" : ""} ${c === 0 ? "sticky left-0 z-[1] min-w-[7rem]" : "whitespace-nowrap"}`}>{h}</th>)}</tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                          {sec.table.rows.map((row, r) => (
+                            <tr key={r}>{row.map((cell, c) => (
+                              c === 0
+                                ? <th key={c} scope="row" className="px-3 py-2.5 align-top text-left font-medium text-slate-900 dark:text-slate-200 sticky left-0 z-[1] bg-white dark:bg-slate-900 min-w-[7rem]">{cell}</th>
+                                : <td key={c} className={`px-3 py-2.5 align-top ${num[c] ? "text-right tabular-nums whitespace-nowrap" : ""}`}>{cell}</td>
+                            ))}</tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  );
+                })()}
                 {sec.list && (
-                  <ul className="list-disc pl-5 space-y-1.5 marker:text-indigo-400">
+                  <ul className="list-disc pl-5 space-y-1.5 marker:text-indigo-400 max-w-[68ch]">
                     {sec.list.map((li, j) => <li key={j}>{li}</li>)}
                   </ul>
                 )}
               </div>
             </section>
           ))}
+          </div>
         </div>
       )}
 
       <div className="mt-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
-        <h2 className="font-semibold text-slate-900 dark:text-white mb-4">{ui.howTo(t)}</h2>
+        <h2 className="text-lg md:text-xl font-semibold tracking-tight text-slate-900 dark:text-white mb-4">{ui.howTo(t)}</h2>
         <ol className="space-y-3">
           {steps.map((step, i) => (
-            <li key={i} className="flex gap-3 text-sm text-slate-600 dark:text-slate-400">
-              <span className="w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xs font-bold shrink-0">{i + 1}</span>
+            <li key={i} className="flex gap-3 text-[15px] leading-7 text-slate-600 dark:text-slate-400">
+              <span className="w-7 h-7 mt-0.5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xs font-bold shrink-0">{i + 1}</span>
               <span>{step}</span>
             </li>
           ))}
@@ -133,15 +147,15 @@ export default function ToolLayout({ title, description, category, categorySlug,
       </div>
 
       <div className="mt-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
-        <h2 className="font-semibold text-slate-900 dark:text-white mb-4">{ui.faq}</h2>
+        <h2 className="text-lg md:text-xl font-semibold tracking-tight text-slate-900 dark:text-white mb-2">{ui.faq}</h2>
         <div className="divide-y divide-slate-100 dark:divide-slate-800">
           {questions.map((f, i) => (
-            <details key={i} className="py-3 group">
-              <summary className="flex justify-between items-center cursor-pointer list-none text-sm font-medium text-slate-900 dark:text-white">
-                {f.q}
-                <ChevronRight className="w-4 h-4 text-slate-500 group-open:rotate-90 transition-transform" />
+            <details key={i} className="group">
+              <summary className="flex justify-between items-center gap-4 cursor-pointer list-none min-h-[48px] py-3 text-[15px] font-medium text-slate-900 dark:text-white">
+                <span>{f.q}</span>
+                <ChevronRight className="w-4 h-4 shrink-0 text-slate-500 group-open:rotate-90 transition-transform" />
               </summary>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{f.a}</p>
+              <p className="pb-4 -mt-1 max-w-[68ch] text-[15px] text-slate-600 dark:text-slate-400 leading-7">{f.a}</p>
             </details>
           ))}
         </div>

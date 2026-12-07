@@ -4,6 +4,7 @@ import { Copy, Check, RefreshCw } from "lucide-react";
 import { randomNumbers, secureInt } from "@/lib/rand";
 import { useTr } from "@/lib/lang";
 import Select from "@/components/Select";
+import EmptyState from "@/components/ui/EmptyState";
 
 const input = "w-full mt-1 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none";
 const tab = (on: boolean) => `flex-1 py-2 rounded-xl border text-sm ${on ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-200 dark:border-slate-700 dark:text-white"}`;
@@ -57,13 +58,16 @@ function NumberMode() {
         <div><label className="text-sm font-medium dark:text-slate-200">{tr("সর্বোচ্চ", "Maximum")}</label><input type="number" inputMode="numeric" value={max} onChange={(e) => setMax(e.target.value)} className={input} /></div>
       </div>
       <div><label className="text-sm font-medium dark:text-slate-200">{tr("কতগুলো সংখ্যা", "How many numbers")}</label><input type="number" inputMode="numeric" value={count} onChange={(e) => setCount(e.target.value)} className={input} /></div>
-      <label className="flex items-center gap-3 text-sm dark:text-slate-200"><input type="checkbox" checked={unique} onChange={() => setUnique(!unique)} className="w-4 h-4 accent-indigo-600" /> {tr("প্রতিটি সংখ্যা আলাদা হবে (পুনরাবৃত্তি নয়)", "Every number is different (no repeats)")}</label>
-      <label className="flex items-center gap-3 text-sm dark:text-slate-200"><input type="checkbox" checked={sort} onChange={() => setSort(!sort)} className="w-4 h-4 accent-indigo-600" /> {tr("ছোট থেকে বড় সাজান", "Sort from smallest to largest")}</label>
-      {error && <p className="text-sm text-red-500">{E(error)}</p>}
-      <button onClick={generate} className="w-full py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 flex items-center justify-center gap-2"><RefreshCw className="w-4 h-4" /> {tr("সংখ্যা বানান", "Generate numbers")}</button>
+      <label className="flex items-center gap-3 text-sm dark:text-slate-200"><input type="checkbox" checked={unique} onChange={() => setUnique(!unique)} className="w-5 h-5 accent-indigo-600" /> {tr("প্রতিটি সংখ্যা আলাদা হবে (পুনরাবৃত্তি নয়)", "Every number is different (no repeats)")}</label>
+      <label className="flex items-center gap-3 text-sm dark:text-slate-200"><input type="checkbox" checked={sort} onChange={() => setSort(!sort)} className="w-5 h-5 accent-indigo-600" /> {tr("ছোট থেকে বড় সাজান", "Sort from smallest to largest")}</label>
+      {error && <p role="alert" className="text-sm text-red-500">{E(error)}</p>}
+      <button onClick={generate} className="w-full min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 flex items-center justify-center gap-2"><RefreshCw className="w-4 h-4" /> {tr("সংখ্যা বানান", "Generate numbers")}</button>
+      {result.length === 0 && !error && (
+        <EmptyState>{tr("সীমা ও সংখ্যা ঠিক করে \"তৈরি করুন\" চাপলে র‍্যান্ডম সংখ্যাগুলো এখানে দেখাবে।", "Set the range and count, then press generate. The random numbers will show here.")}</EmptyState>
+      )}
       {result.length > 0 && (
         <div className="space-y-3">
-          <div className="bg-indigo-50 dark:bg-indigo-950/30 rounded-xl p-4 flex flex-wrap gap-2 max-h-64 overflow-y-auto">
+          <div className="result-card flex flex-wrap gap-2 max-h-64 overflow-y-auto tabular-nums" aria-live="polite">
             {result.map((n, i) => <span key={i} className={`px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 font-mono font-semibold text-indigo-600 dark:text-indigo-400 ${result.length === 1 ? "text-3xl w-full text-center py-4" : "text-sm"}`}>{n}</span>)}
           </div>
           <button onClick={copy} className="px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-2 dark:text-white">{copied ? <><Check className="w-4 h-4 text-emerald-500" /> Copied!</> : <><Copy className="w-4 h-4" /> {tr("সব কপি করুন", "Copy all")}</>}</button>
@@ -88,8 +92,8 @@ function CoinMode() {
       <div className={`mx-auto w-32 h-32 rounded-full flex items-center justify-center text-xl font-bold border-4 ${last === "head" ? "bg-amber-100 border-amber-400 text-amber-700" : last === "tail" ? "bg-slate-100 border-slate-400 text-slate-700" : "bg-slate-50 border-slate-200 text-slate-500 dark:bg-slate-800 dark:border-slate-700"}`}>
         {last === "head" ? tr("হেড", "Heads") : last === "tail" ? tr("টেল", "Tails") : "?"}
       </div>
-      <button onClick={flip} className="w-full py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700">{tr("টস করুন", "Flip")}</button>
-      <div className="grid grid-cols-2 gap-3 text-sm dark:text-slate-200">
+      <button onClick={flip} className="w-full min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700">{tr("টস করুন", "Flip")}</button>
+      <div className="grid grid-cols-2 gap-3 text-sm dark:text-slate-200 tabular-nums">
         <div className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3">{tr("হেড:", "Heads:")} <b>{heads}</b></div>
         <div className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3">{tr("টেল:", "Tails:")} <b>{tails}</b></div>
       </div>
@@ -121,9 +125,12 @@ function DiceMode() {
           </Select>
         </div>
       </div>
-      <button onClick={roll} className="w-full py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700">{tr("ডাইস গড়ান", "Roll the dice")}</button>
+      <button onClick={roll} className="w-full min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700">{tr("ডাইস গড়ান", "Roll the dice")}</button>
+      {rolls.length === 0 && (
+        <EmptyState>{tr("\"ডাইস গড়ান\" চাপলে ফল ও মোট এখানে দেখাবে।", "Press roll and the dice and their total will show here.")}</EmptyState>
+      )}
       {rolls.length > 0 && (
-        <div className="bg-indigo-50 dark:bg-indigo-950/30 rounded-xl p-4 text-center">
+        <div className="result-card result-card--center tabular-nums" aria-live="polite">
           <div className="flex flex-wrap justify-center gap-2">
             {rolls.map((r, i) => <span key={i} className="w-12 h-12 flex items-center justify-center rounded-xl bg-white dark:bg-slate-800 text-xl font-bold text-indigo-600 dark:text-indigo-400 border border-slate-200 dark:border-slate-700">{r}</span>)}
           </div>

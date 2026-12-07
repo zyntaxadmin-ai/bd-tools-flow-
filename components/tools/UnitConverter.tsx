@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ArrowLeftRight } from "lucide-react";
 import { useTr } from "@/lib/lang";
 import Select from "@/components/Select";
+import EmptyState from "@/components/ui/EmptyState";
 
 type Unit = { id: string; label: string; f: number };
 type Cat = { id: string; label: string; units: Unit[] };
@@ -151,11 +152,14 @@ export default function UnitConverter() {
           </Select>
         </div>
       </div>
-      {typeof res === "string" && <p className="text-sm text-red-500">{tr(res, "Temperature cannot be below absolute zero (-273.15°C)")}</p>}
+      {typeof res === "string" && <p role="alert" className="text-sm text-red-500">{tr(res, "Temperature cannot be below absolute zero (-273.15°C)")}</p>}
+      {res === null && (
+        <EmptyState>{tr("একটি মান লিখলেই রূপান্তরের ফল এখানে দেখাবে।", "Enter a value and the converted result will show here.")}</EmptyState>
+      )}
       {typeof res === "number" && (
-        <div className="bg-indigo-50 dark:bg-indigo-950/30 rounded-xl p-5">
-          <p className="text-xs text-slate-500">{tr("ফলাফল", "Result")}</p>
-          <p className="text-xl font-bold text-indigo-600 dark:text-indigo-400 mt-1 break-words">{fmt(v)} {L(fromU.label)} = {fmt(res)} {L(toU.label)}</p>
+        <div className="result-card" aria-live="polite">
+          <p className="result-label">{tr("ফলাফল", "Result")}</p>
+          <p className="text-xl sm:text-2xl font-bold tabular-nums text-indigo-700 dark:text-indigo-300 mt-1 break-words">{fmt(v)} {L(fromU.label)} = {fmt(res)} {L(toU.label)}</p>
         </div>
       )}
       {catId === "data" && <p className="text-xs text-slate-500">{tr("এখানে ১ KB = ১০২৪ বাইট ধরা হয়েছে।", "Here 1 KB = 1,024 bytes.")}</p>}

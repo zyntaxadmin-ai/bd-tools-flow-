@@ -94,8 +94,8 @@ export default function InvoiceGenerator() {
       <div className="space-y-2">
         <h3 className="font-semibold text-sm dark:text-white">{tr("আইটেম", "Items")}</h3>
         {items.map((it) => (
-          <div key={it.id} className="grid grid-cols-[1fr_64px_88px_auto] gap-2 items-end">
-            <input value={it.desc} onChange={(e) => upd(it.id, "desc", e.target.value)} placeholder={tr("বিবরণ", "Description")} maxLength={120} className={input} />
+          <div key={it.id} className="grid grid-cols-[64px_1fr_auto] sm:grid-cols-[1fr_64px_88px_auto] gap-2 items-end">
+            <input value={it.desc} onChange={(e) => upd(it.id, "desc", e.target.value)} placeholder={tr("বিবরণ", "Description")} maxLength={120} className={`${input} col-span-3 sm:col-span-1`} />
             <input type="number" inputMode="decimal" value={it.qty} onChange={(e) => upd(it.id, "qty", e.target.value)} placeholder={tr("পরিমাণ", "Qty")} className={input} />
             <input type="number" inputMode="decimal" value={it.price} onChange={(e) => upd(it.id, "price", e.target.value)} placeholder={tr("দাম", "Price")} className={input} />
             <button onClick={() => delItem(it.id)} disabled={items.length === 1} aria-label={tr("মুছুন", "Remove")} className="p-3 mb-0.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-red-500 disabled:opacity-40"><Trash2 className="w-4 h-4" /></button>
@@ -109,7 +109,7 @@ export default function InvoiceGenerator() {
         <div><label className={lbl}>{tr("ছাড় (টাকা)", "Discount (amount)")}</label><input type="number" inputMode="decimal" value={discount} onChange={(e) => setDiscount(e.target.value)} placeholder="0" className={input} /></div>
       </div>
       <div><label className={lbl}>{tr("নোট / পেমেন্টের তথ্য (ঐচ্ছিক)", "Notes / payment details (optional)")}</label><textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} maxLength={300} className={`${input} resize-none`} /></div>
-      {errText && <p className="text-sm text-red-500">{errText}</p>}
+      {errText && <p role="alert" className="text-sm text-red-500">{errText}</p>}
 
       <div id="invoice-print" className="bg-white text-slate-900 border border-slate-300 rounded-xl p-5 sm:p-8 shadow-sm">
         <div className="flex justify-between gap-4 flex-wrap">
@@ -155,7 +155,7 @@ export default function InvoiceGenerator() {
         {notes && <p className="mt-6 text-sm text-slate-600 whitespace-pre-line break-words"><span className="font-semibold text-slate-900">{tr("নোট", "Notes")}:</span> {notes}</p>}
       </div>
 
-      <button onClick={() => window.print()} className="w-full py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 flex items-center justify-center gap-2"><Printer className="w-4 h-4" /> {tr("প্রিন্ট / PDF হিসেবে সেভ করুন", "Print / Save as PDF")}</button>
+      <button onClick={() => window.print()} className="w-full min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 flex items-center justify-center gap-2"><Printer className="w-4 h-4" /> {tr("প্রিন্ট / PDF হিসেবে সেভ করুন", "Print / Save as PDF")}</button>
       <p className="text-xs text-slate-500">{tr("প্রিন্ট উইন্ডোতে \"Save as PDF\" বেছে নিলে PDF ফাইল পাবেন। আপনার তথ্য কোথাও পাঠানো হয় না; শুধু প্রেরকের তথ্য ও মুদ্রা পরের বার সুবিধার জন্য এই ব্রাউজারে সেভ থাকে।", "Choose \"Save as PDF\" in the print window to get a PDF file. Your details are not sent anywhere; only the seller details and currency are remembered in this browser for next time.")}</p>
     </div>
   );

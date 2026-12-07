@@ -4,6 +4,7 @@ import { RotateCcw } from "lucide-react";
 import { splitDuration } from "@/lib/tz";
 import { useTr } from "@/lib/lang";
 import DateInput from "@/components/DateInput";
+import EmptyState from "@/components/ui/EmptyState";
 
 const KEY = "bdtoolshub-countdown-v1";
 const input = "w-full mt-1 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none";
@@ -58,8 +59,11 @@ export default function CountdownTimer() {
       </div>
       <button onClick={() => { setName(""); setWhen(""); }} className="px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-1 dark:text-white"><RotateCcw className="w-4 h-4" /> Reset</button>
 
+      {!valid && (
+        <EmptyState>{tr("তারিখ ও সময় বাছলেই বাকি দিন, ঘণ্টা, মিনিট ও সেকেন্ড এখানে চলতে থাকবে।", "Pick a date and time and the days, hours, minutes and seconds left will tick here.")}</EmptyState>
+      )}
       {valid && (
-        <div className="bg-indigo-50 dark:bg-indigo-950/30 rounded-xl p-5 text-center">
+        <div className="result-card result-card--center" aria-live="off">
           {name && <p className="font-semibold dark:text-white mb-3 break-words">{name}</p>}
           <div className="grid grid-cols-4 gap-2">
             {boxes.map((b) => (

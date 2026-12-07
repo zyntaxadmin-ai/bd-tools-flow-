@@ -55,8 +55,8 @@ export default function PasswordGenerator() {
 
   return (
     <div className="space-y-5">
-      <div className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4">
-        <p className="font-mono text-lg break-all dark:text-white min-h-[28px]">{pwd}</p>
+      <div className="result-card">
+        <p className="font-mono text-lg sm:text-xl break-all text-slate-900 dark:text-white min-h-[28px]">{pwd}</p>
         {pwd && (
           <div className="mt-3">
             <div className="h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden"><div className={`h-full ${strength.c}`} style={{ width: strength.w }} /></div>
@@ -65,7 +65,7 @@ export default function PasswordGenerator() {
         )}
       </div>
       <div className="flex gap-3">
-        <button onClick={copy} disabled={!pwd} className="flex-1 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 disabled:opacity-50 flex items-center justify-center gap-2">
+        <button onClick={copy} disabled={!pwd} className="flex-1 min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 disabled:opacity-50 flex items-center justify-center gap-2">
           {copied ? <><Check className="w-4 h-4" /> Copied!</> : <><Copy className="w-4 h-4" /> Copy</>}
         </button>
         <button onClick={generate} className="px-4 py-3 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-2 dark:text-white"><RefreshCw className="w-4 h-4" /> {tr("নতুন", "New")}</button>
@@ -76,12 +76,12 @@ export default function PasswordGenerator() {
       </div>
       <div className="space-y-2">
         {labels.map(([k, label]) => (
-          <label key={k} className="flex items-center gap-3 text-sm dark:text-slate-200">
-            <input type="checkbox" checked={opts[k]} onChange={() => toggle(k)} className="w-4 h-4 accent-indigo-600" /> {label}
+          <label key={k} className="flex items-center gap-3 text-sm min-h-[44px] dark:text-slate-200">
+            <input type="checkbox" checked={opts[k]} onChange={() => toggle(k)} className="w-5 h-5 accent-indigo-600" /> {label}
           </label>
         ))}
       </div>
-      {error && <p className="text-sm text-red-500">{tr("কমপক্ষে একটি অপশন সিলেক্ট করুন", "Select at least one option")}</p>}
+      {error && <p role="alert" className="text-sm text-red-500">{tr("কমপক্ষে একটি অপশন সিলেক্ট করুন", "Select at least one option")}</p>}
       <p className="text-xs text-slate-500">{tr("পাসওয়ার্ড আপনার ব্রাউজারেই তৈরি হয়। এটি কোথাও পাঠানো বা সেভ করা হয় না।", "The password is generated in your browser. It is not sent or saved anywhere.")}</p>
     </div>
   );

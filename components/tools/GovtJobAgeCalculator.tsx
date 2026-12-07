@@ -6,6 +6,7 @@ import { useTr } from "@/lib/lang";
 import { SITE_HOST } from "@/lib/site";
 import Select from "@/components/Select";
 import DateInput from "@/components/DateInput";
+import EmptyState from "@/components/ui/EmptyState";
 
 const input = "w-full mt-1 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none";
 const DAY = 86400000;
@@ -107,12 +108,15 @@ export default function GovtJobAgeCalculator() {
         </div>
       </div>
       <button type="button" onClick={reset} className="px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-1 dark:text-white"><RotateCcw className="w-4 h-4" /> Reset</button>
-      {error && <p className="text-sm text-red-500">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
+      {!(res && b) && !error && (
+        <EmptyState>{tr("জন্ম তারিখ ও বয়স গণনার তারিখ দিলেই আপনার বয়স এবং সীমার মধ্যে আছেন কি না এখানে দেখাবে।", "Enter your date of birth and the calculation date, and your age and whether you are within the limit will show here.")}</EmptyState>
+      )}
       {res && b && (
         <>
-          <div className={`rounded-xl p-5 border ${res.ok ? "bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-900" : "bg-red-50 dark:bg-red-950/20 border-red-200 dark:border-red-900"}`} aria-live="polite">
+          <div aria-live="polite" className={`result-card ${res.ok ? "result-card--ok" : "result-card--bad"}`}>
             <p className="text-sm text-slate-500">{tr("ওই তারিখে আপনার বয়স", "Your age on that date")}</p>
-            <p className="text-2xl font-bold dark:text-white">{res.y} {tr("বছর", "years")} {res.m} {tr("মাস", "months")} {res.d} {tr("দিন", "days")}</p>
+            <p className="result-figure">{res.y} {tr("বছর", "years")} {res.m} {tr("মাস", "months")} {res.d} {tr("দিন", "days")}</p>
             <p className={`mt-2 font-semibold ${res.ok ? "text-emerald-600" : "text-red-600"}`}>{res.ok ? tr("বয়সের সীমার মধ্যে আছেন", "You are within the age limit") : tr("বয়সের সীমা পেরিয়ে গেছে", "You are over the age limit")}</p>
             <p className="text-xs text-slate-500 mt-2">
               {res.ok ? tr(`আপনি ${fmtDate(res.last)} পর্যন্ত যোগ্য থাকতেন (আরও ${res.gapDays} দিন)।`, `You remain eligible until ${fmtDate(res.last)} (${res.gapDays} more days).`) : tr(`${fmtDate(res.last)} এর পর বয়স সীমা অতিক্রম করে (${res.gapDays} দিন আগে)।`, `The age limit passed after ${fmtDate(res.last)} (${res.gapDays} days ago).`)}

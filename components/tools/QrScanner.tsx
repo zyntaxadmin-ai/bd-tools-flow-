@@ -4,6 +4,7 @@ import { Camera, Copy, Check, ImageUp, RotateCcw, ExternalLink } from "lucide-re
 import { useTr } from "@/lib/lang";
 import { classifyScan } from "@/lib/scan";
 import { fitPixels, loadImage, MAX_FILE_BYTES } from "@/lib/imageUtil";
+import EmptyState from "@/components/ui/EmptyState";
 
 type Status = "idle" | "starting" | "scanning";
 type Err = "" | "denied" | "nocam" | "unsupported" | "fail" | "noqr" | "badfile" | "bigfile";
@@ -114,39 +115,42 @@ export default function QrScanner() {
 
   return (
     <div className="space-y-4">
-      <div className={`relative rounded-xl overflow-hidden bg-slate-900 ${status === "idle" ? "hidden" : ""}`}>
-        <video ref={videoRef} muted playsInline className="w-full max-h-80 object-cover" />
-        {status === "scanning" && <div className="absolute inset-6 border-2 border-white/80 rounded-xl pointer-events-none" />}
+      <div className={`relative rounded-2xl overflow-hidden bg-slate-900 aspect-[4/3] max-h-80 w-full ${status === "idle" ? "hidden" : ""}`}>
+        <video ref={videoRef} muted playsInline className="w-full h-full object-cover" />
+        {status === "scanning" && <div className="absolute inset-[12%] border-2 border-white/90 rounded-2xl pointer-events-none shadow-[0_0_0_9999px_rgba(15,23,42,0.35)]" />}
         {status === "starting" && <p className="absolute inset-0 flex items-center justify-center text-white text-sm">{tr("ক্যামেরা চালু হচ্ছে...", "Starting the camera...")}</p>}
       </div>
 
       {status === "idle" ? (
-        <button onClick={start} className="w-full py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 flex items-center justify-center gap-2"><Camera className="w-4 h-4" /> {result ? tr("আবার স্ক্যান করুন", "Scan again") : tr("ক্যামেরা চালু করুন", "Start camera")}</button>
+        <button onClick={start} className="w-full min-h-[48px] py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 flex items-center justify-center gap-2"><Camera className="w-4 h-4" /> {result ? tr("আবার স্ক্যান করুন", "Scan again") : tr("ক্যামেরা চালু করুন", "Start camera")}</button>
       ) : (
-        <button onClick={stop} className="w-full py-3 border border-slate-200 dark:border-slate-700 rounded-xl dark:text-white">{tr("বন্ধ করুন", "Stop")}</button>
+        <button onClick={stop} className="w-full min-h-[48px] py-3 border border-slate-200 dark:border-slate-700 rounded-xl dark:text-white">{tr("বন্ধ করুন", "Stop")}</button>
       )}
       {status === "scanning" && <p className="text-sm text-center text-slate-500">{tr("QR কোডটি ফ্রেমের ভেতরে ধরুন", "Hold the QR code inside the frame")}</p>}
 
-      <label className="flex items-center justify-center gap-2 border border-dashed border-slate-300 dark:border-slate-600 rounded-xl py-3 cursor-pointer text-sm dark:text-slate-200 hover:border-indigo-400">
+      <label className="flex items-center justify-center gap-2 border border-dashed border-slate-300 dark:border-slate-600 rounded-xl min-h-[48px] py-3 cursor-pointer text-sm dark:text-slate-200 hover:border-indigo-400 focus-within:outline focus-within:outline-2 focus-within:outline-indigo-600">
         <ImageUp className="w-4 h-4 text-indigo-600" /> {tr("অথবা QR এর ছবি আপলোড করুন", "Or upload a photo of a QR code")}
-        <input type="file" accept="image/*" onChange={onFile} className="hidden" />
+        <input type="file" accept="image/*" onChange={onFile} className="sr-only" />
       </label>
 
-      {err && <p className="text-sm text-red-500">{errText[err]}</p>}
+      {err && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{errText[err]}</p>}
 
+      {!result && !err && status === "idle" && (
+        <EmptyState>{tr("স্ক্যান করা লিংক বা লেখা এখানে দেখাবে। লিংক হলে খোলার আগে পুরো ঠিকানা দেখতে পাবেন।", "The link or text you scan will show here. For a link, you see the full address before opening it.")}</EmptyState>
+      )}
       {result && info && (
-        <div className="bg-indigo-50 dark:bg-indigo-950/30 rounded-xl p-4 space-y-3">
-          <p className="text-xs text-slate-500">{info.kind === "url" ? tr("লিংক পাওয়া গেছে", "Link found") : tr("লেখা পাওয়া গেছে", "Text found")}</p>
-          <p className="font-mono text-sm break-all dark:text-white">{result}</p>
+        <div className="result-card space-y-3" aria-live="polite">
+          <p className="result-label">{info.kind === "url" ? tr("লিংক পাওয়া গেছে", "Link found") : tr("লেখা পাওয়া গেছে", "Text found")}</p>
+          <p className="font-mono text-sm sm:text-base break-all text-slate-900 dark:text-white">{result}</p>
           {info.kind === "url" && (
-            <p className="text-xs text-amber-700 dark:text-amber-400">{tr("লিংকে ঢোকার আগে ঠিকানাটি ভালোভাবে দেখুন। অচেনা QR কোড থেকে ক্ষতিকর সাইটে যাওয়া যেতে পারে।", "Check the address before opening it. An unknown QR code can lead to a harmful site.")}</p>
+            <p className="text-sm text-amber-800 dark:text-amber-300">{tr("লিংকে ঢোকার আগে ঠিকানাটি ভালোভাবে দেখুন। অচেনা QR কোড থেকে ক্ষতিকর সাইটে যাওয়া যেতে পারে।", "Check the address before opening it. An unknown QR code can lead to a harmful site.")}</p>
           )}
-          <div className="flex gap-2 flex-wrap">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2">
             {info.kind === "url" && info.href && (
-              <a href={info.href} target="_blank" rel="noopener noreferrer" className="px-4 py-2.5 bg-indigo-600 text-white rounded-xl text-sm flex items-center gap-1"><ExternalLink className="w-4 h-4" /> {tr("লিংক খুলুন", "Open link")}</a>
+              <a href={info.href} target="_blank" rel="noopener noreferrer" className="px-4 py-2.5 min-h-[44px] bg-indigo-600 text-white rounded-xl text-sm flex items-center justify-center gap-1"><ExternalLink className="w-4 h-4" /> {tr("লিংক খুলুন", "Open link")}</a>
             )}
-            <button onClick={copy} className="px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl text-sm flex items-center gap-1 dark:text-white">{copied ? <><Check className="w-4 h-4 text-emerald-500" /> Copied!</> : <><Copy className="w-4 h-4" /> Copy</>}</button>
-            <button onClick={() => { setResult(""); setErr(""); }} className="px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl text-sm flex items-center gap-1 dark:text-white"><RotateCcw className="w-4 h-4" /> {tr("মুছুন", "Clear")}</button>
+            <button onClick={copy} className="px-4 py-2.5 min-h-[44px] border border-slate-200 dark:border-slate-700 rounded-xl text-sm flex items-center justify-center gap-1 dark:text-white">{copied ? <><Check className="w-4 h-4 text-emerald-500" /> Copied!</> : <><Copy className="w-4 h-4" /> Copy</>}</button>
+            <button onClick={() => { setResult(""); setErr(""); }} className="px-4 py-2.5 min-h-[44px] border border-slate-200 dark:border-slate-700 rounded-xl text-sm flex items-center justify-center gap-1 dark:text-white"><RotateCcw className="w-4 h-4" /> {tr("মুছুন", "Clear")}</button>
           </div>
         </div>
       )}

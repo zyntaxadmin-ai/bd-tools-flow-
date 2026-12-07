@@ -3,6 +3,7 @@ import { useState } from "react";
 import { RotateCcw, Copy, Check, Download } from "lucide-react";
 import { analyze, countTargets, densityLevel, csvCell, type Level } from "@/lib/keywords";
 import { useTr } from "@/lib/lang";
+import EmptyState from "@/components/ui/EmptyState";
 
 const box = "w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none resize-none";
 const SAMPLE_BN = "বাংলাদেশে অনলাইনে টাকা পাঠাতে অনেকে বিকাশ ব্যবহার করেন। বিকাশ ক্যাশ আউট চার্জ কত তা জানা থাকলে খরচ হিসাব করা সহজ হয়। বিকাশ ক্যাশ আউট চার্জ এজেন্ট ও এটিএম ভেদে আলাদা হতে পারে, তাই লেনদেনের আগে চার্জ দেখে নেওয়া ভালো।";
@@ -74,7 +75,7 @@ export default function KeywordDensityChecker() {
         <div className="overflow-x-auto border border-indigo-200 dark:border-indigo-900 rounded-xl">
           <table className="w-full text-sm min-w-[360px]">
             <thead className="bg-indigo-50 dark:bg-indigo-950/30 dark:text-white"><tr><th className="p-2 text-left">{tr("টার্গেট কীওয়ার্ড", "Target keyword")}</th><th className="p-2">{tr("বার", "Count")}</th><th className="p-2">{tr("ঘনত্ব", "Density")}</th></tr></thead>
-            <tbody className="dark:text-slate-200">
+            <tbody className="dark:text-slate-200 tabular-nums">
               {tgt.rows.map((r) => {
                 const l = densityLevel(r.count, r.pct);
                 return (
@@ -92,21 +93,24 @@ export default function KeywordDensityChecker() {
 
       <div className="flex gap-2">
         {([1, 2, 3] as const).map((v) => (
-          <button key={v} onClick={() => setN(v)} className={`flex-1 py-2 rounded-xl border text-sm ${n === v ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-200 dark:border-slate-700 dark:text-white"}`}>{v} {tr("শব্দ", v === 1 ? "word" : "words")}</button>
+          <button key={v} onClick={() => setN(v)} className={`flex-1 min-h-[44px] py-2 rounded-xl border text-sm ${n === v ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-200 dark:border-slate-700 dark:text-white"}`}>{v} {tr("শব্দ", v === 1 ? "word" : "words")}</button>
         ))}
       </div>
       <div className="space-y-2">
-        <label className="flex items-center gap-3 text-sm dark:text-slate-200"><input type="checkbox" checked={skipShort} onChange={() => setSkipShort(!skipShort)} className="w-4 h-4 accent-indigo-600" /> {tr("ছোট শব্দ (২ অক্ষর বা কম) বাদ দিন", "Ignore short words (2 characters or fewer)")}</label>
-        <label className="flex items-center gap-3 text-sm dark:text-slate-200"><input type="checkbox" checked={skipStop} onChange={() => setSkipStop(!skipStop)} className="w-4 h-4 accent-indigo-600" /> {tr("সাধারণ শব্দ (the, and, এবং, এই...) বাদ দিন", "Ignore common words (the, and, is... and common Bangla words)")}</label>
+        <label className="flex items-center gap-3 text-sm min-h-[44px] dark:text-slate-200"><input type="checkbox" checked={skipShort} onChange={() => setSkipShort(!skipShort)} className="w-5 h-5 accent-indigo-600" /> {tr("ছোট শব্দ (২ অক্ষর বা কম) বাদ দিন", "Ignore short words (2 characters or fewer)")}</label>
+        <label className="flex items-center gap-3 text-sm min-h-[44px] dark:text-slate-200"><input type="checkbox" checked={skipStop} onChange={() => setSkipStop(!skipStop)} className="w-5 h-5 accent-indigo-600" /> {tr("সাধারণ শব্দ (the, and, এবং, এই...) বাদ দিন", "Ignore common words (the, and, is... and common Bangla words)")}</label>
       </div>
       <button onClick={reset} className="px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-1 dark:text-white"><RotateCcw className="w-4 h-4" /> {tr("মুছুন", "Clear")}</button>
 
+      {!res && (
+        <EmptyState>{tr("লেখা পেস্ট করলেই সবচেয়ে বেশি ব্যবহার হওয়া শব্দ বা বাক্যাংশ, সংখ্যা ও শতকরা হার এখানে দেখাবে।", "Paste some text and the most used words or phrases, with their counts and percentages, will show here.")}</EmptyState>
+      )}
       {res && (
-        <div className="space-y-3">
-          <div className="grid grid-cols-3 gap-3 text-center">
-            <div className="bg-indigo-50 dark:bg-indigo-950/30 rounded-xl p-3"><p className="text-xl font-bold text-indigo-600 dark:text-indigo-400">{res.total}</p><p className="text-xs text-slate-500">{tr("মোট শব্দ", "Total words")}</p></div>
-            <div className="bg-violet-50 dark:bg-violet-950/30 rounded-xl p-3"><p className="text-xl font-bold text-violet-600">{res.unique}</p><p className="text-xs text-slate-500">{tr("ইউনিক শব্দ", "Unique words")}</p></div>
-            <div className="bg-slate-50 dark:bg-slate-800 rounded-xl p-3"><p className="text-xl font-bold text-slate-700 dark:text-slate-200">{minutes < 1 ? "<1" : Math.round(minutes)}</p><p className="text-xs text-slate-500">{tr("মিনিটে পড়া", "Min to read")}</p></div>
+        <div className="space-y-3" aria-live="polite">
+          <div className="grid grid-cols-3 gap-3 text-center tabular-nums">
+            <div className="result-card result-card--center !p-3"><p className="text-xl font-bold text-indigo-700 dark:text-indigo-300">{res.total}</p><p className="text-xs text-slate-500">{tr("মোট শব্দ", "Total words")}</p></div>
+            <div className="result-card result-card--center !p-3"><p className="text-xl font-bold text-indigo-700 dark:text-indigo-300">{res.unique}</p><p className="text-xs text-slate-500">{tr("ইউনিক শব্দ", "Unique words")}</p></div>
+            <div className="result-card result-card--center !p-3"><p className="text-xl font-bold text-indigo-700 dark:text-indigo-300">{minutes < 1 ? "<1" : Math.round(minutes)}</p><p className="text-xs text-slate-500">{tr("মিনিটে পড়া", "Min to read")}</p></div>
           </div>
           {stuffed.length > 0 && (
             <p className="text-sm text-amber-700 dark:text-amber-400">{tr(`সতর্কতা: "${stuffed[0].phrase}" ${stuffed[0].pct}% এসেছে, যা অনেক বেশি। লেখা স্বাভাবিক শোনাচ্ছে কি না দেখুন, প্রতিশব্দ ব্যবহার করুন।`, `Warning: "${stuffed[0].phrase}" is at ${stuffed[0].pct}%, which is very high. Check the text reads naturally and use synonyms.`)}</p>
@@ -117,7 +121,7 @@ export default function KeywordDensityChecker() {
             <div className="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-xl">
               <table className="w-full text-sm min-w-[360px]">
                 <thead className="bg-slate-100 dark:bg-slate-800 dark:text-white"><tr><th className="p-2 text-left">{tr("কীওয়ার্ড", "Keyword")}</th><th className="p-2">{tr("বার", "Count")}</th><th className="p-2">{tr("ঘনত্ব", "Density")}</th></tr></thead>
-                <tbody className="dark:text-slate-200">
+                <tbody className="dark:text-slate-200 tabular-nums">
                   {rows.map((r) => (
                     <tr key={r.phrase} className="border-t border-slate-200 dark:border-slate-700">
                       <td className="p-2">
