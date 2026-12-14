@@ -10,7 +10,7 @@ import { useLang, useUI } from "@/lib/lang";
 import { ShieldCheck, Zap, Users, Sparkles, BookOpen, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { toBnDigits } from "@/lib/site";
-import { AdRow, AdSides } from "@/components/AdsterraSlot";
+import { AdRow, AdSides, NativeAd, PageAds } from "@/components/AdsterraSlot";
 export type GuideLink = { slug: string; title: [string, string] };
 
 // How many guides the home page shows. The rest are on /guides, so the home page stays short as you add guides.
@@ -118,6 +118,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
   return (
     <div className="relative">
       <SiteJsonLd />
+      <PageAds />
       {!searching && <AdSides />}
       {!searching && <AdRow className="mx-auto max-w-[1216px] px-0 pt-1" />}
 
@@ -253,7 +254,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                     ))}
                   </div>
                 )}
-                <AdRow sizes={["300x250"]} className="mt-2" />
+                <AdRow sizes={["300x250", "160x300"]} className="mt-2" />
               </section>
             );
           })
@@ -282,6 +283,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                 {en ? `View all ${guides.length} guides` : `সব ${toBnDigits(guides.length)}টি গাইড দেখুন`} <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             )}
+            <NativeAd className="mt-2" />
             <AdRow className="mt-2" />
           </section>
         )}

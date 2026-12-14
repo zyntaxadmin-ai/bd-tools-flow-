@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ADSTERRA_HOST, ADSTERRA_KEYS, AD_PREVIEW, type AdSize } from "@/lib/ads";
+import Script from "next/script";
+import { ADSTERRA_KEYS, AD_PREVIEW, NATIVE_KEY, NATIVE_SRC, POPUNDER_SRC, SOCIAL_BAR_SRC, bannerSrc, type AdSize } from "@/lib/ads";
 
 // One banner. Each runs in its own iframe, because Adsterra codes share a global `atOptions`
 // and would overwrite each other on one page. It loads only when it is near the screen.
@@ -18,7 +19,7 @@ function Banner({ size }: { size: AdSize }) {
     return () => io.disconnect();
   }, []);
 
-  const html = `<body style="margin:0"><script>atOptions={key:"${key}",format:"iframe",height:${height},width:${width},params:{}};</script><script src="https://${ADSTERRA_HOST}/${key}/invoke.js"></script></body>`;
+  const html = `<body style="margin:0"><script>atOptions={key:"${key}",format:"iframe",height:${height},width:${width},params:{}};</script><script data-cfasync="false" src="${bannerSrc(key)}"></script></body>`;
 
   return (
     <div ref={ref} style={{ width, height }} className="max-w-full overflow-hidden">
@@ -95,17 +96,19 @@ export function AdSides() {
   const room = useMedia("(min-width: 1580px)");
   const double = useMedia("(min-width: 1890px)"); // margins wide enough for two columns a side
   const ref = useRef<HTMLDivElement>(null);
-  const [count, setCount] = useState(0);
+  const [height, setHeight] = useState(0);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setCount(Math.floor((el.clientHeight - 4) / 604)));
+    const ro = new ResizeObserver(() => setHeight(el.clientHeight - 4));
     ro.observe(el);
     return () => ro.disconnect();
   }, [room]);
 
   if (!room || !ready("160x600")) return null;
+  const count = Math.floor(height / 604);
+  const short = height - count * 604 >= 304; // a 160x300 fits under the last tall one
   return (
     <div ref={ref} className="pointer-events-none absolute inset-0">
       {["left-3", "right-3"].map((side) => (
@@ -113,10 +116,44 @@ export function AdSides() {
           {(double ? [0, 1] : [0]).map((col) => (
             <div key={col} className="flex flex-col gap-1">
               {Array.from({ length: count }, (_, i) => <Banner key={i} size="160x600" />)}
+              {short && ready("160x300") && <Banner size="160x300" />}
             </div>
           ))}
         </aside>
       ))}
     </div>
+  );
+}
+
+// The native banner fills a container with a fixed id, so use it only once on a page.
+export function NativeAd({ className = "" }: { className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || AD_PREVIEW) return;
+    const s = document.createElement("script");
+    s.async = true;
+    s.setAttribute("data-cfasync", "false");
+    s.src = NATIVE_SRC;
+    el.before(s);
+    return () => { s.remove(); el.innerHTML = ""; };
+  }, []);
+  return (
+    <aside aria-label="Advertisement" className={className}>
+      <div ref={ref} id={`container-${NATIVE_KEY}`}>
+        {AD_PREVIEW && <div className="grid h-[200px] place-items-center border border-dashed border-rose-400 bg-rose-50 text-xs font-semibold text-rose-700">Native ad</div>}
+      </div>
+    </aside>
+  );
+}
+
+// Popunder and Social Bar have no place on the page; they only need their script loaded once.
+export function PageAds() {
+  if (AD_PREVIEW) return null;
+  return (
+    <>
+      <Script id="adsterra-popunder" src={POPUNDER_SRC} strategy="lazyOnload" data-cfasync="false" />
+      <Script id="adsterra-social-bar" src={SOCIAL_BAR_SRC} strategy="lazyOnload" data-cfasync="false" />
+    </>
   );
 }
