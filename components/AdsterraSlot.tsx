@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
-import { ADSTERRA_KEYS, AD_PREVIEW, NATIVE_KEY, NATIVE_SRC, POPUNDER_SRC, SOCIAL_BAR_SRC, bannerSrc, type AdSize } from "@/lib/ads";
+import { ADSTERRA_KEYS, AD_PREVIEW, NATIVE_KEY, NATIVE_SRC, POPUNDER_SRC, SOCIAL_BAR_SRC, type AdSize } from "@/lib/ads";
 
 // One banner. Each runs in its own iframe, because Adsterra codes share a global `atOptions`
 // and would overwrite each other on one page. It loads only when it is near the screen.
@@ -9,7 +9,6 @@ function Banner({ size }: { size: AdSize }) {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const [width, height] = size.split("x").map(Number);
-  const key = ADSTERRA_KEYS[size];
 
   useEffect(() => {
     const el = ref.current;
@@ -19,14 +18,13 @@ function Banner({ size }: { size: AdSize }) {
     return () => io.disconnect();
   }, []);
 
-  const html = `<body style="margin:0"><script>atOptions={key:"${key}",format:"iframe",height:${height},width:${width},params:{}};</script><script data-cfasync="false" src="${bannerSrc(key)}"></script></body>`;
 
   return (
     <div ref={ref} style={{ width, height }} className="max-w-full overflow-hidden">
       {AD_PREVIEW ? (
         <div className="grid h-full w-full place-items-center border border-dashed border-rose-400 bg-rose-50 text-xs font-semibold text-rose-700">Ad {size}</div>
       ) : (
-        near && <iframe title="Advertisement" srcDoc={html} width={width} height={height} scrolling="no" className="border-0" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" />
+        near && <iframe title="Advertisement" src={`/ad-frame?size=${size}`} width={width} height={height} scrolling="no" className="border-0" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" />
       )}
     </div>
   );
