@@ -238,8 +238,8 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                     {list.map((t, i) => (
                       <Fragment key={t.id}>
                         <ToolTile featured={i === 0} extra={i === list.length - 1 && i > 0 ? lastTileSpan(list.length - 1) : ""} name={t.name} slug={t.slug} description={t.description} iconName={t.icon} catSlug={c.slug} />
-                        {/* Between rows: after the big tile block, then after the next row. */}
-                        {(i === 4 || i === 8) && <AdRow className="col-span-full" />}
+                        {/* Phones: after every row of the two-column grid (i is even). Wider screens: after i 4 and 8 only. */}
+                        {i % 2 === 0 && i < list.length - 1 && <AdRow className={`col-span-full ${i === 4 || i === 8 ? "" : "md:hidden"}`} />}
                       </Fragment>
                     ))}
                   </div>
@@ -248,8 +248,10 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                     {list.map((t, i) => (
                       <Fragment key={t.id}>
                         {/* One banner in the middle of the list, on a row boundary. */}
-                        {i === Math.ceil(list.length / 4) * 2 && <AdRow className="col-span-full -mx-2 py-1" />}
+                        {i === Math.ceil(list.length / 4) * 2 && <AdRow className="col-span-full -mx-2 hidden py-1 md:flex" />}
                         <ToolRow name={t.name} slug={t.slug} description={t.description} iconName={t.icon} catSlug={c.slug} />
+                        {/* Phones: the list is one column, so a banner follows every tool. The last one has the section banners after it. */}
+                        {i < list.length - 1 && <AdRow className="py-1 md:hidden" />}
                       </Fragment>
                     ))}
                   </div>
