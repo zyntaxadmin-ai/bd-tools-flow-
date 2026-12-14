@@ -46,23 +46,45 @@ function useMedia(query: string) {
   return match;
 }
 
-// A row across the page: 728x90 from tablet width up, 320x50 on phones.
-export function AdRow({ className = "" }: { className?: string }) {
-  const wide = useMedia("(min-width: 768px)");
-  if (!ready("728x90") && !ready("320x50")) return null;
-  const size: AdSize = wide ? "728x90" : "320x50";
-  return (
-    <aside aria-label="Advertisement" className={`flex justify-center ${size === "728x90" ? "min-h-[90px]" : "min-h-[50px]"} ${className}`}>
-      {wide !== null && ready(size) && <Banner key={size} size={size} />}
-    </aside>
-  );
+const GAP = 4;
+const widthOf = (size: AdSize) => Number(size.split("x")[0]);
+
+// The set of banners (repeats allowed) that leaves the least empty width.
+function fill(sizes: AdSize[], room: number): AdSize[] {
+  let best: AdSize[] = [];
+  let bestUsed = 0;
+  const walk = (picked: AdSize[], used: number, from: number) => {
+    if (used > bestUsed) { best = picked; bestUsed = used; }
+    for (let i = from; i < sizes.length; i++) {
+      const next = used + widthOf(sizes[i]) + (picked.length ? GAP : 0);
+      if (next <= room) walk([...picked, sizes[i]], next, i);
+    }
+  };
+  walk([], 0, 0);
+  return best;
 }
 
-export function AdBox({ className = "" }: { className?: string }) {
-  if (!ready("300x250")) return null;
+const WIDE: AdSize[] = ["728x90", "468x60", "320x50"];
+
+// A row across the page, filled with as many banners as its width holds.
+export function AdRow({ sizes = WIDE, className = "" }: { sizes?: AdSize[]; className?: string }) {
+  const ref = useRef<HTMLElement>(null);
+  const [room, setRoom] = useState(0);
+  const usable = sizes.filter(ready);
+  const any = usable.length > 0;
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setRoom(el.clientWidth));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [any]);
+
+  if (!any) return null;
   return (
-    <aside aria-label="Advertisement" className={`flex justify-center ${className}`}>
-      <Banner size="300x250" />
+    <aside ref={ref} aria-label="Advertisement" className={`flex min-w-0 items-center justify-center gap-1 ${className}`}>
+      {fill(usable, room).map((size, i) => <Banner key={`${size}-${i}`} size={size} />)}
     </aside>
   );
 }
@@ -71,13 +93,14 @@ export function AdBox({ className = "" }: { className?: string }) {
 // Only where the screen has room beside the content. Each banner loads when you scroll near it.
 export function AdSides() {
   const room = useMedia("(min-width: 1580px)");
+  const double = useMedia("(min-width: 1890px)"); // margins wide enough for two columns a side
   const ref = useRef<HTMLDivElement>(null);
   const [count, setCount] = useState(0);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setCount(Math.floor((el.clientHeight + 16) / 616)));
+    const ro = new ResizeObserver(() => setCount(Math.floor((el.clientHeight - 4) / 604)));
     ro.observe(el);
     return () => ro.disconnect();
   }, [room]);
@@ -86,8 +109,12 @@ export function AdSides() {
   return (
     <div ref={ref} className="pointer-events-none absolute inset-0">
       {["left-3", "right-3"].map((side) => (
-        <aside key={side} aria-label="Advertisement" className={`pointer-events-auto absolute top-4 flex flex-col gap-4 ${side}`}>
-          {Array.from({ length: count }, (_, i) => <Banner key={i} size="160x600" />)}
+        <aside key={side} aria-label="Advertisement" className={`pointer-events-auto absolute top-1 flex gap-1 ${side}`}>
+          {(double ? [0, 1] : [0]).map((col) => (
+            <div key={col} className="flex flex-col gap-1">
+              {Array.from({ length: count }, (_, i) => <Banner key={i} size="160x600" />)}
+            </div>
+          ))}
         </aside>
       ))}
     </div>

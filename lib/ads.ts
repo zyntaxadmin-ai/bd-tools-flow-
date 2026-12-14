@@ -2,6 +2,7 @@
 // A size with an empty key shows nothing.
 export const ADSTERRA_KEYS = {
   "728x90": "", // wide banner, tablet and desktop
+  "468x60": "", // fills the space beside 728x90
   "320x50": "", // wide banner, phone
   "300x250": "", // box
   "160x600": "", // left and right side, large screens

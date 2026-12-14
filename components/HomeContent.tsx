@@ -10,7 +10,7 @@ import { useLang, useUI } from "@/lib/lang";
 import { ShieldCheck, Zap, Users, Sparkles, BookOpen, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { toBnDigits } from "@/lib/site";
-import { AdRow, AdBox, AdSides } from "@/components/AdsterraSlot";
+import { AdRow, AdSides } from "@/components/AdsterraSlot";
 export type GuideLink = { slug: string; title: [string, string] };
 
 // How many guides the home page shows. The rest are on /guides, so the home page stays short as you add guides.
@@ -119,7 +119,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
     <div className="relative">
       <SiteJsonLd />
       {!searching && <AdSides />}
-      {!searching && <AdRow className="pt-4" />}
+      {!searching && <AdRow className="mx-auto max-w-[1216px] px-0 pt-1" />}
 
       <section className="home-hero relative overflow-hidden">
         <div
@@ -163,7 +163,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
         </div>
       </section>
 
-      {!searching && <AdRow className="py-4" />}
+      {!searching && <AdRow className="mx-auto max-w-[1216px] py-1" />}
 
       {!searching && (
         <nav id="home-rail" aria-label={ui.categories} className="sticky top-[64px] z-40 border-b border-indigo-100/70 dark:border-slate-800 bg-slate-50/85 dark:bg-slate-950/85 backdrop-blur-xl">
@@ -220,7 +220,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
           categories.map((c, ci) => {
             const list = tools.filter((t) => t.category === c.name);
             return (
-              <section key={c.slug} id={c.slug} className="scroll-mt-36 pt-10 sm:pt-12">
+              <section key={c.slug} id={c.slug} className="scroll-mt-36 pt-3">
                 <div className={`cat-${c.slug} mb-5 flex items-end justify-between gap-4`}>
                   <div>
                     <h2 className="flex items-center gap-3 font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -231,7 +231,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                   </div>
                   <span className="shrink-0 text-sm text-slate-500 dark:text-slate-400">{count(list.length)}</span>
                 </div>
-                <AdRow className="mb-5" />
+                <AdRow className="mb-2" />
                 {ci === 0 ? (
                   <div className="grid grid-flow-dense grid-cols-2 gap-3.5 md:grid-cols-3 lg:grid-cols-4">
                     {list.map((t, i) => (
@@ -247,20 +247,20 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                     {list.map((t, i) => (
                       <Fragment key={t.id}>
                         {/* One banner in the middle of the list, on a row boundary. */}
-                        {i === Math.ceil(list.length / 4) * 2 && <AdRow className="col-span-full py-2" />}
+                        {i === Math.ceil(list.length / 4) * 2 && <AdRow className="col-span-full -mx-2 py-1" />}
                         <ToolRow name={t.name} slug={t.slug} description={t.description} iconName={t.icon} catSlug={c.slug} />
                       </Fragment>
                     ))}
                   </div>
                 )}
-                <AdBox className="mt-6" />
+                <AdRow sizes={["300x250"]} className="mt-2" />
               </section>
             );
           })
         )}
 
         {!searching && (
-          <section className="pb-4 pt-12" id="guides">
+          <section className="pb-1 pt-3" id="guides">
             <div className="mb-5 flex items-end justify-between gap-4">
               <div>
                 <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{ui.guides}</h2>
@@ -268,7 +268,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
               </div>
               <Link href="/guides" className="shrink-0 text-sm font-semibold text-indigo-700 hover:underline dark:text-indigo-300">{en ? "All guides" : "সব গাইড"}</Link>
             </div>
-            <AdRow className="mb-5" />
+            <AdRow className="mb-2" />
             <div className="grid gap-x-2 rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-2 md:grid-cols-2">
               {guides.slice(0, HOME_GUIDES).map((g) => (
                 <Link key={g.slug} href={`/guides/${g.slug}`} className="group flex min-h-[56px] items-center gap-3 rounded-2xl px-3.5 py-3 hover:bg-indigo-50 dark:hover:bg-slate-800">
@@ -282,7 +282,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                 {en ? `View all ${guides.length} guides` : `সব ${toBnDigits(guides.length)}টি গাইড দেখুন`} <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             )}
-            <AdRow className="mt-6" />
+            <AdRow className="mt-2" />
           </section>
         )}
       </div>
