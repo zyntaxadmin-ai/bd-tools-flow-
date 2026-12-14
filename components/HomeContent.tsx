@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, Fragment } from "react";
 import SiteJsonLd from "@/components/SiteJsonLd";
 import SearchBar from "@/components/SearchBar";
 import HeroCalculator from "@/components/HeroCalculator";
@@ -10,6 +10,7 @@ import { useLang, useUI } from "@/lib/lang";
 import { ShieldCheck, Zap, Users, Sparkles, BookOpen, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { toBnDigits } from "@/lib/site";
+import { AdRow, AdBox, AdSides } from "@/components/AdsterraSlot";
 export type GuideLink = { slug: string; title: [string, string] };
 
 // How many guides the home page shows. The rest are on /guides, so the home page stays short as you add guides.
@@ -117,6 +118,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
   return (
     <div>
       <SiteJsonLd />
+      {!searching && <AdSides />}
 
       <section className="home-hero relative overflow-hidden">
         <div
@@ -159,6 +161,8 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
           {!searching && <div className="hero-rise hero-d3"><HeroCalculator /></div>}
         </div>
       </section>
+
+      {!searching && <AdRow className="py-4" />}
 
       {!searching && (
         <nav id="home-rail" aria-label={ui.categories} className="sticky top-[64px] z-40 border-b border-indigo-100/70 dark:border-slate-800 bg-slate-50/85 dark:bg-slate-950/85 backdrop-blur-xl">
@@ -226,10 +230,15 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                   </div>
                   <span className="shrink-0 text-sm text-slate-500 dark:text-slate-400">{count(list.length)}</span>
                 </div>
+                <AdRow className="mb-5" />
                 {ci === 0 ? (
                   <div className="grid grid-flow-dense grid-cols-2 gap-3.5 md:grid-cols-3 lg:grid-cols-4">
                     {list.map((t, i) => (
-                      <ToolTile key={t.id} featured={i === 0} extra={i === list.length - 1 && i > 0 ? lastTileSpan(list.length - 1) : ""} name={t.name} slug={t.slug} description={t.description} iconName={t.icon} catSlug={c.slug} />
+                      <Fragment key={t.id}>
+                        <ToolTile featured={i === 0} extra={i === list.length - 1 && i > 0 ? lastTileSpan(list.length - 1) : ""} name={t.name} slug={t.slug} description={t.description} iconName={t.icon} catSlug={c.slug} />
+                        {/* Between rows: after the big tile block, then after the next row. */}
+                        {(i === 4 || i === 8) && <AdRow className="col-span-full" />}
+                      </Fragment>
                     ))}
                   </div>
                 ) : (
@@ -239,6 +248,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                     ))}
                   </div>
                 )}
+                <AdBox className="mt-6" />
               </section>
             );
           })
@@ -253,6 +263,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
               </div>
               <Link href="/guides" className="shrink-0 text-sm font-semibold text-indigo-700 hover:underline dark:text-indigo-300">{en ? "All guides" : "সব গাইড"}</Link>
             </div>
+            <AdRow className="mb-5" />
             <div className="grid gap-x-2 rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-2 md:grid-cols-2">
               {guides.slice(0, HOME_GUIDES).map((g) => (
                 <Link key={g.slug} href={`/guides/${g.slug}`} className="group flex min-h-[56px] items-center gap-3 rounded-2xl px-3.5 py-3 hover:bg-indigo-50 dark:hover:bg-slate-800">
@@ -266,6 +277,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                 {en ? `View all ${guides.length} guides` : `সব ${toBnDigits(guides.length)}টি গাইড দেখুন`} <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             )}
+            <AdRow className="mt-6" />
           </section>
         )}
       </div>
