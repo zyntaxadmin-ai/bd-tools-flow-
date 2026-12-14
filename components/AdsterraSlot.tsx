@@ -67,17 +67,29 @@ export function AdBox({ className = "" }: { className?: string }) {
   );
 }
 
-// Left and right margins. Only where the screen has room beside the content.
+// Left and right margins, repeated from the top of the page to the end. Put it inside a `relative` wrapper.
+// Only where the screen has room beside the content. Each banner loads when you scroll near it.
 export function AdSides() {
-  const room = useMedia("(min-width: 1600px) and (min-height: 740px)");
+  const room = useMedia("(min-width: 1580px)");
+  const ref = useRef<HTMLDivElement>(null);
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setCount(Math.floor((el.clientHeight + 16) / 616)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [room]);
+
   if (!room || !ready("160x600")) return null;
   return (
-    <>
+    <div ref={ref} className="pointer-events-none absolute inset-0">
       {["left-3", "right-3"].map((side) => (
-        <aside key={side} aria-label="Advertisement" className={`fixed top-[136px] z-30 ${side}`}>
-          <Banner size="160x600" />
+        <aside key={side} aria-label="Advertisement" className={`pointer-events-auto absolute top-4 flex flex-col gap-4 ${side}`}>
+          {Array.from({ length: count }, (_, i) => <Banner key={i} size="160x600" />)}
         </aside>
       ))}
-    </>
+    </div>
   );
 }

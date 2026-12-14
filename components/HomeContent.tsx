@@ -116,9 +116,10 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
   const count = (n: number) => (en ? `${n} ${n === 1 ? "tool" : "tools"}` : `${toBnDigits(n)}টি টুল`);
 
   return (
-    <div>
+    <div className="relative">
       <SiteJsonLd />
       {!searching && <AdSides />}
+      {!searching && <AdRow className="pt-4" />}
 
       <section className="home-hero relative overflow-hidden">
         <div
@@ -243,8 +244,12 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                   </div>
                 ) : (
                   <div className="grid gap-x-2 rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-2 md:grid-cols-2">
-                    {list.map((t) => (
-                      <ToolRow key={t.id} name={t.name} slug={t.slug} description={t.description} iconName={t.icon} catSlug={c.slug} />
+                    {list.map((t, i) => (
+                      <Fragment key={t.id}>
+                        {/* One banner in the middle of the list, on a row boundary. */}
+                        {i === Math.ceil(list.length / 4) * 2 && <AdRow className="col-span-full py-2" />}
+                        <ToolRow name={t.name} slug={t.slug} description={t.description} iconName={t.icon} catSlug={c.slug} />
+                      </Fragment>
                     ))}
                   </div>
                 )}
