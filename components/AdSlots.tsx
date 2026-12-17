@@ -1,10 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Script from "next/script";
-import { AADS_UNITS, ADSTERRA_KEYS, aadsSrc, AD_PREVIEW, NATIVE_KEY, NATIVE_SRC, POPUNDER_SRC, SOCIAL_BAR_SRC, type AdSize } from "@/lib/ads";
+import { aadsSrc, AD_PREVIEW, type AdSize } from "@/lib/ads";
 
-// One banner. Each runs in its own iframe, because Adsterra codes share a global `atOptions`
-// and would overwrite each other on one page. It loads only when it is near the screen.
+// One banner in its own iframe. It loads only when it is near the screen.
 function Banner({ size }: { size: AdSize }) {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
@@ -18,19 +16,16 @@ function Banner({ size }: { size: AdSize }) {
     return () => io.disconnect();
   }, []);
 
-
   return (
     <div ref={ref} style={{ width, height }} className="max-w-full overflow-hidden">
       {AD_PREVIEW ? (
         <div className="grid h-full w-full place-items-center border border-dashed border-rose-400 bg-rose-50 text-xs font-semibold text-rose-700">Ad {size}</div>
       ) : (
-        near && <iframe title="Advertisement" src={AADS_UNITS[size] ? aadsSrc(size) : `/ad-frame?size=${size}`} width={width} height={height} scrolling="no" className="border-0" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" />
+        near && <iframe title="Advertisement" src={aadsSrc(size)} width={width} height={height} scrolling="no" className="border-0" />
       )}
     </div>
   );
 }
-
-const ready = (size: AdSize) => AD_PREVIEW || ADSTERRA_KEYS[size] !== "";
 
 // Picks the size for this screen, so hidden banners are never loaded.
 function useMedia(query: string) {
@@ -69,8 +64,8 @@ const WIDE: AdSize[] = ["728x90", "468x60", "320x50"];
 export function AdRow({ sizes = WIDE, className = "" }: { sizes?: AdSize[]; className?: string }) {
   const ref = useRef<HTMLElement>(null);
   const [room, setRoom] = useState(0);
-  const usable = sizes.filter(ready);
-  const any = usable.length > 0;
+  const usable = sizes;
+  const any = true;
 
   useEffect(() => {
     const el = ref.current;
@@ -78,9 +73,8 @@ export function AdRow({ sizes = WIDE, className = "" }: { sizes?: AdSize[]; clas
     const ro = new ResizeObserver(() => setRoom(el.clientWidth));
     ro.observe(el);
     return () => ro.disconnect();
-  }, [any]);
+  }, []);
 
-  if (!any) return null;
   return (
     <aside ref={ref} aria-label="Advertisement" className={`flex min-w-0 items-center justify-center gap-1 ${className}`}>
       {fill(usable, room).map((size, i) => <Banner key={`${size}-${i}`} size={size} />)}
@@ -104,17 +98,17 @@ export function AdSides() {
     return () => ro.disconnect();
   }, [room]);
 
-  if (!room || !ready("160x600")) return null;
+  if (!room) return null;
   const count = Math.floor(height / 604);
-  const short = height - count * 604 >= 304; // a 160x300 fits under the last tall one
+  const short = height - count * 604 >= 129; // a 125x125 fits under the last tall one
   return (
     <div ref={ref} className="pointer-events-none absolute inset-0">
       {["left-3", "right-3"].map((side) => (
         <aside key={side} aria-label="Advertisement" className={`pointer-events-auto absolute top-1 flex gap-1 ${side}`}>
           {(double ? [0, 1] : [0]).map((col) => (
             <div key={col} className="flex flex-col gap-1">
-              {Array.from({ length: count }, (_, i) => <Banner key={i} size="160x600" />)}
-              {short && ready("160x300") && <Banner size="160x300" />}
+              {Array.from({ length: count }, (_, i) => <Banner key={i} size="120x600" />)}
+              {short && <Banner size="125x125" />}
             </div>
           ))}
         </aside>
@@ -123,35 +117,22 @@ export function AdSides() {
   );
 }
 
-// The native banner fills a container with a fixed id, so use it only once on a page.
-export function NativeAd({ className = "" }: { className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || AD_PREVIEW) return;
-    const s = document.createElement("script");
-    s.async = true;
-    s.setAttribute("data-cfasync", "false");
-    s.src = NATIVE_SRC;
-    el.before(s);
-    return () => { s.remove(); el.innerHTML = ""; };
-  }, []);
-  return (
-    <aside aria-label="Advertisement" className={className}>
-      <div ref={ref} id={`container-${NATIVE_KEY}`}>
-        {AD_PREVIEW && <div className="grid h-[200px] place-items-center border border-dashed border-rose-400 bg-rose-50 text-xs font-semibold text-rose-700">Native ad</div>}
-      </div>
-    </aside>
-  );
-}
+const frame = { border: 0, padding: 0, overflow: "hidden", display: "block", margin: "auto" } as const;
 
-// Popunder and Social Bar have no place on the page; they only need their script loaded once.
-export function PageAds() {
-  if (AD_PREVIEW) return null;
+// Every A-ADS unit written straight into the page HTML. The A-ADS bot reads only the page source
+// (it runs no scripts), so this is how it finds and verifies each unit. Fixed-size units are shown
+// only on the screens they fit; the two Adaptive units resize themselves.
+export function StaticAds() {
   return (
-    <>
-      <Script id="adsterra-popunder" src={POPUNDER_SRC} strategy="lazyOnload" data-cfasync="false" />
-      <Script id="adsterra-social-bar" src={SOCIAL_BAR_SRC} strategy="lazyOnload" data-cfasync="false" />
-    </>
+    <div className="mx-auto flex max-w-[1216px] flex-wrap items-start justify-center gap-1 py-1">
+      <div className="hidden md:block"><iframe data-aa="2466090" src="//ad.a-ads.com/2466090/?size=728x90" title="Advertisement" loading="lazy" scrolling="no" style={{ ...frame, width: 728, height: 90 }} /></div>
+      <div className="hidden md:block"><iframe data-aa="2466092" src="//ad.a-ads.com/2466092/?size=468x60" title="Advertisement" loading="lazy" scrolling="no" style={{ ...frame, width: 468, height: 60 }} /></div>
+      <div className="md:hidden"><iframe data-aa="2466094" src="//ad.a-ads.com/2466094/?size=320x50" title="Advertisement" loading="lazy" scrolling="no" style={{ ...frame, width: 320, height: 50 }} /></div>
+      <div className="basis-full"><iframe data-aa="2466091" src="//acceptable.a-ads.com/2466091/?size=Adaptive" title="Advertisement" loading="lazy" style={{ ...frame, width: "70%", height: "auto" }} /></div>
+      <iframe data-aa="2466095" src="//ad.a-ads.com/2466095/?size=300x250" title="Advertisement" loading="lazy" scrolling="no" style={{ ...frame, width: 300, height: 250 }} />
+      <iframe data-aa="2466097" src="//ad.a-ads.com/2466097/?size=125x125" title="Advertisement" loading="lazy" scrolling="no" style={{ ...frame, width: 125, height: 125 }} />
+      <iframe data-aa="2466096" src="//ad.a-ads.com/2466096/?size=120x600" title="Advertisement" loading="lazy" scrolling="no" style={{ ...frame, width: 120, height: 600 }} />
+      <div className="basis-full"><iframe data-aa="2466093" src="//acceptable.a-ads.com/2466093/?size=Adaptive" title="Advertisement" loading="lazy" style={{ ...frame, width: "70%", height: "auto" }} /></div>
+    </div>
   );
 }

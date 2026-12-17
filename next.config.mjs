@@ -13,22 +13,8 @@ const CSP = [
   "frame-ancestors 'self'",
 ].join("; ");
 
-// Adsterra loads ads from many changing domains, so the pages that carry ads must allow any https source.
-// Used only on the home page and the banner frame; every other page keeps the strict CSP above.
-const AD_CSP = [
-  "default-src 'self' https:",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob:",
-  "style-src 'self' 'unsafe-inline' https:",
-  "img-src 'self' data: blob: https:",
-  "font-src 'self' data: https:",
-  "connect-src 'self' https: wss:",
-  "worker-src 'self' blob: https:",
-  "frame-src 'self' https: data: blob:",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self' https:",
-  "frame-ancestors 'self'",
-].join("; ");
+// The home page also frames the A-ADS ad hosts. Every other page keeps the CSP above.
+const AD_CSP = CSP.replace("frame-src ", "frame-src https://ad.a-ads.com https://acceptable.a-ads.com ");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -61,8 +47,8 @@ const nextConfig = {
           { key: "Content-Security-Policy", value: CSP },
         ],
       },
-      // These come after the rule above, so they replace its CSP on these two paths.
-      ...["/", "/ad-frame"].map((source) => ({ source, headers: [{ key: "Content-Security-Policy", value: AD_CSP }] })),
+      // These come after the rule above, so they replace its CSP on the home page.
+      ...["/"].map((source) => ({ source, headers: [{ key: "Content-Security-Policy", value: AD_CSP }] })),
     ];
   },
   // Safe switch: set STRICT_BUILD=1 in Vercel (Environment Variables) to make the build fail on TypeScript/lint errors.
