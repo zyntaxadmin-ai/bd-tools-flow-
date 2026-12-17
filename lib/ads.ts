@@ -9,9 +9,6 @@ export const ADSTERRA_KEYS = {
   "160x600": "4da9919a1ed6248a75f9f8b5564c398c",
 };
 
-// A-ADS unit, a second network for the 468x60 slot. Its code is an iframe, so no script is needed.
-export const AADS_468_SRC = "https://ad.a-ads.com/2466086/?size=468x60";
-
 export type AdSize = keyof typeof ADSTERRA_KEYS;
 
 export const bannerSrc = (key: string) => `https://carwheelcn.com/22/${key}`;
