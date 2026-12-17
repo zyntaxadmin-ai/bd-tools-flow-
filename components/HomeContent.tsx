@@ -121,6 +121,10 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
       <PageAds />
       {!searching && <AdSides />}
       {!searching && <AdRow className="mx-auto max-w-[1216px] px-0 pt-1" />}
+      {/* A-ADS unit 2466086, written straight into the page HTML so the A-ADS bot can find it without running scripts. */}
+      <aside aria-label="Advertisement" className="mx-auto flex max-w-full justify-center overflow-hidden py-1">
+        <iframe data-aa="2466086" src="//ad.a-ads.com/2466086/?size=468x60" title="Advertisement" loading="lazy" scrolling="no" style={{ border: 0, padding: 0, width: 468, maxWidth: "100%", height: 60, overflow: "hidden", display: "block" }} />
+      </aside>
 
       <section className="home-hero relative overflow-hidden">
         <div
