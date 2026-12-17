@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
-import { ADSTERRA_KEYS, AD_PREVIEW, NATIVE_KEY, NATIVE_SRC, POPUNDER_SRC, SOCIAL_BAR_SRC, type AdSize } from "@/lib/ads";
+import { AADS_UNITS, ADSTERRA_KEYS, aadsSrc, AD_PREVIEW, NATIVE_KEY, NATIVE_SRC, POPUNDER_SRC, SOCIAL_BAR_SRC, type AdSize } from "@/lib/ads";
 
 // One banner. Each runs in its own iframe, because Adsterra codes share a global `atOptions`
 // and would overwrite each other on one page. It loads only when it is near the screen.
@@ -24,7 +24,7 @@ function Banner({ size }: { size: AdSize }) {
       {AD_PREVIEW ? (
         <div className="grid h-full w-full place-items-center border border-dashed border-rose-400 bg-rose-50 text-xs font-semibold text-rose-700">Ad {size}</div>
       ) : (
-        near && <iframe title="Advertisement" src={`/ad-frame?size=${size}`} width={width} height={height} scrolling="no" className="border-0" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" />
+        near && <iframe title="Advertisement" src={AADS_UNITS[size] ? aadsSrc(size) : `/ad-frame?size=${size}`} width={width} height={height} scrolling="no" className="border-0" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" />
       )}
     </div>
   );

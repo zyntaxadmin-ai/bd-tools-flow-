@@ -11,6 +11,12 @@ export const ADSTERRA_KEYS = {
 
 export type AdSize = keyof typeof ADSTERRA_KEYS;
 
+// A-ADS units by size. A size listed here uses A-ADS; any other size still uses Adsterra.
+export const AADS_UNITS: Partial<Record<AdSize, string>> = {
+  "728x90": "2466090",
+};
+export const aadsSrc = (size: AdSize) => `https://ad.a-ads.com/${AADS_UNITS[size]}/?size=${size}`;
+
 export const bannerSrc = (key: string) => `https://carwheelcn.com/22/${key}`;
 export const NATIVE_KEY = "5e3c3171b1bc5b7746ddfc37934384b0";
 export const NATIVE_SRC = `https://carwheelcn.com/21/${NATIVE_KEY}`;
