@@ -1,11 +1,11 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Script from "next/script";
-import { ADSTERRA_KEYS, AD_PREVIEW, NATIVE_KEY, NATIVE_SRC, POPUNDER_SRC, SOCIAL_BAR_SRC, type AdSize } from "@/lib/ads";
+import { AADS_468_SRC, ADSTERRA_KEYS, AD_PREVIEW, NATIVE_KEY, NATIVE_SRC, POPUNDER_SRC, SOCIAL_BAR_SRC, type AdSize } from "@/lib/ads";
 
 // One banner. Each runs in its own iframe, because Adsterra codes share a global `atOptions`
 // and would overwrite each other on one page. It loads only when it is near the screen.
-function Banner({ size }: { size: AdSize }) {
+function Banner({ size, aads = false }: { size: AdSize; aads?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const [width, height] = size.split("x").map(Number);
@@ -24,7 +24,7 @@ function Banner({ size }: { size: AdSize }) {
       {AD_PREVIEW ? (
         <div className="grid h-full w-full place-items-center border border-dashed border-rose-400 bg-rose-50 text-xs font-semibold text-rose-700">Ad {size}</div>
       ) : (
-        near && <iframe title="Advertisement" src={`/ad-frame?size=${size}`} width={width} height={height} scrolling="no" className="border-0" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" />
+        near && <iframe title="Advertisement" src={aads ? AADS_468_SRC : `/ad-frame?size=${size}`} width={width} height={height} scrolling="no" className="border-0" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" />
       )}
     </div>
   );
@@ -69,6 +69,8 @@ const WIDE: AdSize[] = ["728x90", "468x60", "320x50"];
 export function AdRow({ sizes = WIDE, className = "" }: { sizes?: AdSize[]; className?: string }) {
   const ref = useRef<HTMLElement>(null);
   const [room, setRoom] = useState(0);
+  // About half of the rows use the A-ADS unit in their 468x60 spot, chosen once per row.
+  const aads = [...useId()].reduce((n, c) => n + c.charCodeAt(0), 0) % 2 === 1;
   const usable = sizes.filter(ready);
   const any = usable.length > 0;
 
@@ -83,7 +85,7 @@ export function AdRow({ sizes = WIDE, className = "" }: { sizes?: AdSize[]; clas
   if (!any) return null;
   return (
     <aside ref={ref} aria-label="Advertisement" className={`flex min-w-0 items-center justify-center gap-1 ${className}`}>
-      {fill(usable, room).map((size, i) => <Banner key={`${size}-${i}`} size={size} />)}
+      {fill(usable, room).map((size, i) => <Banner key={`${size}-${i}`} size={size} aads={aads && size === "468x60"} />)}
     </aside>
   );
 }
