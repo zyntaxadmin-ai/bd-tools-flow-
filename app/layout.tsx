@@ -106,7 +106,6 @@ gtag('consent','default',{ad_storage:d,ad_user_data:d,ad_personalization:d,analy
             <Header />
             <main id="main">{children}</main>
             <Footer />
-            <CookieConsent />
           </LangProvider>
         </ThemeProvider>
 
