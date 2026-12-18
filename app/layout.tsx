@@ -6,7 +6,6 @@ import "./globals.css";
 import ThemeProvider from "@/components/ThemeProvider";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import CookieConsent from "@/components/CookieConsent";
 import { LangProvider } from "@/lib/lang";
 import { siteConfig } from "@/lib/seo";
 
