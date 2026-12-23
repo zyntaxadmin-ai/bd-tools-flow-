@@ -8,5 +8,9 @@ export const SITE_HOST = "bdtoolsflow.bond";
 // Edit this one line if your contact email changes (used on About, Contact, Privacy, Disclaimer, schema)
 export const CONTACT_EMAIL = "bdtoolsflowadmin@gmail.com";
 
+// App download button on the home page. Put the download link here (Play Store, APK or any URL).
+// While it is "#", the button is shown but goes nowhere.
+export const APP_DOWNLOAD_URL = "#";
+
 const BN = "০১২৩৪৫৬৭৮৯";
 export const toBnDigits = (n: number) => String(n).replace(/\d/g, (d) => BN[+d]);

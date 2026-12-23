@@ -1,4 +1,5 @@
 
+import MonetagAds from "@/components/MonetagAds";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Inter, Poppins, Hind_Siliguri, Anek_Bangla } from "next/font/google";
@@ -53,10 +54,6 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Google AdSense
-  const adsenseId =
-    process.env.NEXT_PUBLIC_ADSENSE_ID || "ca-pub-9893214086578384";
-
   // Chat widget switch (default: OFF). To show it again, set NEXT_PUBLIC_CHATBOT=on in Vercel and redeploy.
   const chatbotEnabled = process.env.NEXT_PUBLIC_CHATBOT === "on";
 
@@ -75,13 +72,6 @@ if(c!=='granted'&&c!=='denied'){gtag('consent','default',{ad_storage:'denied',ad
 gtag('consent','default',{ad_storage:d,ad_user_data:d,ad_personalization:d,analytics_storage:d});`,
           }}
         />
-        {adsenseId ? (
-          <script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`}
-            crossOrigin="anonymous"
-          />
-        ) : null}
       </head>
 
       <body className={`${inter.variable} ${hind.variable} ${poppins.variable} ${anek.variable} font-sans`}>
@@ -101,6 +91,8 @@ gtag('consent','default',{ad_storage:d,ad_user_data:d,ad_personalization:d,analy
             `,
           }}
         />
+
+        <MonetagAds />
 
         <a href="#main" className="skip-link">Skip to content</a>
         <ThemeProvider>

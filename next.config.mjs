@@ -1,20 +1,18 @@
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://www.googletagmanager.com https://*.google-analytics.com https://cdnjs.cloudflare.com https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com https://ep2.adtrafficquality.google",
+  "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://www.googletagmanager.com https://*.google-analytics.com https://cdnjs.cloudflare.com https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com https://ep2.adtrafficquality.google https:",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://*.doubleclick.net https://cdn.jsdelivr.net https://latest.currency-api.pages.dev https://cdnjs.cloudflare.com https://ep1.adtrafficquality.google",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://*.doubleclick.net https://cdn.jsdelivr.net https://latest.currency-api.pages.dev https://cdnjs.cloudflare.com https://ep1.adtrafficquality.google https:",
   "worker-src 'self' blob: https://cdnjs.cloudflare.com",
-  "frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com",
+  "frame-src https: https://googleads.g.doubleclick.net https://*.googlesyndication.com https://tpc.googlesyndication.com https://www.google.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'self'",
 ].join("; ");
 
-// The home page also frames the A-ADS ad hosts. Every other page keeps the CSP above.
-const AD_CSP = CSP.replace("frame-src ", "frame-src https://ad.a-ads.com https://acceptable.a-ads.com ");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -47,8 +45,6 @@ const nextConfig = {
           { key: "Content-Security-Policy", value: CSP },
         ],
       },
-      // These come after the rule above, so they replace its CSP on the home page.
-      ...["/"].map((source) => ({ source, headers: [{ key: "Content-Security-Policy", value: AD_CSP }] })),
     ];
   },
   // Safe switch: set STRICT_BUILD=1 in Vercel (Environment Variables) to make the build fail on TypeScript/lint errors.

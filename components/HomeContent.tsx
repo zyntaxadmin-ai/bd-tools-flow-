@@ -7,9 +7,9 @@ import { ToolTile, ToolRow } from "@/components/ToolTile";
 import { tools, categories } from "@/data/tools";
 import { CAT_I18N, DESC_EN } from "@/lib/i18nData";
 import { useLang, useUI } from "@/lib/lang";
-import { ShieldCheck, Zap, Users, Sparkles, BookOpen, ArrowRight } from "lucide-react";
+import { ShieldCheck, Zap, Users, Sparkles, BookOpen, ArrowRight, Download, Smartphone } from "lucide-react";
 import Link from "next/link";
-import { toBnDigits } from "@/lib/site";
+import { toBnDigits, APP_DOWNLOAD_URL } from "@/lib/site";
 import { AdRow, AdSides, StaticAds } from "@/components/AdSlots";
 export type GuideLink = { slug: string; title: [string, string] };
 
@@ -120,10 +120,6 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
       <SiteJsonLd />
       {!searching && <AdSides />}
       {!searching && <AdRow className="mx-auto max-w-[1216px] px-0 pt-1" />}
-      {/* A-ADS unit 2466088, written straight into the page HTML so the A-ADS bot can find it without running scripts. */}
-      <div style={{ width: "100%", margin: "auto", position: "relative", zIndex: 30 }}>
-        <iframe data-aa="2466088" src="//acceptable.a-ads.com/2466088/?size=Adaptive" title="Advertisement" loading="lazy" style={{ border: 0, padding: 0, width: "70%", height: "auto", overflow: "hidden", display: "block", margin: "auto" }} />
-      </div>
       <StaticAds />
 
       <section className="home-hero relative overflow-hidden">
@@ -139,7 +135,25 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
               <span className="hero-h hero-d1 hero-accent block w-fit">{ui.heroB}</span>
             </h1>
             <p className="hero-rise hero-d2 mt-4 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg">{ui.heroSub}</p>
-            <div className="hero-rise hero-d3 mt-7">
+            {!searching && (
+              <div className="hero-rise hero-d2 mt-7">
+                <a
+                  href={APP_DOWNLOAD_URL}
+                  {...(APP_DOWNLOAD_URL.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="group relative inline-flex min-h-[64px] w-full items-center justify-center gap-3.5 overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-600 to-violet-600 px-7 text-lg font-extrabold text-white shadow-xl shadow-indigo-500/40 ring-4 ring-indigo-500/15 transition hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-indigo-500/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 sm:w-auto sm:min-w-[340px] sm:px-10 sm:text-xl"
+                >
+                  <span aria-hidden className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                  <Download className="relative h-6 w-6 sm:h-7 sm:w-7" aria-hidden />
+                  <span className="relative">{en ? "Download the App" : "অ্যাপ ডাউনলোড করুন"}</span>
+                </a>
+                <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600 dark:text-slate-400">
+                  <span className="inline-flex items-center gap-1.5"><Smartphone className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden />{en ? "Free app" : "ফ্রি অ্যাপ"}</span>
+                  <span>{en ? "Fast and private" : "দ্রুত ও প্রাইভেট"}</span>
+                  <span>{en ? "No signup" : "সাইনআপ লাগে না"}</span>
+                </p>
+              </div>
+            )}
+            <div className="hero-rise hero-d3 mt-8">
               <SearchBar value={search} onChange={setSearch} placeholder={ui.searchPh} clearLabel={ui.clear} className="mx-0" />
             </div>
             <div className="hero-rise hero-d4 mt-4 flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
