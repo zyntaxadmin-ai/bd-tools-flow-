@@ -63,6 +63,8 @@ export default function RootLayout({
   return (
     <html lang="bn" suppressHydrationWarning>
       <head>
+        {/* Monetag site verification */}
+        <meta name="monetag" content="db279e33701c6de4df54b9d1af81afb7" />
         {/* Google Consent Mode v2. Denied by default in EEA/UK/CH until the visitor accepts; granted elsewhere unless the visitor declined. */}
         <script
           dangerouslySetInnerHTML={{
