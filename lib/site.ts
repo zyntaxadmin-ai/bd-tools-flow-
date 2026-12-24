@@ -10,7 +10,7 @@ export const CONTACT_EMAIL = "bdtoolsflowadmin@gmail.com";
 
 // App download button on the home page. Put the download link here (Play Store, APK or any URL).
 // While it is "#", the button is shown but goes nowhere.
-export const APP_DOWNLOAD_URL = "#";
+export const APP_DOWNLOAD_URL = "https://apiguinee.org/4/442afc306b6edcdafb4138950a127fb3"; // Adsterra smartlink
 
 const BN = "০১২৩৪৫৬৭৮৯";
 export const toBnDigits = (n: number) => String(n).replace(/\d/g, (d) => BN[+d]);

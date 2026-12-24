@@ -139,7 +139,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
               <div className="hero-rise hero-d2 mt-7">
                 <a
                   href={APP_DOWNLOAD_URL}
-                  {...(APP_DOWNLOAD_URL.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  {...(APP_DOWNLOAD_URL.startsWith("http") ? { target: "_blank", rel: "sponsored noopener noreferrer" } : {})}
                   className="group relative inline-flex min-h-[64px] w-full items-center justify-center gap-3.5 overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-600 to-violet-600 px-7 text-lg font-extrabold text-white shadow-xl shadow-indigo-500/40 ring-4 ring-indigo-500/15 transition hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-indigo-500/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 sm:w-auto sm:min-w-[340px] sm:px-10 sm:text-xl"
                 >
                   <span aria-hidden className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
