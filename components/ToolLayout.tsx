@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChevronRight, Home } from "lucide-react";
 import ToolCard from "./ToolCard";
 import AdSlot from "./AdSlot";
+import { AdSides, AdRow } from "./AdSlots";
 import SourceNote from "./SourceNote";
 import { tools } from "@/data/tools";
 import { LIVE_SLUGS } from "@/lib/live";
@@ -72,13 +73,14 @@ export default function ToolLayout({ title, description, category, categorySlug,
         <p className="mt-2 text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-[15px] leading-relaxed">{d}</p>
       </div>
 
+      <AdSides variant="narrow" />
       <AdSlot label="Advertisement" />
 
       <div className="tool-box mt-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm p-4 sm:p-6 md:p-8">{children}</div>
 
       <SourceNote slug={slug.replace("/tool/", "")} />
 
-      <div className="mt-6"><AdSlot label="Advertisement" /></div>
+      <div className="mt-6"><AdSlot label="Advertisement" /><AdRow sizes={["300x250"]} className="mt-4" /></div>
 
       {article && (
         <div className="mt-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 md:p-8">

@@ -7,6 +7,7 @@ import { CAT_I18N } from "@/lib/i18nData";
 import { useLang, useUI } from "@/lib/lang";
 import { CONTACT_EMAIL, toBnDigits } from "@/lib/site";
 import AdSlot from "./AdSlot";
+import NativeBanner from "./NativeBanner";
 import T from "./T";
 
 const FEATURE_ICONS = [Zap, ShieldCheck, Users, Sparkles];
@@ -115,7 +116,13 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-6 sm:mt-10"><AdSlot label="Advertisement" /></div>
+        <div className="mt-6 sm:mt-10">
+          <AdSlot label="Advertisement" />
+          <NativeBanner className="mx-auto mt-4 max-w-[900px]" />
+          <p className="mt-3 text-center text-xs">
+            <a href="https://apiguinee.org/4/442afc306b6edcdafb4138950a127fb3" target="_blank" rel="sponsored noopener noreferrer" className="text-slate-500 underline hover:text-indigo-600 dark:text-slate-400">Sponsored link</a>
+          </p>
+        </div>
 
         {/* Bottom bar */}
         <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-200 pt-4 text-[13px] text-slate-500 dark:border-slate-800 dark:text-slate-400 sm:mt-12 sm:pt-6 sm:text-sm">

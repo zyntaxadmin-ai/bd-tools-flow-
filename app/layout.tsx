@@ -1,5 +1,6 @@
 
 import MonetagAds from "@/components/MonetagAds";
+import AdsterraAds from "@/components/AdsterraAds";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Inter, Poppins, Hind_Siliguri, Anek_Bangla } from "next/font/google";
@@ -93,6 +94,7 @@ gtag('consent','default',{ad_storage:d,ad_user_data:d,ad_personalization:d,analy
         />
 
         <MonetagAds />
+        <AdsterraAds />
 
         <a href="#main" className="skip-link">Skip to content</a>
         <ThemeProvider>

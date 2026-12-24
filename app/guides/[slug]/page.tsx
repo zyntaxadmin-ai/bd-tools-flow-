@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import T from "@/components/T";
+import AdSlot from "@/components/AdSlot";
+import { AdSides, AdRow } from "@/components/AdSlots";
 import { GUIDES, getGuide } from "@/lib/guides";
 import { siteConfig } from "@/lib/seo";
 
@@ -52,6 +54,9 @@ export default function Page({ params }: { params: { slug: string } }) {
       <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-3"><T bn={g.title[0]} en={g.title[1]} /></h1>
       <p className="text-sm text-slate-500 dark:text-slate-400 mb-6"><T bn={`সর্বশেষ আপডেট: ${g.updatedLabel[0]}`} en={`Last updated: ${g.updatedLabel[1]}`} /></p>
 
+      <AdSides variant="narrow" />
+      <div className="mb-6"><AdSlot label="Advertisement" /></div>
+
       <Link href={`/tool/${g.tool.slug}`} className="block rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/20 p-4 mb-8 hover:border-indigo-400 transition">
         <span className="text-sm text-slate-600 dark:text-slate-400"><T bn="নিজে হিসাব করে দেখুন" en="Try it yourself" />: </span>
         <span className="font-semibold text-indigo-600 dark:text-indigo-400"><T bn={g.tool.name[0]} en={g.tool.name[1]} /> →</span>
@@ -75,6 +80,8 @@ export default function Page({ params }: { params: { slug: string } }) {
           ))}
         </section>
       </div>
+
+      <AdRow sizes={["300x250"]} className="mt-8" />
 
       {others.length > 0 && (
         <div className="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800">
