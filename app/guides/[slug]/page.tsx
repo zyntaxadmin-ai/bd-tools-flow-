@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import T from "@/components/T";
 import AdSlot from "@/components/AdSlot";
-import { AdSides, AdRow } from "@/components/AdSlots";
+import { AdRow } from "@/components/AdSlots";
 import { GUIDES, getGuide } from "@/lib/guides";
 import { siteConfig } from "@/lib/seo";
 
@@ -53,8 +53,6 @@ export default function Page({ params }: { params: { slug: string } }) {
       <nav className="text-sm text-slate-500 mb-4"><Link href="/guides" className="hover:text-indigo-600"><T bn="গাইড" en="Guides" /></Link></nav>
       <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-3"><T bn={g.title[0]} en={g.title[1]} /></h1>
       <p className="text-sm text-slate-500 dark:text-slate-400 mb-6"><T bn={`সর্বশেষ আপডেট: ${g.updatedLabel[0]}`} en={`Last updated: ${g.updatedLabel[1]}`} /></p>
-
-      <AdSides variant="narrow" />
       <div className="mb-6"><AdSlot label="Advertisement" /></div>
 
       <Link href={`/tool/${g.tool.slug}`} className="block rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/20 p-4 mb-8 hover:border-indigo-400 transition">

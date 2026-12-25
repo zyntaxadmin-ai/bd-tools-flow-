@@ -10,7 +10,7 @@ import { useLang, useUI } from "@/lib/lang";
 import { ShieldCheck, Zap, Users, Sparkles, BookOpen, ArrowRight, Download, Smartphone } from "lucide-react";
 import Link from "next/link";
 import { toBnDigits, APP_DOWNLOAD_URL } from "@/lib/site";
-import { AdRow, AdSides, StaticAds } from "@/components/AdSlots";
+import { AdRow, StaticAds } from "@/components/AdSlots";
 import AdBanner from "@/components/AdBanner";
 export type GuideLink = { slug: string; title: [string, string] };
 
@@ -119,8 +119,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
   return (
     <div className="relative">
       <SiteJsonLd />
-      {!searching && <AdSides />}
-      {!searching && <AdRow className="mx-auto max-w-[1216px] px-0 pt-1" />}
+      {!searching && <AdRow wide className="mx-auto max-w-[1216px] px-0 pt-1" />}
       <StaticAds />
 
       <section className="home-hero relative overflow-hidden">
@@ -185,11 +184,11 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
               </div>
             )}
           </div>
-          {!searching && <div className="hero-rise hero-d3"><HeroCalculator /><AdRow sizes={["300x250"]} className="mt-5" /></div>}
+          {!searching && <div className="hero-rise hero-d3"><HeroCalculator /><AdRow wide sizes={["300x250"]} className="mt-5" /></div>}
         </div>
       </section>
 
-      {!searching && <AdRow className="mx-auto max-w-[1216px] py-1" />}
+      {!searching && <AdRow wide className="mx-auto max-w-[1216px] py-1" />}
 
       {!searching && (
         <nav id="home-rail" aria-label={ui.categories} className="sticky top-[64px] z-40 border-b border-indigo-100/70 dark:border-slate-800 bg-slate-50/85 dark:bg-slate-950/85 backdrop-blur-xl">
@@ -257,7 +256,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                   </div>
                   <span className="shrink-0 text-sm text-slate-500 dark:text-slate-400">{count(list.length)}</span>
                 </div>
-                <AdRow className="mb-2" />
+                <AdRow wide className="mb-2" />
                 {ci === 0 ? (
                   <div className="grid grid-flow-dense grid-cols-2 gap-3.5 md:grid-cols-3 lg:grid-cols-4">
                     {list.map((t, i) => (
@@ -265,7 +264,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                         <ToolTile featured={i === 0} extra={i === list.length - 1 && i > 0 ? lastTileSpan(list.length - 1) : ""} name={t.name} slug={t.slug} description={t.description} iconName={t.icon} catSlug={c.slug} />
                         {/* Phones: after every row of the two-column grid (i is even). Wider screens: after i 4 and 8 only. */}
                         {i < list.length - 1 && (
-                          <AdRow className={`col-span-full ${(i + 2) % 2 === 0 ? "" : "hidden"} ${(i + 2) % 3 === 0 ? "md:flex" : "md:hidden"} ${(i + 2) % 4 === 0 ? "lg:flex" : "lg:hidden"}`} />
+                          <AdRow wide className={`col-span-full ${(i + 2) % 2 === 0 ? "" : "hidden"} ${(i + 2) % 3 === 0 ? "md:flex" : "md:hidden"} ${(i + 2) % 4 === 0 ? "lg:flex" : "lg:hidden"}`} />
                         )}
                       </Fragment>
                     ))}
@@ -276,12 +275,12 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                       <Fragment key={t.id}>
                         <ToolRow name={t.name} slug={t.slug} description={t.description} iconName={t.icon} catSlug={c.slug} />
                         {/* Phones: the list is one column, so a banner follows every tool. The last one has the section banners after it. */}
-                        {i < list.length - 1 && <AdRow className={`col-span-full py-1 ${i % 2 === 1 ? "" : "md:hidden"}`} />}
+                        {i < list.length - 1 && <AdRow wide className={`col-span-full py-1 ${i % 2 === 1 ? "" : "md:hidden"}`} />}
                       </Fragment>
                     ))}
                   </div>
                 )}
-                <AdRow sizes={["300x250", "125x125"]} className="mt-2" />
+                <AdRow wide sizes={["300x250", "125x125"]} className="mt-2" />
               </section>
             );
           })
@@ -296,7 +295,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
               </div>
               <Link href="/guides" className="shrink-0 text-sm font-semibold text-indigo-700 hover:underline dark:text-indigo-300">{en ? "All guides" : "সব গাইড"}</Link>
             </div>
-            <AdRow className="mb-2" />
+            <AdRow wide className="mb-2" />
             <div className="grid gap-x-2 rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-2 md:grid-cols-2">
               {guides.slice(0, HOME_GUIDES).map((g) => (
                 <Fragment key={g.slug}>
@@ -304,7 +303,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                   <BookOpen aria-hidden className="h-5 w-5 shrink-0 text-indigo-500" />
                   <span className="text-[15px] font-semibold text-slate-900 dark:text-white">{en ? g.title[1] : g.title[0]}</span>
                 </Link>
-                <AdRow className="col-span-full py-1" />
+                <AdRow wide className="col-span-full py-1" />
                 </Fragment>
               ))}
             </div>
@@ -313,7 +312,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                 {en ? `View all ${guides.length} guides` : `সব ${toBnDigits(guides.length)}টি গাইড দেখুন`} <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             )}
-            <AdRow className="mt-2" />
+            <AdRow wide className="mt-2" />
           </section>
         )}
       </div>
