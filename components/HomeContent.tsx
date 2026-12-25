@@ -257,7 +257,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                       <Fragment key={t.id}>
                         <ToolTile featured={i === 0} extra={i === list.length - 1 && i > 0 ? lastTileSpan(list.length - 1) : ""} name={t.name} slug={t.slug} description={t.description} iconName={t.icon} catSlug={c.slug} />
                         {/* Phones: after every row of the two-column grid (i is even). Wider screens: after i 4 and 8 only. */}
-                        {i % 2 === 1 && i < list.length - 1 && <AdRow className="col-span-full" />}
+                        {i < list.length - 1 && <AdRow className="col-span-full" />}
                       </Fragment>
                     ))}
                   </div>

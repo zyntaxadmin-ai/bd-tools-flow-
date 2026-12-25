@@ -14,7 +14,7 @@ export function AdRow({ sizes, className = "" }: Props): ReactNode {
         <AdBanner size="300x250" />
       ) : (
         <>
-          <div className="hidden md:block"><AdBanner size="468x60" /></div>
+          <div className="hidden md:block"><AdBanner size="728x90" /></div>
           <div className="md:hidden"><AdBanner size="320x50" /></div>
         </>
       )}
