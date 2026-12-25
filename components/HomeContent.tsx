@@ -11,6 +11,7 @@ import { ShieldCheck, Zap, Users, Sparkles, BookOpen, ArrowRight, Download, Smar
 import Link from "next/link";
 import { toBnDigits, APP_DOWNLOAD_URL } from "@/lib/site";
 import { AdRow, AdSides, StaticAds } from "@/components/AdSlots";
+import AdBanner from "@/components/AdBanner";
 export type GuideLink = { slug: string; title: [string, string] };
 
 // How many guides the home page shows. The rest are on /guides, so the home page stays short as you add guides.
@@ -177,8 +178,14 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                 })}
               </ul>
             )}
+            {!searching && (
+              <div className="mt-6" aria-label="Advertisement">
+                <div className="hidden md:block"><AdBanner size="468x60" className="!mx-0" /></div>
+                <div className="md:hidden"><AdBanner size="320x50" className="!mx-0" /></div>
+              </div>
+            )}
           </div>
-          {!searching && <div className="hero-rise hero-d3"><HeroCalculator /></div>}
+          {!searching && <div className="hero-rise hero-d3"><HeroCalculator /><AdRow sizes={["300x250"]} className="mt-5" /></div>}
         </div>
       </section>
 
@@ -257,7 +264,9 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                       <Fragment key={t.id}>
                         <ToolTile featured={i === 0} extra={i === list.length - 1 && i > 0 ? lastTileSpan(list.length - 1) : ""} name={t.name} slug={t.slug} description={t.description} iconName={t.icon} catSlug={c.slug} />
                         {/* Phones: after every row of the two-column grid (i is even). Wider screens: after i 4 and 8 only. */}
-                        {i < list.length - 1 && <AdRow className="col-span-full" />}
+                        {i < list.length - 1 && (
+                          <AdRow className={`col-span-full ${(i + 2) % 2 === 0 ? "" : "hidden"} ${(i + 2) % 3 === 0 ? "md:flex" : "md:hidden"} ${(i + 2) % 4 === 0 ? "lg:flex" : "lg:hidden"}`} />
+                        )}
                       </Fragment>
                     ))}
                   </div>
@@ -265,10 +274,9 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                   <div className="grid gap-x-2 rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-2 md:grid-cols-2">
                     {list.map((t, i) => (
                       <Fragment key={t.id}>
-                        {/* One banner in the middle of the list, on a row boundary. */}
-                                                <ToolRow name={t.name} slug={t.slug} description={t.description} iconName={t.icon} catSlug={c.slug} />
+                        <ToolRow name={t.name} slug={t.slug} description={t.description} iconName={t.icon} catSlug={c.slug} />
                         {/* Phones: the list is one column, so a banner follows every tool. The last one has the section banners after it. */}
-                        {i < list.length - 1 && <AdRow className="col-span-full py-1" />}
+                        {i < list.length - 1 && <AdRow className={`col-span-full py-1 ${i % 2 === 1 ? "" : "md:hidden"}`} />}
                       </Fragment>
                     ))}
                   </div>

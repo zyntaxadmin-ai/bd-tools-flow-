@@ -22,15 +22,25 @@ export function AdRow({ sizes, className = "" }: Props): ReactNode {
   );
 }
 
-// Tall banners that stay beside the page on very wide screens. "wide" = 160x600 for the full-width home page,
-// "narrow" = 160x300 for the 900px tool and article pages.
+// Tall banners that fill the empty space on both sides of the page on wide screens. They stay in view while scrolling.
+// First column: 160x600. On wider screens a second column adds two 160x300. "wide" is for the full-width home and
+// category pages, "narrow" for the 900px tool and article pages.
 export function AdSides({ variant = "wide" }: { variant?: "wide" | "narrow" } = {}): ReactNode {
-  const size = variant === "wide" ? "160x600" : "160x300";
-  const show = variant === "wide" ? "min-[1600px]:block" : "min-[1280px]:block";
+  const one = variant === "wide" ? "min-[1600px]:flex" : "min-[1280px]:flex";
+  const two = variant === "wide" ? "min-[1900px]:flex" : "min-[1560px]:flex";
+  const rail = (side: string) => (
+    <div className={`fixed ${side} top-24 z-10 hidden gap-2 ${one}`} aria-label="Advertisement">
+      <AdBanner size="160x600" />
+      <div className={`hidden flex-col gap-2 ${two}`}>
+        <AdBanner size="160x300" />
+        <AdBanner size="160x300" />
+      </div>
+    </div>
+  );
   return (
     <>
-      <div className={`fixed left-2 top-24 z-10 hidden ${show}`} aria-label="Advertisement"><AdBanner size={size} /></div>
-      <div className={`fixed right-2 top-24 z-10 hidden ${show}`} aria-label="Advertisement"><AdBanner size={size} /></div>
+      {rail("left-2")}
+      {rail("right-2")}
     </>
   );
 }
