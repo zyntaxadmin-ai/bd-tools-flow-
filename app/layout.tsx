@@ -1,6 +1,7 @@
 
 import MonetagAds from "@/components/MonetagAds";
 import AdsterraAds from "@/components/AdsterraAds";
+import SideRails from "@/components/SideRails";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Inter, Poppins, Hind_Siliguri, Anek_Bangla } from "next/font/google";
@@ -99,9 +100,12 @@ gtag('consent','default',{ad_storage:d,ad_user_data:d,ad_personalization:d,analy
         <a href="#main" className="skip-link">Skip to content</a>
         <ThemeProvider>
           <LangProvider>
-            <Header />
-            <main id="main">{children}</main>
-            <Footer />
+            <div className="relative">
+              <SideRails />
+              <Header />
+              <main id="main">{children}</main>
+              <Footer />
+            </div>
           </LangProvider>
         </ThemeProvider>
 

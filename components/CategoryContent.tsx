@@ -2,7 +2,7 @@
 import { Fragment } from "react";
 import ToolCard from "@/components/ToolCard";
 import AdSlot from "@/components/AdSlot";
-import { AdRow, AdSides } from "@/components/AdSlots";
+import { AdRow } from "@/components/AdSlots";
 import { tools, categories } from "@/data/tools";
 import { CAT_I18N } from "@/lib/i18nData";
 import { CATEGORY_CONTENT } from "@/lib/categoryContent";
@@ -22,7 +22,6 @@ export default function CategoryContent({ slug }: { slug: string }) {
   const guides = GUIDES.filter((g) => slugs.has(g.tool.slug));
   return (
     <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <AdSides variant="wide" />
       <h1 className="text-3xl font-bold text-slate-900 dark:text-white">{label.name}</h1>
       <p className="text-slate-500 mt-1 mb-4">{label.desc}</p>
       {content && (
@@ -35,12 +34,12 @@ export default function CategoryContent({ slug }: { slug: string }) {
         {list.map((t, i) => (
           <Fragment key={t.id}>
             <ToolCard name={t.name} slug={t.slug} description={t.description} iconName={t.icon} />
-            {i % 2 === 1 && i < list.length - 1 && <AdRow className="col-span-full" />}
+            {i % 2 === 1 && i < list.length - 1 && <AdRow wide className="col-span-full" />}
           </Fragment>
         ))}
       </div>
 
-      <AdRow sizes={["300x250"]} className="mt-6" />
+      <AdRow wide sizes={["300x250"]} className="mt-6" />
 
       {content && (
         <div className="max-w-[820px] mt-12 space-y-10">
