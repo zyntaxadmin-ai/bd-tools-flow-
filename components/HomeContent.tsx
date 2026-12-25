@@ -291,10 +291,13 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
             <AdRow className="mb-2" />
             <div className="grid gap-x-2 rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-2 md:grid-cols-2">
               {guides.slice(0, HOME_GUIDES).map((g) => (
-                <Link key={g.slug} href={`/guides/${g.slug}`} className="group flex min-h-[56px] items-center gap-3 rounded-2xl px-3.5 py-3 hover:bg-indigo-50 dark:hover:bg-slate-800">
+                <Fragment key={g.slug}>
+                <Link href={`/guides/${g.slug}`} className="group flex min-h-[56px] items-center gap-3 rounded-2xl px-3.5 py-3 hover:bg-indigo-50 dark:hover:bg-slate-800">
                   <BookOpen aria-hidden className="h-5 w-5 shrink-0 text-indigo-500" />
                   <span className="text-[15px] font-semibold text-slate-900 dark:text-white">{en ? g.title[1] : g.title[0]}</span>
                 </Link>
+                <AdRow className="col-span-full py-1" />
+                </Fragment>
               ))}
             </div>
             {guides.length > HOME_GUIDES && (
