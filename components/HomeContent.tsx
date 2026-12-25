@@ -257,7 +257,7 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                       <Fragment key={t.id}>
                         <ToolTile featured={i === 0} extra={i === list.length - 1 && i > 0 ? lastTileSpan(list.length - 1) : ""} name={t.name} slug={t.slug} description={t.description} iconName={t.icon} catSlug={c.slug} />
                         {/* Phones: after every row of the two-column grid (i is even). Wider screens: after i 4 and 8 only. */}
-                        {i % 2 === 0 && i < list.length - 1 && <AdRow className={`col-span-full ${i === 4 || i === 8 ? "" : "md:hidden"}`} />}
+                        {i % 2 === 1 && i < list.length - 1 && <AdRow className="col-span-full" />}
                       </Fragment>
                     ))}
                   </div>
@@ -266,10 +266,9 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
                     {list.map((t, i) => (
                       <Fragment key={t.id}>
                         {/* One banner in the middle of the list, on a row boundary. */}
-                        {i === Math.ceil(list.length / 4) * 2 && <AdRow className="col-span-full -mx-2 hidden py-1 md:flex" />}
-                        <ToolRow name={t.name} slug={t.slug} description={t.description} iconName={t.icon} catSlug={c.slug} />
+                                                <ToolRow name={t.name} slug={t.slug} description={t.description} iconName={t.icon} catSlug={c.slug} />
                         {/* Phones: the list is one column, so a banner follows every tool. The last one has the section banners after it. */}
-                        {i < list.length - 1 && <AdRow className="py-1 md:hidden" />}
+                        {i < list.length - 1 && <AdRow className="col-span-full py-1" />}
                       </Fragment>
                     ))}
                   </div>
@@ -292,10 +291,13 @@ export default function HomeContent({ guides }: { guides: GuideLink[] }) {
             <AdRow className="mb-2" />
             <div className="grid gap-x-2 rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-2 md:grid-cols-2">
               {guides.slice(0, HOME_GUIDES).map((g) => (
-                <Link key={g.slug} href={`/guides/${g.slug}`} className="group flex min-h-[56px] items-center gap-3 rounded-2xl px-3.5 py-3 hover:bg-indigo-50 dark:hover:bg-slate-800">
+                <Fragment key={g.slug}>
+                <Link href={`/guides/${g.slug}`} className="group flex min-h-[56px] items-center gap-3 rounded-2xl px-3.5 py-3 hover:bg-indigo-50 dark:hover:bg-slate-800">
                   <BookOpen aria-hidden className="h-5 w-5 shrink-0 text-indigo-500" />
                   <span className="text-[15px] font-semibold text-slate-900 dark:text-white">{en ? g.title[1] : g.title[0]}</span>
                 </Link>
+                <AdRow className="col-span-full py-1" />
+                </Fragment>
               ))}
             </div>
             {guides.length > HOME_GUIDES && (

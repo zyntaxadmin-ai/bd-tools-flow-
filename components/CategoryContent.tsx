@@ -1,4 +1,5 @@
 "use client";
+import { Fragment } from "react";
 import ToolCard from "@/components/ToolCard";
 import AdSlot from "@/components/AdSlot";
 import { AdRow, AdSides } from "@/components/AdSlots";
@@ -31,7 +32,12 @@ export default function CategoryContent({ slug }: { slug: string }) {
       )}
       <div className="mb-4"><AdSlot label="Advertisement" /></div>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {list.map((t) => <ToolCard key={t.id} name={t.name} slug={t.slug} description={t.description} iconName={t.icon} />)}
+        {list.map((t, i) => (
+          <Fragment key={t.id}>
+            <ToolCard name={t.name} slug={t.slug} description={t.description} iconName={t.icon} />
+            {i % 2 === 1 && i < list.length - 1 && <AdRow className="col-span-full" />}
+          </Fragment>
+        ))}
       </div>
 
       <AdRow sizes={["300x250"]} className="mt-6" />

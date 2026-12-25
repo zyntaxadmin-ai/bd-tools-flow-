@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdRow } from "@/components/AdSlots";
 import T from "@/components/T";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { siteConfig } from "@/lib/seo";
@@ -27,6 +28,7 @@ export default function Page() {
   ];
   return (
     <div className="max-w-[800px] mx-auto px-4 sm:px-6 py-10">
+      <AdRow className="mb-6" />
       <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-6">About BD Tools Flow</h1>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
@@ -61,7 +63,8 @@ export default function Page() {
               en="I am trying to bring calculators, educational tools, financial calculations and essential online utilities together in one place. My main aim is to save users' time, help them get accurate results and give them a simple digital experience."
             />
           </p>
-        </section>
+          <AdRow className="mt-4" />
+</section>
 
         <section className="grid sm:grid-cols-3 gap-3">
           {values.map((v) => (
@@ -70,7 +73,8 @@ export default function Page() {
               <p className="text-sm"><T bn={v.bn[1]} en={v.en[1]} /></p>
             </div>
           ))}
-        </section>
+          <AdRow className="mt-4" />
+</section>
 
         <section>
           <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">Our Mission</h2>
@@ -80,7 +84,8 @@ export default function Page() {
               en="Our goal is to make essential online tools easy to use. Before using the result of any tool, we advise you to check the relevant sources, conditions and limitations."
             />
           </p>
-        </section>
+          <AdRow className="mt-4" />
+</section>
 
         <section>
           <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-2">Contact</h2>
@@ -98,7 +103,8 @@ export default function Page() {
             {" · "}
             <Link href="/editorial-policy" className="text-indigo-600 dark:text-indigo-400 hover:underline"><T bn="সম্পাদকীয় নীতি →" en="Editorial policy →" /></Link>
           </p>
-        </section>
+          <AdRow className="mt-4" />
+</section>
       </div>
     </div>
   );

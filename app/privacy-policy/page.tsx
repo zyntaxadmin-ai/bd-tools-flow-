@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdRow } from "@/components/AdSlots";
 import T from "@/components/T";
 import { CONTACT_EMAIL, toBnDigits } from "@/lib/site";
 import { siteConfig } from "@/lib/seo";
@@ -106,6 +107,7 @@ const sections: Sec[] = [
 export default function Page() {
   return (
     <div className="max-w-[800px] mx-auto px-4 sm:px-6 py-10">
+      <AdRow className="mb-6" />
       <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">Privacy Policy</h1>
       <p className="text-sm text-slate-500 dark:text-slate-400 mb-8">
         <T bn="সর্বশেষ আপডেট: ১৪ নভেম্বর, ২০২৬" en="Last updated: 14 November 2026" />
@@ -126,7 +128,8 @@ export default function Page() {
                 {CONTACT_EMAIL}
               </a>
             )}
-          </section>
+            <AdRow className="mt-4" />
+</section>
         ))}
       </div>
     </div>
