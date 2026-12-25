@@ -1,4 +1,5 @@
 "use client";
+import { Fragment } from "react";
 import Link from "next/link";
 import { ChevronRight, Home } from "lucide-react";
 import ToolCard from "./ToolCard";
@@ -99,7 +100,8 @@ export default function ToolLayout({ title, description, category, categorySlug,
           )}
           <div className="divide-y divide-slate-100 dark:divide-slate-800 [&>*]:py-7 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
           {article.map((sec, i) => (
-            <section key={sec.h} id={`sec-${i}`} className="scroll-mt-20">
+            <Fragment key={sec.h}>
+            <section id={`sec-${i}`} className="scroll-mt-20">
               <h2 className="text-lg md:text-xl font-semibold tracking-tight text-slate-900 dark:text-white mb-3">{sec.h}</h2>
               <div className="space-y-3 text-[15px] text-slate-600 dark:text-slate-400 leading-7">
                 {sec.p.map((para, j) => <p key={j} className="max-w-[68ch]">{para}</p>)}
@@ -131,11 +133,14 @@ export default function ToolLayout({ title, description, category, categorySlug,
                 )}
               </div>
             </section>
+            <div className="!py-3"><AdRow /></div>
+            </Fragment>
           ))}
           </div>
         </div>
       )}
 
+      <AdRow className="mt-6" />
       <div className="mt-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
         <h2 className="text-lg md:text-xl font-semibold tracking-tight text-slate-900 dark:text-white mb-4">{ui.howTo(t)}</h2>
         <ol className="space-y-3">
@@ -148,21 +153,26 @@ export default function ToolLayout({ title, description, category, categorySlug,
         </ol>
       </div>
 
+      <AdRow className="mt-6" />
       <div className="mt-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
         <h2 className="text-lg md:text-xl font-semibold tracking-tight text-slate-900 dark:text-white mb-2">{ui.faq}</h2>
         <div className="divide-y divide-slate-100 dark:divide-slate-800">
           {questions.map((f, i) => (
-            <details key={i} className="group">
+            <Fragment key={i}>
+            <details className="group">
               <summary className="flex justify-between items-center gap-4 cursor-pointer list-none min-h-[48px] py-3 text-[15px] font-medium text-slate-900 dark:text-white">
                 <span>{f.q}</span>
                 <ChevronRight className="w-4 h-4 shrink-0 text-slate-500 group-open:rotate-90 transition-transform" />
               </summary>
               <p className="pb-4 -mt-1 max-w-[68ch] text-[15px] text-slate-600 dark:text-slate-400 leading-7">{f.a}</p>
             </details>
+            <div className="py-2"><AdRow /></div>
+            </Fragment>
           ))}
         </div>
       </div>
 
+      <AdRow className="mt-6" />
       {related.length > 0 && (
         <div className="mt-8">
           <h2 className="font-semibold text-slate-900 dark:text-white mb-4">{ui.related}</h2>
@@ -173,6 +183,7 @@ export default function ToolLayout({ title, description, category, categorySlug,
           </div>
         </div>
       )}
+      <AdRow className="mt-8" />
     </div>
   );
 }

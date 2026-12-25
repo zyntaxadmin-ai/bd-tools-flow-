@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdRow } from "@/components/AdSlots";
 import Link from "next/link";
 import T from "@/components/T";
 import { CONTACT_EMAIL } from "@/lib/site";
@@ -42,13 +43,15 @@ const sections: { h: [string, string]; p: [string, string][] }[] = [
 export default function Page() {
   return (
     <div className="max-w-[800px] mx-auto px-4 sm:px-6 py-10">
+      <AdRow className="mb-6" />
       <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-6">Editorial and Accuracy Policy</h1>
       <div className="space-y-8 text-slate-600 dark:text-slate-400 leading-relaxed">
         {sections.map((s) => (
           <section key={s.h[1]}>
             <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-3"><T bn={s.h[0]} en={s.h[1]} /></h2>
             <div className="space-y-3">{s.p.map((x, i) => <p key={i}><T bn={x[0]} en={x[1]} /></p>)}</div>
-          </section>
+            <AdRow className="mt-4" />
+</section>
         ))}
         <p>
           <a className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline break-all" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>

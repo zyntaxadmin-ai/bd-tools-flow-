@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdRow } from "@/components/AdSlots";
 import T from "@/components/T";
 import { Mail, Bug, Lightbulb, BadgeCheck, Handshake } from "lucide-react";
 import { CONTACT_EMAIL } from "@/lib/site";
@@ -21,6 +22,7 @@ const topics = [
 export default function Page() {
   return (
     <div className="max-w-[800px] mx-auto px-4 sm:px-6 py-10">
+      <AdRow className="mb-6" />
       <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">Contact Us</h1>
       <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
         <T
@@ -45,7 +47,8 @@ export default function Page() {
             <T bn="ইমেইল পাঠান" en="Send an email" />
           </a>
         </div>
-      </section>
+        <AdRow className="mt-4" />
+</section>
 
       <h2 className="text-xl font-semibold text-slate-900 dark:text-white mt-10 mb-4"><T bn="কী নিয়ে লিখবেন?" en="What would you like to write about?" /></h2>
       <div className="grid sm:grid-cols-2 gap-3">
@@ -74,7 +77,8 @@ export default function Page() {
         <p className="mt-3">
           <T bn="পাসওয়ার্ড, OTP বা ব্যাংক/মোবাইল ব্যাংকিং তথ্য কখনো পাঠাবেন না।" en="Never send passwords, OTPs or bank or mobile banking details." />
         </p>
-      </section>
+        <AdRow className="mt-4" />
+</section>
     </div>
   );
 }

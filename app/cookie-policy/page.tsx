@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdRow } from "@/components/AdSlots";
 import Link from "next/link";
 import T from "@/components/T";
 import { CONTACT_EMAIL } from "@/lib/site";
@@ -40,6 +41,7 @@ const sections: Sec[] = [
 export default function Page() {
   return (
     <div className="max-w-[800px] mx-auto px-4 sm:px-6 py-10">
+      <AdRow className="mb-6" />
       <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-6">Cookie Policy</h1>
       <div className="space-y-8 text-slate-600 dark:text-slate-400 leading-relaxed">
         {sections.map((s) => (
@@ -50,7 +52,8 @@ export default function Page() {
                 <p key={i}><T bn={x[0]} en={x[1]} /></p>
               ))}
             </div>
-          </section>
+            <AdRow className="mt-4" />
+</section>
         ))}
         <section>
           <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-3"><T bn="আরও জানুন" en="Learn more" /></h2>
@@ -60,7 +63,8 @@ export default function Page() {
             <li><Link className="text-indigo-600 dark:text-indigo-400 hover:underline" href="/privacy-policy"><T bn="গোপনীয়তা নীতি" en="Privacy Policy" /></Link></li>
           </ul>
           <p className="mt-4"><T bn="প্রশ্ন থাকলে লিখুন: " en="Questions? Email: " /><a className="text-indigo-600 dark:text-indigo-400 hover:underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-        </section>
+          <AdRow className="mt-4" />
+</section>
       </div>
     </div>
   );
